@@ -1,5 +1,5 @@
 # Drafts profile: shows the draft extractions (extraction/drafts/), checked automatically but not by a person.
-# Published to Posit Connect Cloud with Sofia's approval (2026-10-26): QUARTO_PROFILE=drafts quarto publish posit-connect-cloud
+# Published to GitHub Pages by .github/workflows/publish.yml on every push to main (Sofia 2026-12-25).
 #   quarto preview --profile drafts
 website:
   announcement:

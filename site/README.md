@@ -35,16 +35,8 @@ quarto preview site --profile drafts --no-watch-inputs
 
 Open items: Excel download, hosting.
 
-## Publishing (Posit Connect Cloud)
+## Publishing (GitHub Pages)
 
-The public site is the drafts build (draft data with a warning banner), at
-https://01a177ff-108e-7036-25fc-926482f80788.share.connect.posit.cloud/
-(the connect.posit.cloud/sofiascatolin/content/... address Quarto prints is the management page and needs sign-in)
+The public site is the drafts build (draft data with a warning banner), at https://sofiaws.github.io/screens-brain/
 
-To update it, from this folder:
-
-```bash
-QUARTO_PROFILE=drafts quarto publish posit-connect-cloud --no-prompt
-```
-
-The target is stored in `_publish.yml`, so every update goes to the same address. (Quarto Pub no longer accepts new sign-ups.)
+It is rebuilt and deployed by `.github/workflows/publish.yml` on every push to `main` of https://github.com/sofiaws/screens-brain (or by hand: Actions tab > Publish site > Run workflow). To update it, commit and `git push`.

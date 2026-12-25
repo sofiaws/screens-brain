@@ -88,7 +88,7 @@ Deferred: quality / risk-of-bias layer (decide later).
 
 - Quarto website with Observable JS for interactivity (static, no server). Data read from CSVs in `data/`.
 - Brain views: atlas-based (Desikan-Killiany labels for regions) instead of the prototype's schematic.
-- Hosting: **GitHub Pages** (Sofia 2026-12-25). Public site: https://sofiaws.github.io/screens-brain/ · repo: https://github.com/sofiaws/screens-brain (public). `.github/workflows/publish.yml` renders the drafts build (draft data, warning banner) on every push to `main` and deploys it, so publishing = commit + `git push`. `.gitignore` keeps full texts, raw search results and screening sheets (they contain abstracts) out of the repo. GitHub CLI: `extraction/tools/gh/bin/gh` (signed in as sofiaws). Commits use Sofia's GitHub no-reply address. The old Posit Connect Cloud copy (https://01a177ff-108e-7036-25fc-926482f80788.share.connect.posit.cloud/) is no longer updated.
+- Hosting: **GitHub Pages** (Sofia 2026-12-25). Public site: https://sofiaws.github.io/screens-brain/ · repo: https://github.com/sofiaws/screens-brain (public). `.github/workflows/publish.yml` renders the drafts build (draft data, warning banner) on every push to `main` and deploys it, so publishing = commit + `git push`. `.gitignore` keeps full texts, raw search results and screening sheets (they contain abstracts) out of the repo. GitHub CLI: `extraction/tools/gh/bin/gh` (signed in as sofiaws). Commits use Sofia's GitHub no-reply address. The old Posit Connect Cloud copy is retired (Sofia removing it, 2026-12-25); `site/_publish.yml` deleted.
 - Sofia has used Quarto before.
 
 ## Suggested folder layout
