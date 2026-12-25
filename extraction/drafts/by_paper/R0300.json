@@ -1,121 +1,123 @@
 {
- "papers": {
-  "paper_id": "R0300",
-  "authors": "Horowitz-Kraus T, Hutton JS",
-  "year": 2018,
-  "title": "Brain connectivity in children is increased by the time they spend reading books and decreased by the length of exposure to screen-based media",
-  "doi": "10.1111/apa.14176",
-  "preprint": "false",
-  "sample_id": "R0300-CIN",
-  "design": "Cross-sectional",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "General screen time",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Parent report",
-  "instrument_id": "",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "ROI",
-  "covariates": "Reading ability",
-  "moderators": "",
-  "mental_health_measures": "",
-  "source_location": "Methods",
-  "extractor_notes": "Small sample (n = 19), uncorrected thresholds. Seed = visual word form area; targets = Brodmann-area spheres. Screen time (parent report, items adapted from StimQ-P; very narrow range 3-5 h/week as reported) negatively related to VWFA connectivity with cognitive-control and language regions; reading time positively. Reading-vs-screen contrast not coded. Possibly overlaps other Cincinnati Horowitz-Kraus samples."
- },
- "samples": [
-  {
-   "sample_id": "R0300-CIN",
-   "cohort": "Cincinnati reading study (private school)",
-   "wave": "",
-   "country": "USA",
-   "n": 19,
-   "age_min": 8,
-   "age_max": 12,
-   "age_mean": 9.99,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Methods, Participants",
-   "extractor_notes": "Full cohort name: Cincinnati Children's reading neurobiology study (Horowitz-Kraus, private school sample). 11 female.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "analysis_level": "Seed-based",
-  "seed": "fusiform",
-  "association_type": "Direct",
-  "exposure_variable": "Parent-reported screen time (smartphones, tablets, computers, TV)",
-  "exposure_label": "More screen time",
-  "corrected": "FALSE",
-  "correction_method": "p < .05 uncorrected"
- },
- "findings": [
-  {
-   "target": "caudal anterior cingulate",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 24 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+  "papers": {
+    "paper_id": "R0300",
+    "authors": "Horowitz-Kraus T, Hutton JS",
+    "year": 2018,
+    "title": "Brain connectivity in children is increased by the time they spend reading books and decreased by the length of exposure to screen-based media",
+    "doi": "10.1111/apa.14176",
+    "preprint": "false",
+    "sample_id": "R0300-CIN",
+    "design": "Cross-sectional",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "General screen time",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Parent report",
+    "instrument_id": "",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "covariates": "Reading ability",
+    "moderators": "",
+    "mental_health_measures": "",
+    "source_location": "Methods",
+    "extractor_notes": "Small sample (n = 19), uncorrected thresholds. Seed = visual word form area; targets = Brodmann-area spheres. Screen time (parent report, items adapted from StimQ-P; very narrow range 3-5 h/week as reported) negatively related to VWFA connectivity with cognitive-control and language regions; reading time positively. Reading-vs-screen contrast not coded. Possibly overlaps other Cincinnati Horowitz-Kraus samples.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "target": "insula",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 13 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+  "samples": [
+    {
+      "sample_id": "R0300-CIN",
+      "cohort": "Cincinnati reading study (private school)",
+      "wave": "",
+      "country": "USA",
+      "n": 19,
+      "age_min": 8,
+      "age_max": 12,
+      "age_mean": 9.99,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods, Participants",
+      "extractor_notes": "Full cohort name: Cincinnati Children's reading neurobiology study (Horowitz-Kraus, private school sample). 11 female.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "analysis_level": "Seed-based",
+    "seed": "fusiform",
+    "association_type": "Direct",
+    "exposure_variable": "Parent-reported screen time (smartphones, tablets, computers, TV)",
+    "exposure_label": "More screen time",
+    "corrected": "FALSE",
+    "correction_method": "p < .05 uncorrected"
   },
-  {
-   "target": "medial orbitofrontal",
-   "hemisphere": "left",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 25 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  },
-  {
-   "target": "pars orbitalis",
-   "hemisphere": "left",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 47 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  },
-  {
-   "target": "inferior parietal",
-   "hemisphere": "left",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 39 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  },
-  {
-   "target": "inferior parietal",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 39 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  },
-  {
-   "target": "inferior temporal",
-   "hemisphere": "left",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 20 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  },
-  {
-   "target": "inferior temporal",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
-   "source_location": "Results; Figures 1B and 3; Table S1",
-   "extractor_notes": "Target: BA 20 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
-  }
- ]
+  "findings": [
+    {
+      "target": "caudal anterior cingulate",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 24 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "insula",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 13 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "medial orbitofrontal",
+      "hemisphere": "left",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 25 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "pars orbitalis",
+      "hemisphere": "left",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 47 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "inferior parietal",
+      "hemisphere": "left",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 39 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "inferior parietal",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 39 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "inferior temporal",
+      "hemisphere": "left",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 20 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    },
+    {
+      "target": "inferior temporal",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_reported": "T and beta in Table S1 (not available); omnibus F = 1.99, p < .001 uncorrected",
+      "source_location": "Results; Figures 1B and 3; Table S1",
+      "extractor_notes": "Target: BA 20 (10-mm sphere), mapped to DK by Brodmann area. Edges defined at uncorrected p < .05; reading ability as covariate."
+    }
+  ]
 }

@@ -1,95 +1,97 @@
 {
- "papers": {
-  "paper_id": "R0081",
-  "authors": "Dong N, Zhou Y, Lei L, Lee TMC, Lam CLM",
-  "year": 2025,
-  "title": "The longitudinal impact of screen media activities on brain function, architecture and mental health in early adolescence",
-  "doi": "10.1016/j.ijchp.2025.100589",
-  "preprint": "false",
-  "sample_id": "R0081-ABCD",
-  "design": "Longitudinal",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "General screen time",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "ABCD-STQ",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "Age; Sex; Race / ethnicity; SES; Puberty; Head motion; Site / scanner",
-  "moderators": "",
-  "mental_health_measures": "Internalizing; Externalizing",
-  "source_location": "Method",
-  "extractor_notes": "ABCD release 4.0: baseline weekly screen media activity (sum of TV, videos, video games, texting, video chat, social media) predicting Year-2 RSFC (Gordon 12 networks + 10 subcortical regions), plus mediation to Year-3 CBCL problems. Total SMA includes video games (out of scope component). Media-specific RSFC results (video watching -> 22 RSFC; texting, video chat, TV) only in Table S2 - not coded. Structural MRI results not coded. New vocab: network 'Retrosplenial temporal'."
- },
- "samples": [
-  {
-   "sample_id": "R0081-ABCD",
-   "cohort": "ABCD",
-   "wave": "Baseline (screen time) to Year 2 (rsfMRI) and Year 3 (CBCL)",
-   "country": "USA",
-   "n": 4557,
-   "age_min": 9,
-   "age_max": 12,
-   "age_mean": 9.96,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Results, Sample characteristics",
-   "extractor_notes": "46.2% female; complete data at all time points.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "association_type": "Direct",
-  "exposure_variable": "Baseline weekly screen media activity (sum of 6 activities incl. video games)",
-  "exposure_label": "More total screen media time",
-  "metric": "Resting-state FC",
-  "corrected": "TRUE",
-  "correction_method": "Benjamini-Hochberg FDR"
- },
- "findings": [
-  {
-   "analysis_level": "Within-network",
-   "network_a": "Cingulo-opercular",
-   "network_b": "Cingulo-opercular",
-   "direction": "negative",
-   "effect_r": -0.121,
-   "effect_reported": "r = -.121 (strongest negative correlate)",
-   "source_location": "Results, SMA predicted functional changes; Figure 2B",
-   "extractor_notes": "Baseline total SMA -> Year-2 RSFC (Gordon networks), LME with covariates; FDR. r = Pearson value reported in text."
+  "papers": {
+    "paper_id": "R0081",
+    "authors": "Dong N, Zhou Y, Lei L, Lee TMC, Lam CLM",
+    "year": 2025,
+    "title": "The longitudinal impact of screen media activities on brain function, architecture and mental health in early adolescence",
+    "doi": "10.1016/j.ijchp.2025.100589",
+    "preprint": "false",
+    "sample_id": "R0081-ABCD",
+    "design": "Longitudinal",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "General screen time",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "ABCD-STQ",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "Age; Sex; Race / ethnicity; SES; Puberty; Head motion; Site / scanner",
+    "moderators": "",
+    "mental_health_measures": "Internalizing; Externalizing",
+    "source_location": "Method",
+    "extractor_notes": "ABCD release 4.0: baseline weekly screen media activity (sum of TV, videos, video games, texting, video chat, social media) predicting Year-2 RSFC (Gordon 12 networks + 10 subcortical regions), plus mediation to Year-3 CBCL problems. Total SMA includes video games (out of scope component). Media-specific RSFC results (video watching -> 22 RSFC; texting, video chat, TV) only in Table S2 - not coded. Structural MRI results not coded. New vocab: network 'Retrosplenial temporal'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Retrosplenial temporal",
-   "network_b": "Subcortical / reward",
-   "region": "brainstem",
-   "direction": "negative",
-   "effect_r": -0.123,
-   "effect_reported": "r = -.123",
-   "source_location": "Results; Figure 2B",
-   "extractor_notes": "Cortico-subcortical RSFC: retrosplenial temporal network - brainstem."
+  "samples": [
+    {
+      "sample_id": "R0081-ABCD",
+      "cohort": "ABCD",
+      "wave": "Baseline (screen time) to Year 2 (rsfMRI) and Year 3 (CBCL)",
+      "country": "USA",
+      "n": 4557,
+      "age_min": 9,
+      "age_max": 12,
+      "age_mean": 9.96,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Results, Sample characteristics",
+      "extractor_notes": "46.2% female; complete data at all time points.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "association_type": "Direct",
+    "exposure_variable": "Baseline weekly screen media activity (sum of 6 activities incl. video games)",
+    "exposure_label": "More total screen media time",
+    "metric": "Resting-state FC",
+    "corrected": "TRUE",
+    "correction_method": "Benjamini-Hochberg FDR"
   },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Cingulo-opercular",
-   "network_b": "Retrosplenial temporal",
-   "direction": "unclear",
-   "effect_r": "",
-   "effect_reported": "r = .105 (strongest positive correlate) but mediation path A beta = -.057, pFDR = .003",
-   "source_location": "Results; Figure 2B; mediation section; Tables 2-3",
-   "extractor_notes": "Inconsistent signs in the paper: described as the strongest POSITIVE correlate of SMA, yet the mediation path A (SMA -> CON-RTN) is negative. Coded unclear; flag. CON-RTN partly mediated SMA -> externalizing and stress problems (small indirect effects)."
-  },
-  {
-   "analysis_level": "Between-network",
-   "metric": "Other RSFC: 48 further significant (31 negative, 17 positive incl. CON-RTN) of 198 tested; rest n.s.",
-   "is_summary": "TRUE",
-   "direction": "unclear",
-   "source_location": "Results; Figure 2B",
-   "extractor_notes": "51 of 198 RSFC (78 cortical, 120 cortico-subcortical) related to baseline SMA after FDR: 34 negative (4 cortical, 30 cortico-subcortical), 17 positive (5 cortical, 12 cortico-subcortical). Ventral attention network and caudate, putamen, pallidum, amygdala most often involved. Full list only in Figure 2B."
-  }
- ]
+  "findings": [
+    {
+      "analysis_level": "Within-network",
+      "network_a": "Cingulo-opercular",
+      "network_b": "Cingulo-opercular",
+      "direction": "negative",
+      "effect_r": -0.121,
+      "effect_reported": "r = -.121 (strongest negative correlate)",
+      "source_location": "Results, SMA predicted functional changes; Figure 2B",
+      "extractor_notes": "Baseline total SMA -> Year-2 RSFC (Gordon networks), LME with covariates; FDR. r = Pearson value reported in text."
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Retrosplenial temporal",
+      "network_b": "Subcortical / reward",
+      "region": "brainstem",
+      "direction": "negative",
+      "effect_r": -0.123,
+      "effect_reported": "r = -.123",
+      "source_location": "Results; Figure 2B",
+      "extractor_notes": "Cortico-subcortical RSFC: retrosplenial temporal network - brainstem."
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Cingulo-opercular",
+      "network_b": "Retrosplenial temporal",
+      "direction": "unclear",
+      "effect_r": "",
+      "effect_reported": "r = .105 (strongest positive correlate) but mediation path A beta = -.057, pFDR = .003",
+      "source_location": "Results; Figure 2B; mediation section; Tables 2-3",
+      "extractor_notes": "Inconsistent signs in the paper: described as the strongest POSITIVE correlate of SMA, yet the mediation path A (SMA -> CON-RTN) is negative. Coded unclear; flag. CON-RTN partly mediated SMA -> externalizing and stress problems (small indirect effects)."
+    },
+    {
+      "analysis_level": "Between-network",
+      "metric": "Other RSFC: 48 further significant (31 negative, 17 positive incl. CON-RTN) of 198 tested; rest n.s.",
+      "is_summary": "TRUE",
+      "direction": "unclear",
+      "source_location": "Results; Figure 2B",
+      "extractor_notes": "51 of 198 RSFC (78 cortical, 120 cortico-subcortical) related to baseline SMA after FDR: 34 negative (4 cortical, 30 cortico-subcortical), 17 positive (5 cortical, 12 cortico-subcortical). Ventral attention network and caudate, putamen, pallidum, amygdala most often involved. Full list only in Figure 2B."
+    }
+  ]
 }

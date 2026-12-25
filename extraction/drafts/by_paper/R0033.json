@@ -1,408 +1,410 @@
 {
- "papers": {
-  "paper_id": "R0033",
-  "authors": "Kiss O, Zhang L, Chaarani B, Müller-Oehring EM, Baker FC",
-  "year": 2026,
-  "title": "Neural Sensitivity to Social Media Use: Implications for Sleep Duration in Adolescents",
-  "doi": "10.1111/jsr.70325",
-  "preprint": "false",
-  "sample_id": "R0033-ABCD-Y2",
-  "design": "Longitudinal",
-  "fmri_types": "Task",
-  "task_domains": "Reward (MID)",
-  "media_domains": "Social media",
-  "exposure_construct": "Social media time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "ABCD-STQ",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "ROI",
-  "covariates": "Age; Sex; SES; Race / ethnicity; Site / scanner; COVID-19 period",
-  "moderators": "",
-  "mental_health_measures": "Sleep problems",
-  "source_location": "Methods 2.1-2.3",
-  "extractor_notes": "Cross-lagged style: Y2 predictors -> Y4 outcomes, each model controlling the Y2 level of the outcome; 12 ROIs (Destrieux, bilateral mean) tested separately in 3 model sets, FDR per set. Large reward vs neutral anticipation. Sleep duration (MCTQ) is the outcome of the moderation set. Propensity weights used. New vocab: covariate 'COVID-19 period'."
- },
- "samples": [
-  {
-   "sample_id": "R0033-ABCD-Y2",
-   "cohort": "ABCD",
-   "wave": "Year 2 and Year 4",
-   "country": "USA",
-   "n": 1985,
-   "age_min": 10.75,
-   "age_max": 13.75,
-   "age_mean": 11.91,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Methods 2.1; Table 1",
-   "extractor_notes": "45.4% female. Ages at Year 2; Year 4 ~14 y. Only half of Year 4 data in release 5.1.",
-   "age_sd": ""
-  }
- ],
- "measures": [
-  {
-   "instrument_id": "ABCD-STQ",
-   "name": "ABCD Youth Screen Time Questionnaire (Bagot et al. 2022)",
-   "measure_type": "Questionnaire",
-   "measure": "Self-report",
-   "constructs": "Total screen time; Social media time",
-   "respondent": "Child/adolescent",
-   "format": "Typical hours per day on each screen activity (TV/videos, games, social media, texting, video chat ...), weekdays and weekend days separately, excluding school work",
-   "time_frame": "Typical day",
-   "platforms": "",
-   "source_location": "R0033 Methods 2.2",
-   "extractor_notes": "Used by many ABCD papers; item set changed across waves."
-  }
- ],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Reward (MID)",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "task_contrast": "large reward anticipation > neutral",
-  "exposure_label": "More social media time",
-  "corrected": "TRUE",
-  "correction_method": "FDR within each model set (12 ROIs)",
-  "hemisphere": "bilateral"
- },
- "findings": [
-  {
-   "region": "accumbens",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: nucleus accumbens. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+  "papers": {
+    "paper_id": "R0033",
+    "authors": "Kiss O, Zhang L, Chaarani B, Müller-Oehring EM, Baker FC",
+    "year": 2026,
+    "title": "Neural Sensitivity to Social Media Use: Implications for Sleep Duration in Adolescents",
+    "doi": "10.1111/jsr.70325",
+    "preprint": "false",
+    "sample_id": "R0033-ABCD-Y2",
+    "design": "Longitudinal",
+    "fmri_types": "Task",
+    "task_domains": "Reward (MID)",
+    "media_domains": "Social media",
+    "exposure_construct": "Social media time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "ABCD-STQ",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "covariates": "Age; Sex; SES; Race / ethnicity; Site / scanner; COVID-19 period",
+    "moderators": "",
+    "mental_health_measures": "Sleep problems",
+    "source_location": "Methods 2.1-2.3",
+    "extractor_notes": "Cross-lagged style: Y2 predictors -> Y4 outcomes, each model controlling the Y2 level of the outcome; 12 ROIs (Destrieux, bilateral mean) tested separately in 3 model sets, FDR per set. Large reward vs neutral anticipation. Sleep duration (MCTQ) is the outcome of the moderation set. Propensity weights used. New vocab: covariate 'COVID-19 period'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "amygdala",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: amygdala. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+  "samples": [
+    {
+      "sample_id": "R0033-ABCD-Y2",
+      "cohort": "ABCD",
+      "wave": "Year 2 and Year 4",
+      "country": "USA",
+      "n": 1985,
+      "age_min": 10.75,
+      "age_max": 13.75,
+      "age_mean": 11.91,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods 2.1; Table 1",
+      "extractor_notes": "45.4% female. Ages at Year 2; Year 4 ~14 y. Only half of Year 4 data in release 5.1.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "ABCD-STQ",
+      "name": "ABCD Youth Screen Time Questionnaire (Bagot et al. 2022)",
+      "measure_type": "Questionnaire",
+      "measure": "Self-report",
+      "constructs": "Total screen time; Social media time",
+      "respondent": "Child/adolescent",
+      "format": "Typical hours per day on each screen activity (TV/videos, games, social media, texting, video chat ...), weekdays and weekend days separately, excluding school work",
+      "time_frame": "Typical day",
+      "platforms": "",
+      "source_location": "R0033 Methods 2.2",
+      "extractor_notes": "Used by many ABCD papers; item set changed across waves."
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Reward (MID)",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "task_contrast": "large reward anticipation > neutral",
+    "exposure_label": "More social media time",
+    "corrected": "TRUE",
+    "correction_method": "FDR within each model set (12 ROIs)",
+    "hemisphere": "bilateral"
   },
-  {
-   "region": "cingulate",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "insula",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "negative",
-   "effect_reported": "chi2 = 5.25",
-   "p_value": 0.039,
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: insular gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media. Paper notes a less consistent, fluctuating trend across deciles."
-  },
-  {
-   "region": "caudate",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: caudate. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "precuneus",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: precuneus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "putamen",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: putamen. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "thalamus",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: thalamus proper. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "hippocampus",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: hippocampus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "pars triangularis",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts). Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "rostral middle frontal",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "negative",
-   "effect_reported": "chi2 = 5.09",
-   "p_value": 0.042,
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: middle frontal gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media. Paper notes a less consistent, fluctuating trend across deciles."
-  },
-  {
-   "region": "superior frontal",
-   "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S2)",
-   "p_value": "",
-   "source_location": "Results 3.2; Figure 4; Table S2",
-   "extractor_notes": "Paper ROI: superior frontal gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
-  },
-  {
-   "region": "accumbens",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: nucleus accumbens. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "amygdala",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: amygdala. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "cingulate",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "insula",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: insular gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "caudate",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: caudate. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "precuneus",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: precuneus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "putamen",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: putamen. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "thalamus",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: thalamus proper. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "hippocampus",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: hippocampus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "pars triangularis",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts). Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "rostral middle frontal",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: middle frontal gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "superior frontal",
-   "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S3)",
-   "source_location": "Results 3.3; Table S3",
-   "extractor_notes": "Paper ROI: superior frontal gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
-  },
-  {
-   "region": "accumbens",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "negative",
-   "effect_reported": "chi2 = 7.11",
-   "p_value": 0.021,
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: nucleus accumbens. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
-  },
-  {
-   "region": "amygdala",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: amygdala."
-  },
-  {
-   "region": "cingulate",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "negative",
-   "effect_reported": "chi2 = 6.61",
-   "p_value": 0.027,
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
-  },
-  {
-   "region": "insula",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "negative",
-   "effect_reported": "chi2 = 9.15",
-   "p_value": 0.011,
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: insular gyrus. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
-  },
-  {
-   "region": "caudate",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: caudate."
-  },
-  {
-   "region": "precuneus",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: precuneus."
-  },
-  {
-   "region": "putamen",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "negative",
-   "effect_reported": "chi2 = 7.13",
-   "p_value": 0.021,
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: putamen. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
-  },
-  {
-   "region": "thalamus",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: thalamus proper."
-  },
-  {
-   "region": "hippocampus",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: hippocampus."
-  },
-  {
-   "region": "pars triangularis",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts)."
-  },
-  {
-   "region": "rostral middle frontal",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: middle frontal gyrus."
-  },
-  {
-   "region": "superior frontal",
-   "association_type": "Moderation",
-   "moderated_outcome": "Sleep duration (Year 4)",
-   "exposure_variable": "Social media time, Year 2 x activation, Year 2",
-   "direction": "ns",
-   "effect_reported": "n.s. (Table S1)",
-   "p_value": "",
-   "source_location": "Results 3.1; Figure 3; Table S1",
-   "extractor_notes": "Paper ROI: superior frontal gyrus."
-  }
- ]
+  "findings": [
+    {
+      "region": "accumbens",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: nucleus accumbens. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "amygdala",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: amygdala. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "cingulate",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "insula",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "negative",
+      "effect_reported": "chi2 = 5.25",
+      "p_value": 0.039,
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: insular gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media. Paper notes a less consistent, fluctuating trend across deciles."
+    },
+    {
+      "region": "caudate",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: caudate. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "precuneus",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: precuneus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "putamen",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: putamen. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "thalamus",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: thalamus proper. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "hippocampus",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: hippocampus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "pars triangularis",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts). Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "rostral middle frontal",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "negative",
+      "effect_reported": "chi2 = 5.09",
+      "p_value": 0.042,
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: middle frontal gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media. Paper notes a less consistent, fluctuating trend across deciles."
+    },
+    {
+      "region": "superior frontal",
+      "exposure_variable": "Social media time, Year 4 (predicted by Year 2 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S2)",
+      "p_value": "",
+      "source_location": "Results 3.2; Figure 4; Table S2",
+      "extractor_notes": "Paper ROI: superior frontal gyrus. Brain (Y2) -> social media time (Y4), controlling Y2 social media."
+    },
+    {
+      "region": "accumbens",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: nucleus accumbens. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "amygdala",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: amygdala. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "cingulate",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "insula",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: insular gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "caudate",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: caudate. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "precuneus",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: precuneus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "putamen",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: putamen. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "thalamus",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: thalamus proper. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "hippocampus",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: hippocampus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "pars triangularis",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts). Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "rostral middle frontal",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: middle frontal gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "superior frontal",
+      "exposure_variable": "Social media time, Year 2 (predicting Year 4 activation)",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S3)",
+      "source_location": "Results 3.3; Table S3",
+      "extractor_notes": "Paper ROI: superior frontal gyrus. Social media (Y2) -> activation (Y4), controlling Y2 activation."
+    },
+    {
+      "region": "accumbens",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "negative",
+      "effect_reported": "chi2 = 7.11",
+      "p_value": 0.021,
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: nucleus accumbens. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
+    },
+    {
+      "region": "amygdala",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: amygdala."
+    },
+    {
+      "region": "cingulate",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "negative",
+      "effect_reported": "chi2 = 6.61",
+      "p_value": 0.027,
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: cingulate gyrus (Destrieux; whole cingulate). More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
+    },
+    {
+      "region": "insula",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "negative",
+      "effect_reported": "chi2 = 9.15",
+      "p_value": 0.011,
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: insular gyrus. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
+    },
+    {
+      "region": "caudate",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: caudate."
+    },
+    {
+      "region": "precuneus",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: precuneus."
+    },
+    {
+      "region": "putamen",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "negative",
+      "effect_reported": "chi2 = 7.13",
+      "p_value": 0.021,
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: putamen. More social media -> shorter sleep, especially with LOWER activation (coded negative: the link is stronger at lower activation)."
+    },
+    {
+      "region": "thalamus",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: thalamus proper."
+    },
+    {
+      "region": "hippocampus",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: hippocampus."
+    },
+    {
+      "region": "pars triangularis",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: inferior frontal gyrus (Destrieux, all parts)."
+    },
+    {
+      "region": "rostral middle frontal",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: middle frontal gyrus."
+    },
+    {
+      "region": "superior frontal",
+      "association_type": "Moderation",
+      "moderated_outcome": "Sleep duration (Year 4)",
+      "exposure_variable": "Social media time, Year 2 x activation, Year 2",
+      "direction": "ns",
+      "effect_reported": "n.s. (Table S1)",
+      "p_value": "",
+      "source_location": "Results 3.1; Figure 3; Table S1",
+      "extractor_notes": "Paper ROI: superior frontal gyrus."
+    }
+  ]
 }

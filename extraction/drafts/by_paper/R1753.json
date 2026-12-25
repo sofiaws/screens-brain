@@ -1,73 +1,75 @@
 {
- "papers": {
-  "paper_id": "R1753",
-  "authors": "Zi-Liang Wang, Bei Zhao, Han-Fang Zhou, Jun Zhu, Jun Zhou, Zi-ning Zhu",
-  "year": 2026,
-  "title": "The role of right inferior frontal gyrus spontaneous activity in mediating the relationship between perceived stress and problematic social media use in young adults",
-  "doi": "10.1038/s41598-026-68226-x",
-  "preprint": "false",
-  "sample_id": "R1753-JSU",
-  "design": "Cross-sectional",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "Social media",
-  "exposure_construct": "Problematic use",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "BSMAS",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Whole-brain",
-  "covariates": "Head motion",
-  "moderators": "",
-  "mental_health_measures": "Smartphone / social media addiction symptoms",
-  "source_location": "Methods 2.1-2.5",
-  "extractor_notes": "Resting-state ALFF, whole-brain correlation with BSMAS. Mediation: right IFG ALFF partly mediates perceived stress (tension) -> PSMU (covariates age, sex, family background, subjective SES). Accepted manuscript (article in press). Covariates in the voxelwise correlation not stated beyond framewise displacement. Same ethics approval (Zhenjiang Mental Health Center 2025k20) as R1469 - likely overlapping sample."
- },
- "samples": [
-  {
-   "sample_id": "R1753-JSU",
-   "cohort": "Jiangsu sample",
-   "wave": "",
-   "country": "China",
-   "n": 66,
-   "age_min": 18,
-   "age_max": 25,
-   "age_mean": 19.45,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Results 3.1; Table 1",
-   "extractor_notes": "Full cohort name: Jiangsu University resting-state smartphone / social media sample (Zhenjiang). 51 male; healthy students screened with MINI.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "analysis_level": "Activation",
-  "metric": "ALFF",
-  "association_type": "Direct",
-  "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
-  "exposure_label": "More problematic social media use",
-  "corrected": "TRUE",
-  "correction_method": "GRF voxel p < .001, cluster p < .05"
- },
- "findings": [
-  {
-   "region": "pars orbitalis",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_r": -0.512,
-   "effect_reported": "peak r = -.517 (cluster k = 17); extracted cluster mean r = -.512, p < .001",
-   "p_value": 0.001,
-   "source_location": "Results 3.2-3.3; Tables 2-3; Figure 1",
-   "extractor_notes": "Paper label: right IFG, orbital part (BA47); MNI 57,27,-3. Whole-brain voxelwise correlation, GRF voxel p < .001, cluster p < .05. Extracted-cluster r is circular (selected for the effect)."
+  "papers": {
+    "paper_id": "R1753",
+    "authors": "Zi-Liang Wang, Bei Zhao, Han-Fang Zhou, Jun Zhu, Jun Zhou, Zi-ning Zhu",
+    "year": 2026,
+    "title": "The role of right inferior frontal gyrus spontaneous activity in mediating the relationship between perceived stress and problematic social media use in young adults",
+    "doi": "10.1038/s41598-026-68226-x",
+    "preprint": "false",
+    "sample_id": "R1753-JSU",
+    "design": "Cross-sectional",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "Social media",
+    "exposure_construct": "Problematic use",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "BSMAS",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Whole-brain",
+    "covariates": "Head motion",
+    "moderators": "",
+    "mental_health_measures": "Smartphone / social media addiction symptoms",
+    "source_location": "Methods 2.1-2.5",
+    "extractor_notes": "Resting-state ALFF, whole-brain correlation with BSMAS. Mediation: right IFG ALFF partly mediates perceived stress (tension) -> PSMU (covariates age, sex, family background, subjective SES). Accepted manuscript (article in press). Covariates in the voxelwise correlation not stated beyond framewise displacement. Same ethics approval (Zhenjiang Mental Health Center 2025k20) as R1469 - likely overlapping sample.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "whole-brain (no other clusters)",
-   "direction": "ns",
-   "source_location": "Results 3.2; Table 2",
-   "extractor_notes": "Only one cluster reported."
-  }
- ]
+  "samples": [
+    {
+      "sample_id": "R1753-JSU",
+      "cohort": "Jiangsu sample",
+      "wave": "",
+      "country": "China",
+      "n": 66,
+      "age_min": 18,
+      "age_max": 25,
+      "age_mean": 19.45,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Results 3.1; Table 1",
+      "extractor_notes": "Full cohort name: Jiangsu University resting-state smartphone / social media sample (Zhenjiang). 51 male; healthy students screened with MINI.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "analysis_level": "Activation",
+    "metric": "ALFF",
+    "association_type": "Direct",
+    "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+    "exposure_label": "More problematic social media use",
+    "corrected": "TRUE",
+    "correction_method": "GRF voxel p < .001, cluster p < .05"
+  },
+  "findings": [
+    {
+      "region": "pars orbitalis",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_r": -0.512,
+      "effect_reported": "peak r = -.517 (cluster k = 17); extracted cluster mean r = -.512, p < .001",
+      "p_value": 0.001,
+      "source_location": "Results 3.2-3.3; Tables 2-3; Figure 1",
+      "extractor_notes": "Paper label: right IFG, orbital part (BA47); MNI 57,27,-3. Whole-brain voxelwise correlation, GRF voxel p < .001, cluster p < .05. Extracted-cluster r is circular (selected for the effect)."
+    },
+    {
+      "region": "whole-brain (no other clusters)",
+      "direction": "ns",
+      "source_location": "Results 3.2; Table 2",
+      "extractor_notes": "Only one cluster reported."
+    }
+  ]
 }

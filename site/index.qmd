@@ -15,7 +15,7 @@ format:
 ```{ojs}
 //| output: false
 import {prep, passFilters, units, count, statsOf as statsOfTests, voteStats, tone, findingLabel, findingCards, clickBars, paperList,
-        netMatrix, rankList, seedList, legend, groupTree, flatTree, filterSection, NONE, groupSelect, groupedRank, graphScope, graphFamily, GRAPH_FAMILY_HELP, regionName, normRegion, isRegion, exposureText, measureText, fmtN, fmtR, esc, toCSV} from "./js/atlas.js"
+        netMatrix, rankList, rangeFilter, seedList, legend, groupTree, flatTree, filterSection, NONE, groupSelect, groupedRank, graphScope, graphFamily, GRAPH_FAMILY_HELP, regionName, normRegion, isRegion, exposureText, measureText, fmtN, fmtR, esc, toCSV} from "./js/atlas.js"
 ```
 
 ```{ojs}
@@ -59,25 +59,41 @@ db = prep(raw)
 ```
 
 ```{ojs}
+resetAll = {
+  // Puts every filter back to "all ticked" (and the two display switches back to their defaults)
+  const b = html`<button type="button" class="sbr-resetall">↺ Reset all filters</button>`;
+  b.onclick = () => {
+    const trees = [viewof fTypes, viewof fDesign, viewof fStype, viewof fCountry, viewof fExp, viewof fMeas, viewof fMedia, viewof fTask, viewof fFactors, viewof fCohort];
+    trees.forEach(t => t.reset({silent: true}));
+    viewof fMH.reset({silent: true}); viewof fAge.reset({silent: true}); viewof fYear.reset({silent: true});
+    const set = (v, x) => { v.value = x; };
+    set(viewof fRole, "Either"); set(viewof fPre, true); set(viewof unit, "Papers"); set(viewof countMode, "Once per paper");
+    [...trees, viewof fMH, viewof fAge, viewof fYear, viewof fRole, viewof fPre, viewof unit, viewof countMode].forEach(v => v.dispatchEvent(new Event("input", {bubbles: true})));
+  };
+  return b;
+}
+```
+
+```{ojs}
 viewof unit = Inputs.radio(["Papers", "Independent cohorts"], {value: "Papers", label: "Count"})
-viewof countMode = Inputs.radio(["One vote per paper", "Every test"], {value: "One vote per paper", label: "Findings"})
-viewof fTypes = groupTree(flatTree(db.opt.fmri_type), {label: "fMRI type", value: db.opt.fmri_type})
-viewof fTask = groupTree(db.trees.task_domain, {label: "Task paradigm", value: db.trees.task_domain.flatMap(g => g.items), counts: db.counts})
-viewof fMedia = groupTree(flatTree(db.opt.media_domain), {label: "Media domain", value: db.opt.media_domain, counts: db.counts})
-viewof ageMin = Inputs.range([0, 30], {step: 1, value: 0, label: "Ages from", width: 150})
-viewof ageMax = Inputs.range([0, 30], {step: 1, value: 30, label: "Ages to", width: 150})
-viewof fUnder18 = Inputs.toggle({label: "Only studies that include under-18s", value: false})
-viewof fExp = groupTree(db.trees.exposure_construct, {label: "Exposure", value: db.trees.exposure_construct.flatMap(g => g.items), counts: db.counts})
-viewof fMeas = groupTree(db.trees.exposure_measure, {label: "Exposure assessment", value: db.trees.exposure_measure.flatMap(g => g.items), counts: db.counts})
+viewof countMode = Inputs.radio(["Once per paper", "Every test"], {value: "Once per paper", label: "Findings"})
+countHelp = html`<div class="sbr-tree-note sbr-count-help"><b>Once per paper</b>: in the brain map, matrix and lists, a paper counts once per region or connection, however many statistical tests it ran on it. <b>Every test</b>: each test counts separately, so papers that ran many tests weigh more.</div>`
+viewof fTypes = groupTree(flatTree(db.opt.fmri_type), {label: "fMRI type", value: db.opt.fmri_type, cls: "fpair"})
+viewof fDesign = groupTree(flatTree(db.opt.design), {label: "Design", value: db.opt.design, cls: "fpair"})
 viewof fStype = groupTree(flatTree(db.opt.study_type), {label: "Study type", value: db.opt.study_type})
-viewof fDesign = groupTree(flatTree(db.opt.design), {label: "Design", value: db.opt.design})
-viewof fCohort = groupTree(db.trees.cohort, {label: "Sample / cohort", note: "Grouped by country", value: db.trees.cohort.flatMap(g => g.items), counts: db.counts})
+viewof fAge = rangeFilter("Age", {min: 0, max: 30, unit: "years", extra: "Only studies that include under-18s", note: "Keeps papers whose sample overlaps these ages (the reported range, or the mean age when only mean ± SD is given)", cls: "fpair"})
+viewof fCountry = groupTree(db.trees.country, {label: "Country", note: "Grouped by world region", value: db.trees.country.flatMap(g => g.items), counts: db.counts})
+viewof fExp = groupTree(db.trees.exposure_construct, {label: "Exposure", value: db.trees.exposure_construct.flatMap(g => g.items), counts: db.counts, cls: "fpair"})
+viewof fMeas = groupTree(db.trees.exposure_measure, {label: "Exposure assessment", value: db.trees.exposure_measure.flatMap(g => g.items), counts: db.counts})
+viewof fMedia = groupTree(flatTree(db.opt.media_domain), {label: "Media domain", value: db.opt.media_domain, counts: db.counts, cls: "fpair"})
+viewof fTask = groupTree(db.trees.task_domain, {label: "Task paradigm", value: db.trees.task_domain.flatMap(g => g.items), counts: db.counts})
 viewof fMH = filterSection("Mental health", {
   dx: groupTree(db.trees.diagnosis, {label: "Diagnoses", note: "Clinical groups in the sample; tick only “None” for community samples", value: db.trees.diagnosis.flatMap(g => g.items), counts: db.counts}),
   sx: groupTree(db.trees.symptom, {label: "Symptoms", note: "Symptom measures analysed with the fMRI data", value: db.trees.symptom.flatMap(g => g.items), counts: db.counts})})
-viewof fFactors = groupTree(db.trees.factor, {label: "Associated factors", note: "Variables a paper adjusted for or tested as a moderator", value: db.trees.factor.flatMap(g => g.items), counts: db.counts})
+viewof fFactors = groupTree(db.trees.factor, {label: "Associated factors", note: "Variables a paper adjusted for or tested as a moderator", value: db.trees.factor.flatMap(g => g.items), counts: db.counts, cls: "fpair"})
 viewof fRole = Inputs.radio(["Either", "Adjusted for", "Tested as moderator"], {value: "Either", label: "Factor role"})
-viewof fCountry = groupTree(db.trees.country, {label: "Country", note: "Grouped by world region", value: db.trees.country.flatMap(g => g.items), counts: db.counts})
+viewof fYear = rangeFilter("Publication year", {min: db.opt.year[0], max: db.opt.year[db.opt.year.length - 1], cls: "fpair"})
+viewof fCohort = groupTree(db.trees.cohort, {label: "Sample / cohort", note: "Grouped by country", value: db.trees.cohort.flatMap(g => g.items), counts: db.counts})
 viewof fPre = Inputs.toggle({label: "Include preprints", value: true})
 ```
 
@@ -98,13 +114,13 @@ statsOf = countMode === "Every test" ? statsOfTests : (list => voteStats(list, u
 
 ```{ojs}
 //| output: false
-tallyNote = countMode === "Every test" ? "Every tested association counts separately, so a paper with many tests weighs more." : `Each ${unit === "Papers" ? "paper" : "cohort"} counts once per region or connection, however many tests it ran: higher or lower if its significant tests agree, mixed if they disagree, no association if none was significant. Switch “Findings” in the filter panel to see every test.`
+tallyNote = countMode === "Every test" ? "Every tested association counts separately, so a paper with many tests weighs more." : `Each ${unit === "Papers" ? "paper" : "cohort"} counts once per region or connection, however many tests it ran: higher or lower if its significant tests agree, mixed if they disagree, no association if none was significant. Switch “Findings” in the filter panel to “Every test” to count each test separately.`
 ```
 
 ```{ojs}
 //| output: false
-F = { return {types: fTypes, ageMin, ageMax: Math.max(ageMin, ageMax), exposure: fExp, measure: fMeas, studyType: fStype,
-      design: fDesign, cohort: fCohort, factors: fFactors, role: fRole, country: fCountry, preprints: fPre, under18Only: fUnder18,
+F = { return {types: fTypes, ageMin: fAge.from, ageMax: fAge.to, yearMin: fYear.from, yearMax: fYear.to, exposure: fExp, measure: fMeas, studyType: fStype,
+      design: fDesign, cohort: fCohort, factors: fFactors, role: fRole, country: fCountry, preprints: fPre, under18Only: fAge.extra,
       dx: fMH.dx, sx: fMH.sx, tasks: fTask, media: fMedia}; }
 ```
 
@@ -206,7 +222,12 @@ netF = con.filter(f => f.analysis_level === "Between-network" || f.analysis_leve
 
 ```{ojs}
 //| output: false
-cellStats = d3.rollup(netF, statsOf, f => [f.network_a, f.analysis_level === "Within-network" ? f.network_a : f.network_b].sort().join("|"))
+cellKey = f => [f.network_a, f.analysis_level === "Within-network" ? f.network_a : f.network_b].sort().join("|")
+```
+
+```{ojs}
+//| output: false
+cellStats = d3.rollup(netF, statsOf, cellKey)
 ```
 
 ```{ojs}
@@ -573,11 +594,25 @@ viewof ctx = Inputs.radio(["Rest", "Task", "Both"], {value: "Both", label: "fMRI
 ```
 
 ```{ojs}
-viewof cellSel = netMatrix(db.opt.network, cellStats, null)
+viewof cellSel = netMatrix(db.opt.networkMatrix, cellStats, null)
 ```
 
 ```{ojs}
-html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"} in the cell; diagonal = within-network. ${tallyNote} Networks follow a Gordon-style parcellation; other atlases are mapped to the closest network. ${ctx !== "Rest" ? `During tasks most connectivity is reported between single regions (seed-based, psychophysiological interaction), so it appears under <b>Seed-based connectivity</b> below rather than in this matrix.` : ""}</p>`
+//| output: false
+outsideRows = [...d3.rollup(netF.filter(f => db.opt.networkOutside.includes(f.network_a) || db.opt.networkOutside.includes(f.network_b)), statsOf, f => cellKey(f))]
+  .map(([k, s]) => ({key: k, label: k.split("|")[0] === k.split("|")[1] ? `Within ${k.split("|")[0]}` : k.split("|").join(" ↔ "), stats: s})).sort((a, b) => b.stats.tested - a.stats.tested)
+```
+
+```{ojs}
+outHead = outsideRows.length ? html`<h6 class="sbr-subhead">Outside the standard networks</h6><p class="sbr-muted sbr-small sbr-tight">Connections with systems that are not one of the networks above (cerebellar, language, or several networks pooled by the paper).</p>` : html`<span></span>`
+```
+
+```{ojs}
+viewof outPick = outsideRows.length ? rankList(outsideRows, null) : Object.assign(html`<span></span>`, {value: null})
+```
+
+```{ojs}
+html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"} in the cell; diagonal = within-network. ${tallyNote} Networks follow the Gordon et al. (2016) parcellation plus a subcortical / reward set; other atlases are mapped to the closest network. Connections involving systems outside these networks (e.g. cerebellar, language, or several networks pooled) are listed below the matrix. ${ctx !== "Rest" ? `During tasks most connectivity is reported between single regions (seed-based, psychophysiological interaction), so it appears under <b>Seed-based connectivity</b> below rather than in this matrix.` : ""}</p>`
 ```
 
 :::
@@ -619,7 +654,7 @@ viewof graphSel = {
 ::: {.card title="Predictive models"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Machine-learning models (e.g. connectome-based predictive modelling) that use the whole pattern of activity or connections to predict screen use in new participants. r = how well predicted and observed values agree.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Machine-learning models (e.g. connectome-based predictive modelling) and model-derived brain scores (e.g. a multivariate neural signature) related to screen use. Each result is shown as the paper reports it: <b>r</b> between predicted and observed values for prediction models, <b>accuracy</b> for classifiers, <b>β</b> when a model-derived score is related to screen use. Open a model to see the values.</p>`
 ```
 
 ```{ojs}
@@ -635,6 +670,11 @@ viewof predSel = predF.length ? rankList([...d3.rollup(predF, statsOf, f => find
 ```{ojs}
 //| output: false
 { cellSel; mutable conPick = cellSel ? {kind: "cell", key: cellSel} : mutable conPick; }
+```
+
+```{ojs}
+//| output: false
+{ outPick; mutable conPick = typeof outPick === "string" ? {kind: "cell", key: outPick} : mutable conPick; }
 ```
 
 ```{ojs}
@@ -657,7 +697,7 @@ viewof predSel = predF.length ? rankList([...d3.rollup(predF, statsOf, f => find
   if (!conPick) return html`<p class="sbr-muted sbr-placeholder">Click a matrix cell, a seed → target pair, a graph metric or a model on the left. Its findings appear here and this panel stays in view while you scroll.</p>`;
   if (conPick.kind === "cell") {
     const [a, b] = conPick.key.split("|");
-    return findingCards(a === b ? `Within ${a}` : `${a} ↔ ${b}`, `${ctx} fMRI`, netF.filter(f => [f.network_a, f.analysis_level === "Within-network" ? f.network_a : f.network_b].sort().join("|") === conPick.key), unit);
+    return findingCards(a === b ? `Within ${a}` : `${a} ↔ ${b}`, `${ctx} fMRI`, netF.filter(f => cellKey(f) === conPick.key), unit);
   }
   const src = {seed: seedF, graph: graphF, pred: predF}[conPick.kind];
   return findingCards(conPick.key, `${ctx} fMRI`, src.filter(f => findingLabel(f) === conPick.key), unit);

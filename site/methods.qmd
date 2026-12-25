@@ -86,6 +86,9 @@ mental_health_measures
 release_added, verified_by
 : Release in which the paper entered the map; who verified the extraction
 
+fulltext_access, access_note
+: What the extraction is based on: *Full text*, *Full text; supplement not read* or *Abstract only*, with a short explanation
+
 **samples** — `sample_id, cohort, wave, country, n, age_min, age_max, age_mean, age_sd, clinical_condition, clinical_criteria`. `clinical_condition` names any diagnosed group in the sample (e.g. problematic smartphone use, autism, depression), or *None (community sample)*; `clinical_criteria` records how it was defined (e.g. DSM-5 ≥ 5/9 criteria). Each paper is flagged as *including under-18s* (age_min < 18) and as a *youth sample* (mean age < 18); both counts are shown on the Explore page and the age filter covers 0–30. The *age band* chart uses the reported age range; many papers give only mean ± SD, and these are placed in the band that holds the mean age. Waves of one cohort share the cohort name.
 
 **findings** — one row per tested association
@@ -112,6 +115,13 @@ source_location
 ## How the data were extracted
 
 All values are extracted by an AI assistant (Claude) following the codebook below, with the page, table or figure recorded for every value. **Extractions are not individually checked by a person.** Instead, each release passes automated consistency checks (every value has a source; effect sizes lie between −1 and 1 and agree with the coded direction; samples fall within the 0–30 age rule; vocabulary is controlled). Every row in the download says so in `verified_by`. If you spot an error, please report it so it can be corrected in the next release.
+
+**Automated audit against the full texts (December 2026).** Claude compared every extraction with its source document using scripted checks, followed by reading the flagged passages: 742 of the 744 findings that report a statistic had all their numbers found in the paper's text, and the other two (one paper's p-values) were corrected; findings whose coded direction disagreed with the sign of their statistic were checked against the contrast stated in the paper (all were correct); sample sizes, ages, designs, fMRI types, countries and region labels were compared with the text, and errors found were corrected. Findings reported without a statistic, and values shown only in figures, could not be checked this way. This is not a check by a person.
+
+**What each paper was extracted from.** Most papers were extracted from the full article. Where that was not possible, the paper carries a warning tag on the site and in the download (column `fulltext_access`, with an explanation in `access_note`):
+
+- *Abstract only*: no full article exists or could be obtained (e.g. a conference abstract); the findings rest on the abstract alone.
+- *Supplement not read*: the article was read in full, but supplementary tables that hold some of its statistics could not be retrieved, so those findings have no statistic.
 
 ## Workflow
 

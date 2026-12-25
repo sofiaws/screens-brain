@@ -1,95 +1,97 @@
 {
- "papers": {
-  "paper_id": "R1766",
-  "authors": "Mikio Obuchi, Jeremy F. Huckins, Weichen Wang, Alex W DaSilva, Courtney Rogers, Eilis I Murphy, Elin L. Hedlund, Paul E. Holtzheimer, Shayan Mirjafari, Andrew Thomas Campbell",
-  "year": 2020,
-  "title": "Predicting Brain Functional Connectivity Using Mobile Sensing",
-  "doi": "10.1145/3381001",
-  "preprint": "false",
-  "sample_id": "R1766-DART",
-  "design": "Cross-sectional",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "Smartphone",
-  "exposure_construct": "Checking behaviour",
-  "exposure_measure_type": "Passive sensing",
-  "exposure_measure": "Device logging",
-  "instrument_id": "STUDENTLIFE",
-  "platforms": "Smartphone (iOS / Android)",
-  "study_type": "Real-world use",
-  "analysis_approach": "ROI",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "Anxiety symptoms",
-  "source_location": "Sections 3-5",
-  "extractor_notes": "NeuroSence study (Dartmouth first-year students): passive smartphone sensing over a term related to vmPFC - right amygdala RSFC (exploratory correlations) and ML classification of high vs low RSFC (best SVC F1 = .79 using 23 mixed sensing features - not phone-use specific, not coded). Same Dartmouth StudentLife setting as R1592 (first-year cohorts) and R0261 - possible overlap."
- },
- "samples": [
-  {
-   "sample_id": "R1766-DART",
-   "cohort": "Dartmouth NeuroSence first-years",
-   "wave": "",
-   "country": "USA",
-   "n": 75,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 18.2,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Section 4; Results",
-   "extractor_notes": "Full cohort name: Dartmouth NeuroSence / StudentLife first-year cohort. 105 enrolled (75 female), 92 scanned, 75 with sufficient sensing data. Age SD from Participants.",
-   "age_sd": "0.63"
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "analysis_level": "Seed-based",
-  "seed": "medial orbitofrontal",
-  "target": "amygdala",
-  "hemisphere": "right",
-  "association_type": "Direct"
- },
- "findings": [
-  {
-   "exposure_variable": "Phone unlock duration, 0-9 AM (passive sensing, one term)",
-   "exposure_label": "More night-time / early-morning smartphone screen time",
-   "direction": "positive",
-   "effect_r": 0.276,
-   "effect_reported": "r = 0.276, p < .05 (not FDR-significant)",
-   "corrected": "FALSE",
-   "correction_method": "none (FDR q > .1)",
-   "source_location": "Results; Table 3",
-   "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
+  "papers": {
+    "paper_id": "R1766",
+    "authors": "Mikio Obuchi, Jeremy F. Huckins, Weichen Wang, Alex W DaSilva, Courtney Rogers, Eilis I Murphy, Elin L. Hedlund, Paul E. Holtzheimer, Shayan Mirjafari, Andrew Thomas Campbell",
+    "year": 2020,
+    "title": "Predicting Brain Functional Connectivity Using Mobile Sensing",
+    "doi": "10.1145/3381001",
+    "preprint": "false",
+    "sample_id": "R1766-DART",
+    "design": "Cross-sectional",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "Smartphone",
+    "exposure_construct": "Checking behaviour",
+    "exposure_measure_type": "Passive sensing",
+    "exposure_measure": "Device logging",
+    "instrument_id": "STUDENTLIFE",
+    "platforms": "Smartphone (iOS / Android)",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "Anxiety symptoms",
+    "source_location": "Sections 3-5",
+    "extractor_notes": "NeuroSence study (Dartmouth first-year students): passive smartphone sensing over a term related to vmPFC - right amygdala RSFC (exploratory correlations) and ML classification of high vs low RSFC (best SVC F1 = .79 using 23 mixed sensing features - not phone-use specific, not coded). Same Dartmouth StudentLife setting as R1592 (first-year cohorts) and R0261 - possible overlap.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "exposure_variable": "Number of phone unlocks, 0-9 AM",
-   "exposure_label": "More frequent smartphone checking (unlocks)",
-   "direction": "positive",
-   "effect_r": 0.253,
-   "effect_reported": "r = 0.253, p < .05 (not FDR-significant)",
-   "corrected": "FALSE",
-   "correction_method": "none (FDR q > .1)",
-   "source_location": "Results; Table 3",
-   "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
+  "samples": [
+    {
+      "sample_id": "R1766-DART",
+      "cohort": "Dartmouth NeuroSence first-years",
+      "wave": "",
+      "country": "USA",
+      "n": 75,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 18.2,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Section 4; Results",
+      "extractor_notes": "Full cohort name: Dartmouth NeuroSence / StudentLife first-year cohort. 105 enrolled (75 female), 92 scanned, 75 with sufficient sensing data. Age SD from Participants.",
+      "age_sd": "0.63"
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "analysis_level": "Seed-based",
+    "seed": "medial orbitofrontal",
+    "target": "amygdala",
+    "hemisphere": "right",
+    "association_type": "Direct"
   },
-  {
-   "exposure_variable": "Day-to-day variability of number of unlocks (24 h)",
-   "exposure_label": "More variable smartphone checking",
-   "direction": "positive",
-   "effect_r": 0.26,
-   "effect_reported": "r = 0.26, p < .05 (not FDR-significant)",
-   "corrected": "FALSE",
-   "correction_method": "none (FDR q > .1)",
-   "source_location": "Results; Table 3",
-   "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
-  },
-  {
-   "exposure_variable": "Unlock duration and number of unlocks in other time epochs (9 AM-6 PM, 6 PM-0 AM, 24 h)",
-   "exposure_label": "More smartphone use",
-   "direction": "ns",
-   "source_location": "Results; Table 3",
-   "extractor_notes": "Not significant."
-  }
- ]
+  "findings": [
+    {
+      "exposure_variable": "Phone unlock duration, 0-9 AM (passive sensing, one term)",
+      "exposure_label": "More night-time / early-morning smartphone screen time",
+      "direction": "positive",
+      "effect_r": 0.276,
+      "effect_reported": "r = 0.276, p < .05 (not FDR-significant)",
+      "corrected": "FALSE",
+      "correction_method": "none (FDR q > .1)",
+      "source_location": "Results; Table 3",
+      "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
+    },
+    {
+      "exposure_variable": "Number of phone unlocks, 0-9 AM",
+      "exposure_label": "More frequent smartphone checking (unlocks)",
+      "direction": "positive",
+      "effect_r": 0.253,
+      "effect_reported": "r = 0.253, p < .05 (not FDR-significant)",
+      "corrected": "FALSE",
+      "correction_method": "none (FDR q > .1)",
+      "source_location": "Results; Table 3",
+      "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
+    },
+    {
+      "exposure_variable": "Day-to-day variability of number of unlocks (24 h)",
+      "exposure_label": "More variable smartphone checking",
+      "direction": "positive",
+      "effect_r": 0.26,
+      "effect_reported": "r = 0.26, p < .05 (not FDR-significant)",
+      "corrected": "FALSE",
+      "correction_method": "none (FDR q > .1)",
+      "source_location": "Results; Table 3",
+      "extractor_notes": "Seed-to-target RSFC between vmPFC and right amygdala (n = 75)."
+    },
+    {
+      "exposure_variable": "Unlock duration and number of unlocks in other time epochs (9 AM-6 PM, 6 PM-0 AM, 24 h)",
+      "exposure_label": "More smartphone use",
+      "direction": "ns",
+      "source_location": "Results; Table 3",
+      "extractor_notes": "Not significant."
+    }
+  ]
 }

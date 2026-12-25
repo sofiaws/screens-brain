@@ -1,181 +1,183 @@
 {
- "papers": {
-  "paper_id": "R0003",
-  "authors": "Arekatla S, Barrows A, Cioffredi LA, Albaugh MD, Allgaier N, Allred M, Baranger D, Potter A, Garavan HP, Chaarani B",
-  "year": 2026,
-  "title": "Longitudinal associations between screen time activities and working memory neural signatures in adolescents: Sex differences and contextual moderation",
-  "doi": "10.1016/j.dcn.2026.101836",
-  "preprint": "false",
-  "sample_id": "R0003-ABCD-Y0Y6",
-  "design": "Longitudinal",
-  "fmri_types": "Task",
-  "task_domains": "Working memory (n-back); Reward (MID); Inhibitory control (SST)",
-  "media_domains": "TV / video; Smartphone; Social media",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "ABCD-STQ",
-  "platforms": "Facebook; Twitter; Instagram",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "Age; Sex; Race / ethnicity; Head motion; IQ; Sleep; Physical activity; Family conflict; Site / scanner",
-  "moderators": "Sex; Physical activity; Sleep; Family conflict",
-  "mental_health_measures": "Internalizing; Externalizing",
-  "source_location": "Methods 2.1-2.9",
-  "extractor_notes": "ABCD baseline, Y2, Y4, Y6 (release 6.0). Brain measure = multivariate EN-back 'neural signature' (elastic-net classifier of 2-back vs 0-back activation over 166 Destrieux/aseg ROIs; individual score = prediction difference). LME with NS predicting each screen activity. Video gaming results (beta = -0.01, p = .02; males -0.022) NOT coded (out of scope). Nominal three-way interactions with family conflict / physical activity not coded. New vocab: covariates 'IQ', 'Physical activity', 'Family conflict'; moderators 'Physical activity', 'Sleep', 'Family conflict'."
- },
- "samples": [
-  {
-   "sample_id": "R0003-ABCD-Y0Y6",
-   "cohort": "ABCD",
-   "wave": "Baseline, Year 2, Year 4, Year 6",
-   "country": "USA",
-   "n": 9931,
-   "age_min": 9,
-   "age_max": 17,
-   "age_mean": 13.0,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Results 3.1; Table 1",
-   "extractor_notes": "47.2% female. Mean ages 10.0, 12.0, 14.2, 16.1 y at the four waves; mean across waves ~13.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Working memory (n-back)",
-  "analysis_level": "Predictive model",
-  "metric": "EN-back neural signature (multivariate classifier score)",
-  "region": "",
-  "association_type": "Direct",
-  "task_contrast": "2-back vs 0-back (signature)",
-  "corrected": "TRUE",
-  "correction_method": "FDR"
- },
- "findings": [
-  {
-   "exposure_variable": "Weekly TV / movie watching (whole sample)",
-   "exposure_label": "More TV and movie watching",
-   "direction": "negative",
-   "effect_reported": "beta = -0.031, p = 0.0003",
-   "p_value": 0.0003,
-   "source_location": "Results 3.2; Figure 3a",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
+  "papers": {
+    "paper_id": "R0003",
+    "authors": "Arekatla S, Barrows A, Cioffredi LA, Albaugh MD, Allgaier N, Allred M, Baranger D, Potter A, Garavan HP, Chaarani B",
+    "year": 2026,
+    "title": "Longitudinal associations between screen time activities and working memory neural signatures in adolescents: Sex differences and contextual moderation",
+    "doi": "10.1016/j.dcn.2026.101836",
+    "preprint": "false",
+    "sample_id": "R0003-ABCD-Y0Y6",
+    "design": "Longitudinal",
+    "fmri_types": "Task",
+    "task_domains": "Working memory (n-back); Reward (MID); Inhibitory control (SST)",
+    "media_domains": "TV / video; Smartphone; Social media",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "ABCD-STQ",
+    "platforms": "Facebook; Twitter; Instagram",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "Age; Sex; Race / ethnicity; Head motion; IQ; Sleep; Physical activity; Family conflict; Site / scanner",
+    "moderators": "Sex; Physical activity; Sleep; Family conflict",
+    "mental_health_measures": "Internalizing; Externalizing",
+    "source_location": "Methods 2.1-2.9",
+    "extractor_notes": "ABCD baseline, Y2, Y4, Y6 (release 6.0). Brain measure = multivariate EN-back 'neural signature' (elastic-net classifier of 2-back vs 0-back activation over 166 Destrieux/aseg ROIs; individual score = prediction difference). LME with NS predicting each screen activity. Video gaming results (beta = -0.01, p = .02; males -0.022) NOT coded (out of scope). Nominal three-way interactions with family conflict / physical activity not coded. New vocab: covariates 'IQ', 'Physical activity', 'Family conflict'; moderators 'Physical activity', 'Sleep', 'Family conflict'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "exposure_variable": "Weekly texting (whole sample)",
-   "exposure_label": "More texting",
-   "direction": "negative",
-   "effect_reported": "beta = -0.026, p = 0.003",
-   "p_value": 0.003,
-   "source_location": "Results 3.2; Figure 3a",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
+  "samples": [
+    {
+      "sample_id": "R0003-ABCD-Y0Y6",
+      "cohort": "ABCD",
+      "wave": "Baseline, Year 2, Year 4, Year 6",
+      "country": "USA",
+      "n": 9931,
+      "age_min": 9,
+      "age_max": 17,
+      "age_mean": 13.0,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Results 3.1; Table 1",
+      "extractor_notes": "47.2% female. Mean ages 10.0, 12.0, 14.2, 16.1 y at the four waves; mean across waves ~13.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Working memory (n-back)",
+    "analysis_level": "Predictive model",
+    "metric": "EN-back neural signature (multivariate classifier score)",
+    "region": "",
+    "association_type": "Direct",
+    "task_contrast": "2-back vs 0-back (signature)",
+    "corrected": "TRUE",
+    "correction_method": "FDR"
   },
-  {
-   "exposure_variable": "Weekly social networking site use (whole sample)",
-   "exposure_label": "More social media use",
-   "direction": "ns",
-   "effect_reported": "beta = -0.011, p = 0.11",
-   "p_value": 0.11,
-   "source_location": "Results 3.2; Figure 3a",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
-  },
-  {
-   "exposure_variable": "Weekly TV / movie watching (males)",
-   "exposure_label": "More TV and movie watching",
-   "direction": "negative",
-   "effect_reported": "beta = -0.049, p = 0.001",
-   "p_value": 0.001,
-   "source_location": "Results 3.3; Figure 3c",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. p < .001."
-  },
-  {
-   "exposure_variable": "Weekly texting (males)",
-   "exposure_label": "More texting",
-   "direction": "negative",
-   "effect_reported": "beta = -0.041, p = 0.001",
-   "p_value": 0.001,
-   "source_location": "Results 3.3; Figure 3c",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. p < .001."
-  },
-  {
-   "exposure_variable": "Weekly social networking site use (males)",
-   "exposure_label": "More social media use",
-   "direction": "negative",
-   "effect_reported": "beta = -0.022, p = 0.033",
-   "p_value": 0.033,
-   "source_location": "Results 3.3; Figure 3c",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. "
-  },
-  {
-   "exposure_variable": "Weekly TV / movie watching (females)",
-   "exposure_label": "More TV and movie watching",
-   "direction": "ns",
-   "effect_reported": "beta = -0.005, p = 0.5",
-   "p_value": 0.5,
-   "source_location": "Results 3.3; Figure 3b",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
-  },
-  {
-   "exposure_variable": "Weekly texting (females)",
-   "exposure_label": "More texting",
-   "direction": "ns",
-   "effect_reported": "beta = -0.005, p = 0.5",
-   "p_value": 0.5,
-   "source_location": "Results 3.3; Figure 3b",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
-  },
-  {
-   "exposure_variable": "Weekly social networking site use (females)",
-   "exposure_label": "More social media use",
-   "direction": "ns",
-   "effect_reported": "beta = -0.005, p = 0.5",
-   "p_value": 0.5,
-   "source_location": "Results 3.3; Figure 3b",
-   "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
-  },
-  {
-   "exposure_variable": "Weekly social networking site use x neural signature",
-   "exposure_label": "More social media use",
-   "association_type": "Moderation",
-   "moderated_outcome": "Internalizing problems (CBCL)",
-   "direction": "positive",
-   "effect_reported": "interaction beta = 0.035, p = 0.006, FDR < .05",
-   "p_value": 0.006,
-   "source_location": "Results 3.4.2",
-   "extractor_notes": "Two-way NS x screen activity interaction predicting CBCL internalizing; direction of the conditional slopes not described in text."
-  },
-  {
-   "exposure_variable": "Weekly texting x neural signature",
-   "exposure_label": "More texting",
-   "association_type": "Moderation",
-   "moderated_outcome": "Internalizing problems (CBCL)",
-   "direction": "positive",
-   "effect_reported": "interaction beta = 0.043, p = 0.0046, FDR < .05",
-   "p_value": 0.0046,
-   "source_location": "Results 3.4.2",
-   "extractor_notes": "Two-way NS x screen activity interaction predicting CBCL internalizing; direction of the conditional slopes not described in text."
-  },
-  {
-   "exposure_variable": "TV, texting and social media (all ABCD screen activities)",
-   "exposure_label": "More screen media activity",
-   "task_domain": "Reward (MID)",
-   "task_contrast": "MID neural signature",
-   "direction": "ns",
-   "effect_reported": "no associations (Supplementary S1)",
-   "source_location": "Results 3.2; Supplementary Material S1",
-   "extractor_notes": "Specificity check: analogous neural signature for the MID task showed no associations."
-  },
-  {
-   "exposure_variable": "Weekly social networking site use",
-   "exposure_label": "More social media use",
-   "task_domain": "Inhibitory control (SST)",
-   "task_contrast": "SST neural signature, incorrect stop vs correct go",
-   "direction": "unclear",
-   "effect_reported": "association reported (Supplementary S1); direction not in main text",
-   "source_location": "Results 3.2; Supplementary Material S1",
-   "extractor_notes": "SST associations limited to video gaming and social media use."
-  }
- ]
+  "findings": [
+    {
+      "exposure_variable": "Weekly TV / movie watching (whole sample)",
+      "exposure_label": "More TV and movie watching",
+      "direction": "negative",
+      "effect_reported": "beta = -0.031, p = 0.0003",
+      "p_value": 0.0003,
+      "source_location": "Results 3.2; Figure 3a",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
+    },
+    {
+      "exposure_variable": "Weekly texting (whole sample)",
+      "exposure_label": "More texting",
+      "direction": "negative",
+      "effect_reported": "beta = -0.026, p = 0.003",
+      "p_value": 0.003,
+      "source_location": "Results 3.2; Figure 3a",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
+    },
+    {
+      "exposure_variable": "Weekly social networking site use (whole sample)",
+      "exposure_label": "More social media use",
+      "direction": "ns",
+      "effect_reported": "beta = -0.011, p = 0.11",
+      "p_value": 0.11,
+      "source_location": "Results 3.2; Figure 3a",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), whole sample. "
+    },
+    {
+      "exposure_variable": "Weekly TV / movie watching (males)",
+      "exposure_label": "More TV and movie watching",
+      "direction": "negative",
+      "effect_reported": "beta = -0.049, p = 0.001",
+      "p_value": 0.001,
+      "source_location": "Results 3.3; Figure 3c",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. p < .001."
+    },
+    {
+      "exposure_variable": "Weekly texting (males)",
+      "exposure_label": "More texting",
+      "direction": "negative",
+      "effect_reported": "beta = -0.041, p = 0.001",
+      "p_value": 0.001,
+      "source_location": "Results 3.3; Figure 3c",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. p < .001."
+    },
+    {
+      "exposure_variable": "Weekly social networking site use (males)",
+      "exposure_label": "More social media use",
+      "direction": "negative",
+      "effect_reported": "beta = -0.022, p = 0.033",
+      "p_value": 0.033,
+      "source_location": "Results 3.3; Figure 3c",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), males. "
+    },
+    {
+      "exposure_variable": "Weekly TV / movie watching (females)",
+      "exposure_label": "More TV and movie watching",
+      "direction": "ns",
+      "effect_reported": "beta = -0.005, p = 0.5",
+      "p_value": 0.5,
+      "source_location": "Results 3.3; Figure 3b",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
+    },
+    {
+      "exposure_variable": "Weekly texting (females)",
+      "exposure_label": "More texting",
+      "direction": "ns",
+      "effect_reported": "beta = -0.005, p = 0.5",
+      "p_value": 0.5,
+      "source_location": "Results 3.3; Figure 3b",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
+    },
+    {
+      "exposure_variable": "Weekly social networking site use (females)",
+      "exposure_label": "More social media use",
+      "direction": "ns",
+      "effect_reported": "beta = -0.005, p = 0.5",
+      "p_value": 0.5,
+      "source_location": "Results 3.3; Figure 3b",
+      "extractor_notes": "Standardised beta from LME (screen time ~ NS + covariates; site and participant random effects), females. All |beta| < .005, p >= .05 (exact values in figure only)."
+    },
+    {
+      "exposure_variable": "Weekly social networking site use x neural signature",
+      "exposure_label": "More social media use",
+      "association_type": "Moderation",
+      "moderated_outcome": "Internalizing problems (CBCL)",
+      "direction": "positive",
+      "effect_reported": "interaction beta = 0.035, p = 0.006, FDR < .05",
+      "p_value": 0.006,
+      "source_location": "Results 3.4.2",
+      "extractor_notes": "Two-way NS x screen activity interaction predicting CBCL internalizing; direction of the conditional slopes not described in text."
+    },
+    {
+      "exposure_variable": "Weekly texting x neural signature",
+      "exposure_label": "More texting",
+      "association_type": "Moderation",
+      "moderated_outcome": "Internalizing problems (CBCL)",
+      "direction": "positive",
+      "effect_reported": "interaction beta = 0.043, p = 0.0046, FDR < .05",
+      "p_value": 0.0046,
+      "source_location": "Results 3.4.2",
+      "extractor_notes": "Two-way NS x screen activity interaction predicting CBCL internalizing; direction of the conditional slopes not described in text."
+    },
+    {
+      "exposure_variable": "TV, texting and social media (all ABCD screen activities)",
+      "exposure_label": "More screen media activity",
+      "task_domain": "Reward (MID)",
+      "task_contrast": "MID neural signature",
+      "direction": "ns",
+      "effect_reported": "no associations (Supplementary S1)",
+      "source_location": "Results 3.2; Supplementary Material S1",
+      "extractor_notes": "Specificity check: analogous neural signature for the MID task showed no associations."
+    },
+    {
+      "exposure_variable": "Weekly social networking site use",
+      "exposure_label": "More social media use",
+      "task_domain": "Inhibitory control (SST)",
+      "task_contrast": "SST neural signature, incorrect stop vs correct go",
+      "direction": "unclear",
+      "effect_reported": "association reported (Supplementary S1); direction not in main text",
+      "source_location": "Results 3.2; Supplementary Material S1",
+      "extractor_notes": "SST associations limited to video gaming and social media use."
+    }
+  ]
 }

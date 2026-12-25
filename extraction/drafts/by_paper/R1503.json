@@ -1,88 +1,90 @@
 {
- "papers": {
-  "paper_id": "R1503",
-  "authors": "Oweda J, Schmitgen MM, Henemann GM, Gerdes M, Wolf RC",
-  "year": 2025,
-  "title": "Machine learning based classification of excessive smartphone users via neuronal cue reactivity",
-  "doi": "10.1016/j.pscychresns.2024.111903",
-  "preprint": "false",
-  "sample_id": "R1503-HD-CS; R1503-HD-LONG",
-  "design": "Case-control",
-  "fmri_types": "Task",
-  "task_domains": "Cue reactivity",
-  "media_domains": "Smartphone",
-  "exposure_construct": "Problematic use",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "SAS-SV",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "Smartphone / social media addiction symptoms",
-  "source_location": "Methods",
-  "extractor_notes": "Machine-learning classification of excessive vs non-excessive smartphone users from smartphone cue-reactivity activation (Heidelberg). Reuses data from Horvath et al. 2020 / Schmitgen et al. 2020 (cross-sectional) and the ongoing restriction study (R0046 / R1767) - NOT independent samples; coded as the same cohort. One finding per model (predictive model rule)."
- },
- "samples": [
-  {
-   "sample_id": "R1503-HD-CS",
-   "cohort": "Heidelberg PSU sample",
-   "wave": "",
-   "country": "Germany",
-   "n": 42,
-   "age_min": 18,
-   "age_max": 30,
-   "age_mean": "",
-   "clinical_condition": "Problematic smartphone use",
-   "clinical_criteria": "SAS-SV > 31 (male) / > 33 (female); 20 ESU + 22 controls",
-   "source_location": "Methods 2.1",
-   "extractor_notes": "Full cohort name: Heidelberg PSU cross-sectional sample (Horvath 2020 / Schmitgen 2020). Cross-sectional dataset (Horvath 2020 / Schmitgen 2020 participants).",
-   "age_sd": ""
+  "papers": {
+    "paper_id": "R1503",
+    "authors": "Oweda J, Schmitgen MM, Henemann GM, Gerdes M, Wolf RC",
+    "year": 2025,
+    "title": "Machine learning based classification of excessive smartphone users via neuronal cue reactivity",
+    "doi": "10.1016/j.pscychresns.2024.111903",
+    "preprint": "false",
+    "sample_id": "R1503-HD-CS; R1503-HD-LONG",
+    "design": "Case-control",
+    "fmri_types": "Task",
+    "task_domains": "Cue reactivity",
+    "media_domains": "Smartphone",
+    "exposure_construct": "Problematic use",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "SAS-SV",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "Smartphone / social media addiction symptoms",
+    "source_location": "Methods",
+    "extractor_notes": "Machine-learning classification of excessive vs non-excessive smartphone users from smartphone cue-reactivity activation (Heidelberg). Reuses data from Horvath et al. 2020 / Schmitgen et al. 2020 (cross-sectional) and the ongoing restriction study (R0046 / R1767) - NOT independent samples; coded as the same cohort. One finding per model (predictive model rule).",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "sample_id": "R1503-HD-LONG",
-   "cohort": "Heidelberg restriction study",
-   "wave": "",
-   "country": "Germany",
-   "n": 36,
-   "age_min": 18,
-   "age_max": 29,
-   "age_mean": "",
-   "clinical_condition": "Problematic smartphone use",
-   "clinical_criteria": "19 ESU + 17 controls",
-   "source_location": "Methods 2.1",
-   "extractor_notes": "Full cohort name: Heidelberg smartphone restriction study (Haage / Schmitgen). Longitudinal restriction dataset (same participants as R0046 / R1767).",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Cue reactivity",
-  "analysis_level": "Predictive model",
-  "association_type": "Direct",
-  "exposure_variable": "Excessive smartphone use vs controls (SAS-SV groups)",
-  "exposure_label": "Excessive smartphone use vs controls",
-  "corrected": "TRUE",
-  "correction_method": "cross-validation (repeated k-fold)"
- },
- "findings": [
-  {
-   "region": "",
-   "metric": "SVM classifier (cue-reactivity ROI activations, RFE 16 features), cross-sectional dataset",
-   "direction": "positive",
-   "effect_reported": "cross-validated accuracy 79.9% (SD 18.0%)",
-   "source_location": "Results 3.1; Table 1",
-   "extractor_notes": "Features most often selected: right anterior cingulate, right angular, right SFG, right medial SFG (Phone > Neutral); left frontal operculum (Phone ON > OFF). Accuracy, not a correlation - effect_r left blank. Positive = classifier separates groups above chance."
+  "samples": [
+    {
+      "sample_id": "R1503-HD-CS",
+      "cohort": "Heidelberg PSU sample",
+      "wave": "",
+      "country": "Germany",
+      "n": 42,
+      "age_min": 18,
+      "age_max": 30,
+      "age_mean": "",
+      "clinical_condition": "Problematic smartphone use",
+      "clinical_criteria": "SAS-SV > 31 (male) / > 33 (female); 20 ESU + 22 controls",
+      "source_location": "Methods 2.1",
+      "extractor_notes": "Full cohort name: Heidelberg PSU cross-sectional sample (Horvath 2020 / Schmitgen 2020). Cross-sectional dataset (Horvath 2020 / Schmitgen 2020 participants).",
+      "age_sd": ""
+    },
+    {
+      "sample_id": "R1503-HD-LONG",
+      "cohort": "Heidelberg restriction study",
+      "wave": "",
+      "country": "Germany",
+      "n": 36,
+      "age_min": 18,
+      "age_max": 29,
+      "age_mean": "",
+      "clinical_condition": "Problematic smartphone use",
+      "clinical_criteria": "19 ESU + 17 controls",
+      "source_location": "Methods 2.1",
+      "extractor_notes": "Full cohort name: Heidelberg smartphone restriction study (Haage / Schmitgen). Longitudinal restriction dataset (same participants as R0046 / R1767).",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Cue reactivity",
+    "analysis_level": "Predictive model",
+    "association_type": "Direct",
+    "exposure_variable": "Excessive smartphone use vs controls (SAS-SV groups)",
+    "exposure_label": "Excessive smartphone use vs controls",
+    "corrected": "TRUE",
+    "correction_method": "cross-validation (repeated k-fold)"
   },
-  {
-   "region": "",
-   "metric": "SVM classifier, cross-sectional + longitudinal datasets combined",
-   "direction": "positive",
-   "effect_reported": "cross-validated accuracy 78.9% (SD 12.8%)",
-   "source_location": "Results 3.2; Table 2",
-   "extractor_notes": "Top features: right ACC, right cerebellum, left posterior insula, right SFG (Phone > Neutral); right orbital IFG, right planum polare (ON > OFF). External validation on the longitudinal data was weaker (see paper)."
-  }
- ]
+  "findings": [
+    {
+      "region": "",
+      "metric": "SVM classifier (cue-reactivity ROI activations, RFE 16 features), cross-sectional dataset",
+      "direction": "positive",
+      "effect_reported": "cross-validated accuracy 79.9% (SD 18.0%)",
+      "source_location": "Results 3.1; Table 1",
+      "extractor_notes": "Features most often selected: right anterior cingulate, right angular, right SFG, right medial SFG (Phone > Neutral); left frontal operculum (Phone ON > OFF). Accuracy, not a correlation - effect_r left blank. Positive = classifier separates groups above chance."
+    },
+    {
+      "region": "",
+      "metric": "SVM classifier, cross-sectional + longitudinal datasets combined",
+      "direction": "positive",
+      "effect_reported": "cross-validated accuracy 78.9% (SD 12.8%)",
+      "source_location": "Results 3.2; Table 2",
+      "extractor_notes": "Top features: right ACC, right cerebellum, left posterior insula, right SFG (Phone > Neutral); right orbital IFG, right planum polare (ON > OFF). External validation on the longitudinal data was weaker (see paper)."
+    }
+  ]
 }

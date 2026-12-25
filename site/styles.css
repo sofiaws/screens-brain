@@ -354,3 +354,25 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 .quarto-dashboard aside.sidebar form:has(input[type=range]) > div { display: flex; gap: 8px; align-items: center; width: 100%; }
 .quarto-dashboard aside.sidebar form input[type=number] { width: 3.6em; flex: 0 0 auto; }
 .quarto-dashboard aside.sidebar form input[type=range] { flex: 1 1 auto; width: auto; min-width: 0; }
+
+/* Filter rail (2026-12-25): reset button, pairs that mirror the "At a glance" rows, range pills */
+.sbr-resetall { width: 100%; margin: 0 0 12px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--sbr-accent); background: var(--sbr-surface);
+  color: var(--sbr-accent); font-weight: 600; font-size: .88rem; cursor: pointer; }
+.sbr-resetall:hover { background: var(--sbr-sage); }
+.quarto-dashboard aside.sidebar .sbr-tree { margin: 0 0 18px; }
+.quarto-dashboard aside.sidebar .sbr-tree.sbr-fpair { margin-bottom: 5px; }
+.quarto-dashboard aside.sidebar form.sbr-pair-end, .quarto-dashboard aside.sidebar form { margin-bottom: 18px; }
+.sbr-count-help { margin: -6px 0 16px; line-height: 1.35; }
+.sbr-range-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+.sbr-range-row label { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.sbr-range-row input[type=number] { width: 4.6em; padding: 3px 6px; border: 1px solid var(--sbr-line); border-radius: 8px; background: var(--sbr-surface); color: var(--sbr-ink); font: inherit; }
+.sbr-range-row input[type=number]:focus { outline: 2px solid var(--sbr-accent); outline-offset: 0; }
+.sbr-range-dash, .sbr-range-unit { color: var(--sbr-muted); }
+.sbr-range-extra { margin-top: 4px; }
+.sbr-subhead { margin: 16px 0 2px; font-weight: 700; color: var(--sbr-emph); }
+.quarto-dashboard aside.sidebar .sbr-tree { padding: 0 !important; }
+.quarto-dashboard aside.sidebar .cell-output-display:has(> div > div > div > .sbr-tree), .quarto-dashboard aside.sidebar .cell-output-display:has(.sbr-tree) { margin: 0 !important; padding: 0 !important; }
+.sbr-count-help { margin: 2px 0 18px; }
+.quarto-dashboard aside.sidebar .sbr-tree > details.sbr-fsec { margin: 0; }
+.sbr-tag.t-access { background: #fbe9d9; color: #8a4518; font-weight: 600; }
+.sbr-access-note { font-size: .78rem; color: #8a4518; margin: 3px 0; }

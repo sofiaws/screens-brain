@@ -1,272 +1,274 @@
 {
- "papers": {
-  "paper_id": "R1433",
-  "authors": "Bai K, Wu BJ, Wang ZZ, Cao XJ, Dou JQ, Jiang XY, Zhao SS, Chen ZH, Li YT, Shang YX, Yang G, Han Y, Feng XL, Hu B, Wang W, Zhou TX",
-  "year": 2026,
-  "title": "Effects of Social Media Use on Brain Dynamics in Young Male Adults: Multistage Concurrent Electroencephalography-Functional Magnetic Resonance Imaging Study",
-  "doi": "10.2196/86963",
-  "preprint": "false",
-  "sample_id": "R1433-HSMU; R1433-LSMU",
-  "design": "Experimental",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "Social media",
-  "exposure_construct": "Social media time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "",
-  "platforms": "Weibo",
-  "study_type": "Acute exposure experiment",
-  "analysis_approach": "Whole-brain",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "",
-  "source_location": "Methods (Participant recruitment, Study design, fMRI analyses, Statistical analysis)",
-  "extractor_notes": "Male students; heavy vs light users by self-reported daily social media time (top-10 Chinese platforms). Baseline rest scan, then 2 h of Weibo browsing on a smartphone followed by simultaneous EEG-fMRI rest. EEG microstate results NOT coded (EEG out of scope). No non-social-media control session, so post-pre changes may include time / fatigue effects. Post-task group x time interactions not reported (within-group tests only). New vocab: network 'Cerebellar'."
- },
- "samples": [
-  {
-   "sample_id": "R1433-HSMU",
-   "cohort": "Xi'an social media EEG-fMRI study",
-   "wave": "",
-   "country": "China",
-   "n": 30,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 21.13,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Table 1",
-   "extractor_notes": "Full cohort name: Fourth Military Medical University social media EEG-fMRI study (Xi'an). All male; social media 2.05 h/day. Age SD from Table 1.",
-   "age_sd": "0.72"
+  "papers": {
+    "paper_id": "R1433",
+    "authors": "Bai K, Wu BJ, Wang ZZ, Cao XJ, Dou JQ, Jiang XY, Zhao SS, Chen ZH, Li YT, Shang YX, Yang G, Han Y, Feng XL, Hu B, Wang W, Zhou TX",
+    "year": 2026,
+    "title": "Effects of Social Media Use on Brain Dynamics in Young Male Adults: Multistage Concurrent Electroencephalography-Functional Magnetic Resonance Imaging Study",
+    "doi": "10.2196/86963",
+    "preprint": "false",
+    "sample_id": "R1433-HSMU; R1433-LSMU",
+    "design": "Experimental",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "Social media",
+    "exposure_construct": "Social media time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "",
+    "platforms": "Weibo",
+    "study_type": "Acute exposure experiment",
+    "analysis_approach": "Whole-brain",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "",
+    "source_location": "Methods (Participant recruitment, Study design, fMRI analyses, Statistical analysis)",
+    "extractor_notes": "Male students; heavy vs light users by self-reported daily social media time (top-10 Chinese platforms). Baseline rest scan, then 2 h of Weibo browsing on a smartphone followed by simultaneous EEG-fMRI rest. EEG microstate results NOT coded (EEG out of scope). No non-social-media control session, so post-pre changes may include time / fatigue effects. Post-task group x time interactions not reported (within-group tests only). New vocab: network 'Cerebellar'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "sample_id": "R1433-LSMU",
-   "cohort": "Xi'an social media EEG-fMRI study",
-   "wave": "",
-   "country": "China",
-   "n": 19,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 20.79,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Table 1",
-   "extractor_notes": "Full cohort name: Fourth Military Medical University social media EEG-fMRI study (Xi'an). All male; social media 0.41 h/day. Age SD from Table 1.",
-   "age_sd": "1.01"
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "corrected": "TRUE",
-  "correction_method": "GRF (voxel p < .005, cluster p < .05) / NBS"
- },
- "findings": [
-  {
-   "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
-   "exposure_label": "Heavy vs light social media use",
-   "region": "whole-brain (no clusters)",
-   "metric": "sALFF",
-   "direction": "ns",
-   "source_location": "Results, Baseline differences; Figure 2A",
-   "extractor_notes": "No baseline sALFF group difference."
+  "samples": [
+    {
+      "sample_id": "R1433-HSMU",
+      "cohort": "Xi'an social media EEG-fMRI study",
+      "wave": "",
+      "country": "China",
+      "n": 30,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 21.13,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Table 1",
+      "extractor_notes": "Full cohort name: Fourth Military Medical University social media EEG-fMRI study (Xi'an). All male; social media 2.05 h/day. Age SD from Table 1.",
+      "age_sd": "0.72"
+    },
+    {
+      "sample_id": "R1433-LSMU",
+      "cohort": "Xi'an social media EEG-fMRI study",
+      "wave": "",
+      "country": "China",
+      "n": 19,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 20.79,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Table 1",
+      "extractor_notes": "Full cohort name: Fourth Military Medical University social media EEG-fMRI study (Xi'an). All male; social media 0.41 h/day. Age SD from Table 1.",
+      "age_sd": "1.01"
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "corrected": "TRUE",
+    "correction_method": "GRF (voxel p < .005, cluster p < .05) / NBS"
   },
-  {
-   "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
-   "exposure_label": "Heavy vs light social media use",
-   "region": "caudal middle frontal",
-   "hemisphere": "right",
-   "metric": "dALFF variability",
-   "direction": "negative",
-   "source_location": "Results, Baseline differences; Figure 2D",
-   "extractor_notes": "AAL Frontal_Mid_R; DK mapping by name (middle frontal; rostral vs caudal not specified). GRF voxel p < .005, cluster p < .05."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "superior temporal",
-   "hemisphere": "",
-   "metric": "sALFF",
-   "direction": "positive",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): temporal lobe (unspecified). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left middle frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "superior frontal",
-   "hemisphere": "left",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left superior frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "superior frontal",
-   "hemisphere": "left",
-   "metric": "dALFF variability",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left superior medial frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "middle temporal",
-   "hemisphere": "left",
-   "metric": "sALFF",
-   "direction": "positive",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left middle temporal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "cerebellum",
-   "hemisphere": "right",
-   "metric": "sALFF",
-   "direction": "positive",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): right cerebellum 9. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "inferior temporal",
-   "hemisphere": "right",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): right inferior temporal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left superior parietal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "superior frontal",
-   "hemisphere": "",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): prefrontal cortex (unspecified). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "cerebellum",
-   "hemisphere": "left",
-   "metric": "sALFF",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left cerebellum (crus 2). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "metric": "dALFF variability",
-   "direction": "negative",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): left middle frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "region": "pericalcarine",
-   "hemisphere": "right",
-   "metric": "dALFF variability",
-   "direction": "positive",
-   "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
-   "extractor_notes": "Paper label (AAL): right calcarine cortex. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "analysis_level": "Graph metrics",
-   "metric": "Whole-brain static FC (NBS; nearly all subnetworks except visual)",
-   "region": "",
-   "direction": "positive",
-   "source_location": "Results, Divergent FC changes; Figure 3A",
-   "extractor_notes": "NBS, permutation p < .05; AAL atlas. Increase across nearly the entire resting-state network excluding the visual network."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "analysis_level": "Within-network",
-   "network_a": "Visual",
-   "network_b": "Visual",
-   "metric": "Static FC (NBS)",
-   "direction": "negative",
-   "source_location": "Results, Divergent FC changes; Figure 3B",
-   "extractor_notes": "Paper: decreased sFC within visual network (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "analysis_level": "Between-network",
-   "network_a": "Visual",
-   "network_b": "Subcortical / reward",
-   "metric": "Static FC (NBS)",
-   "direction": "negative",
-   "source_location": "Results, Divergent FC changes; Figure 3B",
-   "extractor_notes": "Paper: decreased sFC visual network - limbic system (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "analysis_level": "Between-network",
-   "network_a": "Visual",
-   "network_b": "Default mode",
-   "metric": "Static FC (NBS)",
-   "direction": "negative",
-   "source_location": "Results, Divergent FC changes; Figure 3B",
-   "extractor_notes": "Paper: decreased sFC visual network - DMN (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
-  },
-  {
-   "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
-   "exposure_label": "After vs before 2 h of social media browsing",
-   "analysis_level": "Between-network",
-   "network_a": "Visual",
-   "network_b": "Cerebellar",
-   "metric": "Static FC (NBS)",
-   "direction": "negative",
-   "source_location": "Results, Divergent FC changes; Figure 3B",
-   "extractor_notes": "Paper: decreased sFC visual network - cerebellum (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
-  },
-  {
-   "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
-   "exposure_label": "Heavy vs light social media use",
-   "analysis_level": "Graph metrics",
-   "metric": "Dynamic FC states (fractional rate, dwell time, transitions)",
-   "region": "",
-   "direction": "ns",
-   "source_location": "Results, Divergent FC changes",
-   "extractor_notes": "No significant dFC differences between groups."
-  }
- ]
+  "findings": [
+    {
+      "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
+      "exposure_label": "Heavy vs light social media use",
+      "region": "whole-brain (no clusters)",
+      "metric": "sALFF",
+      "direction": "ns",
+      "source_location": "Results, Baseline differences; Figure 2A",
+      "extractor_notes": "No baseline sALFF group difference."
+    },
+    {
+      "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
+      "exposure_label": "Heavy vs light social media use",
+      "region": "caudal middle frontal",
+      "hemisphere": "right",
+      "metric": "dALFF variability",
+      "direction": "negative",
+      "source_location": "Results, Baseline differences; Figure 2D",
+      "extractor_notes": "AAL Frontal_Mid_R; DK mapping by name (middle frontal; rostral vs caudal not specified). GRF voxel p < .005, cluster p < .05."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "superior temporal",
+      "hemisphere": "",
+      "metric": "sALFF",
+      "direction": "positive",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): temporal lobe (unspecified). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left middle frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "superior frontal",
+      "hemisphere": "left",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left superior frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "superior frontal",
+      "hemisphere": "left",
+      "metric": "dALFF variability",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left superior medial frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "middle temporal",
+      "hemisphere": "left",
+      "metric": "sALFF",
+      "direction": "positive",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left middle temporal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "cerebellum",
+      "hemisphere": "right",
+      "metric": "sALFF",
+      "direction": "positive",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): right cerebellum 9. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "inferior temporal",
+      "hemisphere": "right",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): right inferior temporal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left superior parietal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "superior frontal",
+      "hemisphere": "",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): prefrontal cortex (unspecified). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "cerebellum",
+      "hemisphere": "left",
+      "metric": "sALFF",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left cerebellum (crus 2). Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "metric": "dALFF variability",
+      "direction": "negative",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): left middle frontal gyrus. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "region": "pericalcarine",
+      "hemisphere": "right",
+      "metric": "dALFF variability",
+      "direction": "positive",
+      "source_location": "Results, Frontal lobe suppression after short-term SMU; Figure 2",
+      "extractor_notes": "Paper label (AAL): right calcarine cortex. Within-group paired test, GRF voxel p < .005, cluster p < .05. Coordinates not reported in text."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (light users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "analysis_level": "Graph metrics",
+      "metric": "Whole-brain static FC (NBS; nearly all subnetworks except visual)",
+      "region": "",
+      "direction": "positive",
+      "source_location": "Results, Divergent FC changes; Figure 3A",
+      "extractor_notes": "NBS, permutation p < .05; AAL atlas. Increase across nearly the entire resting-state network excluding the visual network."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "analysis_level": "Within-network",
+      "network_a": "Visual",
+      "network_b": "Visual",
+      "metric": "Static FC (NBS)",
+      "direction": "negative",
+      "source_location": "Results, Divergent FC changes; Figure 3B",
+      "extractor_notes": "Paper: decreased sFC within visual network (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "analysis_level": "Between-network",
+      "network_a": "Visual",
+      "network_b": "Subcortical / reward",
+      "metric": "Static FC (NBS)",
+      "direction": "negative",
+      "source_location": "Results, Divergent FC changes; Figure 3B",
+      "extractor_notes": "Paper: decreased sFC visual network - limbic system (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "analysis_level": "Between-network",
+      "network_a": "Visual",
+      "network_b": "Default mode",
+      "metric": "Static FC (NBS)",
+      "direction": "negative",
+      "source_location": "Results, Divergent FC changes; Figure 3B",
+      "extractor_notes": "Paper: decreased sFC visual network - DMN (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
+    },
+    {
+      "exposure_variable": "After vs before a 2-hour Weibo browsing session (heavy users, paired)",
+      "exposure_label": "After vs before 2 h of social media browsing",
+      "analysis_level": "Between-network",
+      "network_a": "Visual",
+      "network_b": "Cerebellar",
+      "metric": "Static FC (NBS)",
+      "direction": "negative",
+      "source_location": "Results, Divergent FC changes; Figure 3B",
+      "extractor_notes": "Paper: decreased sFC visual network - cerebellum (AAL nodes; limbic mapped to subcortical/reward). NBS p < .05."
+    },
+    {
+      "exposure_variable": "Heavy (n = 30) vs light (n = 19) social media users, baseline scan",
+      "exposure_label": "Heavy vs light social media use",
+      "analysis_level": "Graph metrics",
+      "metric": "Dynamic FC states (fractional rate, dwell time, transitions)",
+      "region": "",
+      "direction": "ns",
+      "source_location": "Results, Divergent FC changes",
+      "extractor_notes": "No significant dFC differences between groups."
+    }
+  ]
 }

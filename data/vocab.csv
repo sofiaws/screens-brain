@@ -23,15 +23,22 @@ analysis_level,Within-network,,v0.1
 analysis_level,Seed-based,,v0.1
 analysis_level,Graph metrics,,v0.1
 analysis_level,Predictive model,,v0.1
-network,Default mode,,v0.1
-network,Frontoparietal,,v0.1
-network,Cingulo-opercular,,v0.1
-network,Salience,,v0.1
-network,Dorsal attention,,v0.1
-network,Ventral attention,,v0.1
-network,Visual,,v0.1
-network,Sensorimotor,,v0.1
-network,Subcortical / reward,,v0.1
+network,Default mode,Gordon networks,v0.1
+network,Frontoparietal,Gordon networks,v0.1
+network,Cingulo-opercular,Gordon networks,v0.1
+network,Salience,Gordon networks,v0.1
+network,Dorsal attention,Gordon networks,v0.1
+network,Ventral attention,Gordon networks,v0.1
+network,Visual,Gordon networks,v0.1
+network,Sensorimotor,Gordon networks,v0.1
+network,Auditory,Gordon networks,v0.1
+network,Cingulo-parietal,Gordon networks,v0.1
+network,Retrosplenial temporal,Gordon networks,v0.1
+network,Subcortical / reward,Gordon networks,v0.1
+network,Cerebellar,Outside the standard networks,v0.1
+network,Language,Outside the standard networks,v0.1
+network,Other (multiple networks),Outside the standard networks,v0.1
+network,Other (multiple cortical networks),Outside the standard networks,v0.1
 covariate,Age,Demographics,v0.1
 covariate,Sex,Demographics,v0.1
 covariate,SES,Socioeconomic & family,v0.1
@@ -84,11 +91,11 @@ mental_health_measure,Wellbeing / life satisfaction,Wellbeing & loneliness,v0.1
 mental_health_measure,Loneliness,Wellbeing & loneliness,v0.1
 mental_health_measure,Sleep problems,Other,v0.1
 mental_health_measure,Self-harm / suicidality,Other,v0.1
-media_domain,Social media,,v0.1
-media_domain,Smartphone,,v0.1
-media_domain,Internet (general),,v0.1
-media_domain,TV / video,,v0.1
 media_domain,General screen time,,v0.1
+media_domain,Internet (general),,v0.1
+media_domain,Smartphone,,v0.1
+media_domain,TV / video,,v0.1
+media_domain,Social media,,v0.1
 media_domain,AI / chatbots,,v0.1
 task_domain,Social reward (SID),Reward & decision-making,v0.1
 task_domain,Loss aversion (mixed gambles),Reward & decision-making,v0.1

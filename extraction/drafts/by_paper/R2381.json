@@ -1,288 +1,290 @@
 {
- "papers": {
-  "authors": "Zhang X, Xie C, Chen Y, Qiu B",
-  "year": 2026,
-  "title": "Associations Among Cyberbullying Victimization, Inhibitory Control, Neural Activation of Error Processing, and Mental Health Problems in Adolescents: Neuroimaging, Retrospective Longitudinal Cohort Study Using the Adolescent Brain Cognitive Development Data",
-  "doi": "10.2196/75126",
-  "preprint": "false",
-  "platforms": "",
-  "covariates": "Age; Sex; Race / ethnicity; SES; Family conflict; Head motion; Offline victimization; Adverse childhood experiences; Social media use",
-  "moderators": "",
-  "mental_health_measures": "Internalizing; Externalizing",
-  "instrument_id": "ABCD-CYB",
-  "paper_id": "R2381",
-  "sample_id": "R2381-ABCD-Y2-Y4",
-  "design": "Longitudinal",
-  "fmri_types": "Task",
-  "task_domains": "Inhibitory control (SST)",
-  "media_domains": "Social media",
-  "exposure_construct": "Cyberbullying",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "study_type": "Real-world use",
-  "analysis_approach": "ROI",
-  "source_location": "Methods (Participants, Measures, fMRI, Covariates, Statistical Analyses); Table 2",
-  "extractor_notes": "ABCD: cyberbullying victimization at the 2-year follow-up (T1) predicting SST error-processing activation at the 4-year follow-up (T2), adjusting for T1 activation. 61 victims vs 1125 non-victims. 6 Desikan-Killiany ROIs x 2 hemispheres x 2 contrasts (24 tests), FDR corrected. Mediation of externalizing problems by activation was n.s. (not coded as a finding). New vocabulary: exposure_construct Cyberbullying; covariates Offline victimization, Adverse childhood experiences, Social media use."
- },
- "samples": [
-  {
-   "sample_id": "R2381-ABCD-Y2-Y4",
-   "cohort": "ABCD",
-   "wave": "Year 2 (cyberbullying) to Year 4 (fMRI)",
-   "country": "USA",
-   "n": 1186,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 11.96,
-   "age_sd": "",
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Methods, Participants; Table 1",
-   "extractor_notes": "46.5% female; mean age at T1; age range and SD not seen in the text (9-10 years at ABCD baseline)."
-  }
- ],
- "measures": [
-  {
-   "instrument_id": "ABCD-CYB",
-   "name": "ABCD cyberbullying question (victimization)",
-   "measure_type": "Questionnaire",
-   "measure": "Self-report",
-   "constructs": "Cyberbullying",
-   "respondent": "Child/adolescent",
-   "format": "Single question on having been cyberbullied; coded victim vs no cyberbullying experience",
-   "time_frame": "Lifetime / past year (see ABCD documentation)",
-   "platforms": "",
-   "source_location": "R2381 Methods, Measures",
-   "extractor_notes": "Exact wording and time frame in Multimedia Appendix 1 (not seen)."
-  }
- ],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Inhibitory control (SST)",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "exposure_label": "Cyberbullying victimization vs none",
-  "exposure_variable": "Cyberbullying victimization at Year 2 (victims n = 61 vs none n = 1125) predicting activation at Year 4",
-  "corrected": "TRUE",
-  "correction_method": "FDR",
-  "source_location": "Table 2; Results"
- },
- "findings": [
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "positive",
-   "effect_reported": "beta = 0.36, 95% CI 0.10 to 0.61, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
+  "papers": {
+    "authors": "Zhang X, Xie C, Chen Y, Qiu B",
+    "year": 2026,
+    "title": "Associations Among Cyberbullying Victimization, Inhibitory Control, Neural Activation of Error Processing, and Mental Health Problems in Adolescents: Neuroimaging, Retrospective Longitudinal Cohort Study Using the Adolescent Brain Cognitive Development Data",
+    "doi": "10.2196/75126",
+    "preprint": "false",
+    "platforms": "",
+    "covariates": "Age; Sex; Race / ethnicity; SES; Family conflict; Head motion; Offline victimization; Adverse childhood experiences; Social media use",
+    "moderators": "",
+    "mental_health_measures": "Internalizing; Externalizing",
+    "instrument_id": "ABCD-CYB",
+    "paper_id": "R2381",
+    "sample_id": "R2381-ABCD-Y2-Y4",
+    "design": "Longitudinal",
+    "fmri_types": "Task",
+    "task_domains": "Inhibitory control (SST)",
+    "media_domains": "Social media",
+    "exposure_construct": "Cyberbullying",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "source_location": "Methods (Participants, Measures, fMRI, Covariates, Statistical Analyses); Table 2",
+    "extractor_notes": "ABCD: cyberbullying victimization at the 2-year follow-up (T1) predicting SST error-processing activation at the 4-year follow-up (T2), adjusting for T1 activation. 61 victims vs 1125 non-victims. 6 Desikan-Killiany ROIs x 2 hemispheres x 2 contrasts (24 tests), FDR corrected. Mediation of externalizing problems by activation was n.s. (not coded as a finding). New vocabulary: exposure_construct Cyberbullying; covariates Offline victimization, Adverse childhood experiences, Social media use.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "superior parietal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "positive",
-   "effect_reported": "beta = 0.34, 95% CI 0.08 to 0.59, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
+  "samples": [
+    {
+      "sample_id": "R2381-ABCD-Y2-Y4",
+      "cohort": "ABCD",
+      "wave": "Year 2 (cyberbullying) to Year 4 (fMRI)",
+      "country": "USA",
+      "n": 1186,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 11.96,
+      "age_sd": "",
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods, Participants; Table 1",
+      "extractor_notes": "46.5% female; mean age at T1; age range and SD not seen in the text (9-10 years at ABCD baseline)."
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "ABCD-CYB",
+      "name": "ABCD cyberbullying question (victimization)",
+      "measure_type": "Questionnaire",
+      "measure": "Self-report",
+      "constructs": "Cyberbullying",
+      "respondent": "Child/adolescent",
+      "format": "Single question on having been cyberbullied; coded victim vs no cyberbullying experience",
+      "time_frame": "Lifetime / past year (see ABCD documentation)",
+      "platforms": "",
+      "source_location": "R2381 Methods, Measures",
+      "extractor_notes": "Exact wording and time frame in Multimedia Appendix 1 (not seen)."
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Inhibitory control (SST)",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "exposure_label": "Cyberbullying victimization vs none",
+    "exposure_variable": "Cyberbullying victimization at Year 2 (victims n = 61 vs none n = 1125) predicting activation at Year 4",
+    "corrected": "TRUE",
+    "correction_method": "FDR",
+    "source_location": "Table 2; Results"
   },
-  {
-   "region": "inferior parietal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.26, 95% CI 0.00 to 0.51, pFDR = .09",
-   "p_value": 0.09,
-   "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
-  },
-  {
-   "region": "inferior parietal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "positive",
-   "effect_reported": "beta = 0.32, 95% CI 0.07 to 0.57, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "medial frontal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.22, 95% CI -0.03 to 0.48, pFDR = .14",
-   "p_value": 0.14,
-   "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
-  },
-  {
-   "region": "medial frontal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.20, 95% CI -0.06 to 0.45, pFDR = .20",
-   "p_value": 0.2,
-   "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.15, 95% CI -0.10 to 0.41, pFDR = .28",
-   "p_value": 0.28,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.17, 95% CI -0.09 to 0.42, pFDR = .27",
-   "p_value": 0.27,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral anterior cingulate",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = -0.01, 95% CI -0.27 to 0.24, pFDR = .91",
-   "p_value": 0.91,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral anterior cingulate",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = -0.03, 95% CI -0.29 to 0.22, pFDR = .88",
-   "p_value": 0.88,
-   "extractor_notes": ""
-  },
-  {
-   "region": "posterior cingulate",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "ns",
-   "effect_reported": "beta = 0.27, 95% CI 0.01 to 0.53, pFDR = .09",
-   "p_value": 0.09,
-   "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
-  },
-  {
-   "region": "posterior cingulate",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct go",
-   "direction": "positive",
-   "effect_reported": "beta = 0.34, 95% CI 0.09 to 0.60, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "positive",
-   "effect_reported": "beta = 0.32, 95% CI 0.08 to 0.52, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "positive",
-   "effect_reported": "beta = 0.30, 95% CI 0.05 to 0.48, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "inferior parietal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "positive",
-   "effect_reported": "beta = 0.30, 95% CI 0.06 to 0.50, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "inferior parietal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "positive",
-   "effect_reported": "beta = 0.30, 95% CI 0.04 to 0.47, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  },
-  {
-   "region": "medial frontal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = 0.17, 95% CI -0.08 to 0.38, pFDR = .17",
-   "p_value": 0.17,
-   "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
-  },
-  {
-   "region": "medial frontal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = 0.22, 95% CI -0.06 to 0.45, pFDR = .17",
-   "p_value": 0.17,
-   "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = -0.03, 95% CI -0.28 to 0.23, pFDR = .83",
-   "p_value": 0.83,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = 0.05, 95% CI -0.21 to 0.31, pFDR = .76",
-   "p_value": 0.76,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral anterior cingulate",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = -0.06, 95% CI -0.31 to 0.20, pFDR = .76",
-   "p_value": 0.76,
-   "extractor_notes": ""
-  },
-  {
-   "region": "rostral anterior cingulate",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = -0.02, 95% CI -0.27 to 0.21, pFDR = .76",
-   "p_value": 0.76,
-   "extractor_notes": ""
-  },
-  {
-   "region": "posterior cingulate",
-   "hemisphere": "left",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "ns",
-   "effect_reported": "beta = 0.28, 95% CI 0.04 to 0.58, pFDR = .08",
-   "p_value": 0.08,
-   "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
-  },
-  {
-   "region": "posterior cingulate",
-   "hemisphere": "right",
-   "task_contrast": "incorrect stop > correct stop",
-   "direction": "positive",
-   "effect_reported": "beta = 0.34, 95% CI 0.10 to 0.60, pFDR = .04",
-   "p_value": 0.04,
-   "extractor_notes": ""
-  }
- ]
+  "findings": [
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "positive",
+      "effect_reported": "beta = 0.36, 95% CI 0.10 to 0.61, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "positive",
+      "effect_reported": "beta = 0.34, 95% CI 0.08 to 0.59, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "inferior parietal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.26, 95% CI 0.00 to 0.51, pFDR = .09",
+      "p_value": 0.09,
+      "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
+    },
+    {
+      "region": "inferior parietal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "positive",
+      "effect_reported": "beta = 0.32, 95% CI 0.07 to 0.57, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "medial frontal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.22, 95% CI -0.03 to 0.48, pFDR = .14",
+      "p_value": 0.14,
+      "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
+    },
+    {
+      "region": "medial frontal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.20, 95% CI -0.06 to 0.45, pFDR = .20",
+      "p_value": 0.2,
+      "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.15, 95% CI -0.10 to 0.41, pFDR = .28",
+      "p_value": 0.28,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.17, 95% CI -0.09 to 0.42, pFDR = .27",
+      "p_value": 0.27,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral anterior cingulate",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = -0.01, 95% CI -0.27 to 0.24, pFDR = .91",
+      "p_value": 0.91,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral anterior cingulate",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = -0.03, 95% CI -0.29 to 0.22, pFDR = .88",
+      "p_value": 0.88,
+      "extractor_notes": ""
+    },
+    {
+      "region": "posterior cingulate",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "ns",
+      "effect_reported": "beta = 0.27, 95% CI 0.01 to 0.53, pFDR = .09",
+      "p_value": 0.09,
+      "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
+    },
+    {
+      "region": "posterior cingulate",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct go",
+      "direction": "positive",
+      "effect_reported": "beta = 0.34, 95% CI 0.09 to 0.60, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "positive",
+      "effect_reported": "beta = 0.32, 95% CI 0.08 to 0.52, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "positive",
+      "effect_reported": "beta = 0.30, 95% CI 0.05 to 0.48, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "inferior parietal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "positive",
+      "effect_reported": "beta = 0.30, 95% CI 0.06 to 0.50, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "inferior parietal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "positive",
+      "effect_reported": "beta = 0.30, 95% CI 0.04 to 0.47, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    },
+    {
+      "region": "medial frontal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = 0.17, 95% CI -0.08 to 0.38, pFDR = .17",
+      "p_value": 0.17,
+      "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
+    },
+    {
+      "region": "medial frontal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = 0.22, 95% CI -0.06 to 0.45, pFDR = .17",
+      "p_value": 0.17,
+      "extractor_notes": "Paper ROI label \"medial frontal\" has no single Desikan-Killiany equivalent; kept as the paper label, so it is not shown on the brain map."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = -0.03, 95% CI -0.28 to 0.23, pFDR = .83",
+      "p_value": 0.83,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = 0.05, 95% CI -0.21 to 0.31, pFDR = .76",
+      "p_value": 0.76,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral anterior cingulate",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = -0.06, 95% CI -0.31 to 0.20, pFDR = .76",
+      "p_value": 0.76,
+      "extractor_notes": ""
+    },
+    {
+      "region": "rostral anterior cingulate",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = -0.02, 95% CI -0.27 to 0.21, pFDR = .76",
+      "p_value": 0.76,
+      "extractor_notes": ""
+    },
+    {
+      "region": "posterior cingulate",
+      "hemisphere": "left",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "ns",
+      "effect_reported": "beta = 0.28, 95% CI 0.04 to 0.58, pFDR = .08",
+      "p_value": 0.08,
+      "extractor_notes": "Standardised beta from linear mixed model (not converted to r); uncorrected p < .05 but pFDR n.s. where coded n.s."
+    },
+    {
+      "region": "posterior cingulate",
+      "hemisphere": "right",
+      "task_contrast": "incorrect stop > correct stop",
+      "direction": "positive",
+      "effect_reported": "beta = 0.34, 95% CI 0.10 to 0.60, pFDR = .04",
+      "p_value": 0.04,
+      "extractor_notes": ""
+    }
+  ]
 }

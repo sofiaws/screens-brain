@@ -1,172 +1,174 @@
 {
- "papers": {
-  "paper_id": "R1535",
-  "authors": "Liu D, Liu X, Long Y, Xiang Z, Wu Z, Liu Z, Bian D, Tang S",
-  "year": 2022,
-  "title": "Problematic smartphone use is associated with differences in static and dynamic brain functional connectivity in young adults",
-  "doi": "10.3389/fnins.2022.1010488",
-  "preprint": "false",
-  "sample_id": "R1535-CS",
-  "design": "Cross-sectional",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "Smartphone",
-  "exposure_construct": "Problematic use",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "SAS-SV",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "Age; Sex; Education; Head motion",
-  "moderators": "",
-  "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
-  "source_location": "Materials and methods",
-  "extractor_notes": "Changsha (Second Xiangya Hospital) young adults; static and dynamic (sliding-window) FC graph metrics on the Power-264 atlas correlated with SAS-SV. Same group / probably overlapping sample with R1432 (Pan 2026, hippocampal FC in internet addiction) and other Long et al. Changsha studies."
- },
- "samples": [
-  {
-   "sample_id": "R1535-CS",
-   "cohort": "Changsha young adults",
-   "wave": "",
-   "country": "China",
-   "n": 51,
-   "age_min": 18,
-   "age_max": 25,
-   "age_mean": 21.51,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Results; Table 1",
-   "extractor_notes": "Full cohort name: Second Xiangya Hospital Changsha young adult rs-fMRI sample (Long lab). 16 male.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "association_type": "Direct",
-  "exposure_variable": "Smartphone Addiction Scale - Short Version (SAS-SV)",
-  "exposure_label": "More problematic smartphone use",
-  "corrected": "TRUE",
-  "correction_method": "FDR"
- },
- "findings": [
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Global efficiency (static network)",
-   "direction": "positive",
-   "effect_r": 0.288,
-   "effect_reported": "partial r = 0.288, FDR p = 0.049",
-   "p_value": 0.049,
-   "source_location": "Results, Correlation analyses; Figure 3",
-   "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
+  "papers": {
+    "paper_id": "R1535",
+    "authors": "Liu D, Liu X, Long Y, Xiang Z, Wu Z, Liu Z, Bian D, Tang S",
+    "year": 2022,
+    "title": "Problematic smartphone use is associated with differences in static and dynamic brain functional connectivity in young adults",
+    "doi": "10.3389/fnins.2022.1010488",
+    "preprint": "false",
+    "sample_id": "R1535-CS",
+    "design": "Cross-sectional",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "Smartphone",
+    "exposure_construct": "Problematic use",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "SAS-SV",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "Age; Sex; Education; Head motion",
+    "moderators": "",
+    "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
+    "source_location": "Materials and methods",
+    "extractor_notes": "Changsha (Second Xiangya Hospital) young adults; static and dynamic (sliding-window) FC graph metrics on the Power-264 atlas correlated with SAS-SV. Same group / probably overlapping sample with R1432 (Pan 2026, hippocampal FC in internet addiction) and other Long et al. Changsha studies.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Local efficiency (static network)",
-   "direction": "positive",
-   "effect_r": 0.335,
-   "effect_reported": "partial r = 0.335, FDR p = 0.032",
-   "p_value": 0.032,
-   "source_location": "Results, Correlation analyses; Figure 3",
-   "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
+  "samples": [
+    {
+      "sample_id": "R1535-CS",
+      "cohort": "Changsha young adults",
+      "wave": "",
+      "country": "China",
+      "n": 51,
+      "age_min": 18,
+      "age_max": 25,
+      "age_mean": 21.51,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Results; Table 1",
+      "extractor_notes": "Full cohort name: Second Xiangya Hospital Changsha young adult rs-fMRI sample (Long lab). 16 male.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "association_type": "Direct",
+    "exposure_variable": "Smartphone Addiction Scale - Short Version (SAS-SV)",
+    "exposure_label": "More problematic smartphone use",
+    "corrected": "TRUE",
+    "correction_method": "FDR"
   },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Temporal variability of dynamic FC (whole network)",
-   "direction": "negative",
-   "effect_r": -0.354,
-   "effect_reported": "partial r = -0.354, FDR p = 0.032",
-   "p_value": 0.032,
-   "source_location": "Results, Correlation analyses; Figure 3",
-   "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
-  },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Characteristic path length (static network)",
-   "direction": "positive",
-   "effect_r": 0.363,
-   "effect_reported": "partial r = 0.363, FDR p = 0.023",
-   "p_value": 0.023,
-   "source_location": "Results, Correlation analyses; Figure 3",
-   "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. Validation analysis; sign is inconsistent with the positive global-efficiency correlation (paper says it 'partly validates')."
-  },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Clustering coefficient (static network)",
-   "direction": "negative",
-   "effect_r": -0.332,
-   "effect_reported": "partial r = -0.332, FDR p = 0.023",
-   "p_value": 0.023,
-   "source_location": "Results, Correlation analyses; Figure 3",
-   "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. Validation analysis; sign inconsistent with the positive local-efficiency correlation."
-  },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "Nodal degree and nodal temporal variability (264 nodes)",
-   "direction": "ns",
-   "source_location": "Results",
-   "extractor_notes": "No nodal correlations survived FDR."
-  },
-  {
-   "analysis_level": "Within-network",
-   "network_a": "Frontoparietal",
-   "network_b": "Frontoparietal",
-   "metric": "Within-network static FC",
-   "direction": "positive",
-   "effect_r": 0.458,
-   "effect_reported": "partial r = 0.458, FDR p = 0.011",
-   "p_value": 0.011,
-   "source_location": "Results; Figure 4",
-   "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
-  },
-  {
-   "analysis_level": "Within-network",
-   "network_a": "Cingulo-opercular",
-   "network_b": "Cingulo-opercular",
-   "metric": "Within-network static FC",
-   "direction": "positive",
-   "effect_r": 0.424,
-   "effect_reported": "partial r = 0.424, FDR p = 0.013",
-   "p_value": 0.013,
-   "source_location": "Results; Figure 4",
-   "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
-  },
-  {
-   "analysis_level": "Within-network",
-   "network_a": "Dorsal attention",
-   "network_b": "Dorsal attention",
-   "metric": "Within-network dynamic FC temporal variability",
-   "direction": "negative",
-   "effect_r": -0.409,
-   "effect_reported": "partial r = -0.409, FDR p = 0.038",
-   "p_value": 0.038,
-   "source_location": "Results; Figure 4",
-   "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
-  },
-  {
-   "analysis_level": "Between-network",
-   "metric": "All 36 between-subnetwork sFC / dFC measures",
-   "is_summary": "TRUE",
-   "direction": "ns",
-   "source_location": "Results; Figure 4",
-   "extractor_notes": "No significant between-subnetwork correlations."
-  },
-  {
-   "analysis_level": "Graph metrics",
-   "region": "",
-   "metric": "All network measures, group comparison",
-   "exposure_variable": "Problematic (SAS-SV >= 31/33, n = 29) vs non-problematic (n = 22) smartphone use",
-   "exposure_label": "Problematic smartphone use vs controls",
-   "direction": "ns",
-   "source_location": "Results, Group comparisons; Figure 5A",
-   "extractor_notes": "No group differences with the standard cutoff; with a post hoc stricter cutoff (>= 43/42, n = 9) most correlating measures differed (exploratory, not coded)."
-  }
- ]
+  "findings": [
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Global efficiency (static network)",
+      "direction": "positive",
+      "effect_r": 0.288,
+      "effect_reported": "partial r = 0.288, FDR p = 0.049",
+      "p_value": 0.049,
+      "source_location": "Results, Correlation analyses; Figure 3",
+      "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Local efficiency (static network)",
+      "direction": "positive",
+      "effect_r": 0.335,
+      "effect_reported": "partial r = 0.335, FDR p = 0.032",
+      "p_value": 0.032,
+      "source_location": "Results, Correlation analyses; Figure 3",
+      "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Temporal variability of dynamic FC (whole network)",
+      "direction": "negative",
+      "effect_r": -0.354,
+      "effect_reported": "partial r = -0.354, FDR p = 0.032",
+      "p_value": 0.032,
+      "source_location": "Results, Correlation analyses; Figure 3",
+      "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. "
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Characteristic path length (static network)",
+      "direction": "positive",
+      "effect_r": 0.363,
+      "effect_reported": "partial r = 0.363, FDR p = 0.023",
+      "p_value": 0.023,
+      "source_location": "Results, Correlation analyses; Figure 3",
+      "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. Validation analysis; sign is inconsistent with the positive global-efficiency correlation (paper says it 'partly validates')."
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Clustering coefficient (static network)",
+      "direction": "negative",
+      "effect_r": -0.332,
+      "effect_reported": "partial r = -0.332, FDR p = 0.023",
+      "p_value": 0.023,
+      "source_location": "Results, Correlation analyses; Figure 3",
+      "extractor_notes": "Power-264 network, AUC over density 0.10-0.34; covariates age, sex, education, mean FD. Validation analysis; sign inconsistent with the positive local-efficiency correlation."
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "Nodal degree and nodal temporal variability (264 nodes)",
+      "direction": "ns",
+      "source_location": "Results",
+      "extractor_notes": "No nodal correlations survived FDR."
+    },
+    {
+      "analysis_level": "Within-network",
+      "network_a": "Frontoparietal",
+      "network_b": "Frontoparietal",
+      "metric": "Within-network static FC",
+      "direction": "positive",
+      "effect_r": 0.458,
+      "effect_reported": "partial r = 0.458, FDR p = 0.011",
+      "p_value": 0.011,
+      "source_location": "Results; Figure 4",
+      "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
+    },
+    {
+      "analysis_level": "Within-network",
+      "network_a": "Cingulo-opercular",
+      "network_b": "Cingulo-opercular",
+      "metric": "Within-network static FC",
+      "direction": "positive",
+      "effect_r": 0.424,
+      "effect_reported": "partial r = 0.424, FDR p = 0.013",
+      "p_value": 0.013,
+      "source_location": "Results; Figure 4",
+      "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
+    },
+    {
+      "analysis_level": "Within-network",
+      "network_a": "Dorsal attention",
+      "network_b": "Dorsal attention",
+      "metric": "Within-network dynamic FC temporal variability",
+      "direction": "negative",
+      "effect_r": -0.409,
+      "effect_reported": "partial r = -0.409, FDR p = 0.038",
+      "p_value": 0.038,
+      "source_location": "Results; Figure 4",
+      "extractor_notes": "Power subnetworks (attention subnetwork mapped to dorsal attention)."
+    },
+    {
+      "analysis_level": "Between-network",
+      "metric": "All 36 between-subnetwork sFC / dFC measures",
+      "is_summary": "TRUE",
+      "direction": "ns",
+      "source_location": "Results; Figure 4",
+      "extractor_notes": "No significant between-subnetwork correlations."
+    },
+    {
+      "analysis_level": "Graph metrics",
+      "region": "",
+      "metric": "All network measures, group comparison",
+      "exposure_variable": "Problematic (SAS-SV >= 31/33, n = 29) vs non-problematic (n = 22) smartphone use",
+      "exposure_label": "Problematic smartphone use vs controls",
+      "direction": "ns",
+      "source_location": "Results, Group comparisons; Figure 5A",
+      "extractor_notes": "No group differences with the standard cutoff; with a post hoc stricter cutoff (>= 43/42, n = 9) most correlating measures differed (exploratory, not coded)."
+    }
+  ]
 }

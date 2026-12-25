@@ -4,6 +4,9 @@
 
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 export const fmtN = n => Number(n).toLocaleString("en-US");
+// What the extraction was based on, shown on paper and finding cards when it is less than the full article
+export const accessTag = p => p.fulltext_access && p.fulltext_access !== "Full text"
+  ? `<span class="sbr-tag t-access" title="${esc(p.access_note || "")}">${p.fulltext_access === "Abstract only" ? "⚠ Abstract only" : "⚠ Supplement not read"}</span>` : "";
 // "ages 9–12"; without a range "mean age 21.5 (SD 1.2)"
 export const ageText = p => !isNaN(p.age_min) && !isNaN(p.age_max) && isFinite(p.age_min) && isFinite(p.age_max) ? `ages ${p.age_min}–${p.age_max}`
   : !isNaN(p.age_mean) ? `mean age ${+p.age_mean.toFixed(1)}${!isNaN(p.age_sd) ? ` (SD ${+p.age_sd.toFixed(2)})` : ""}` : "ages not reported";
@@ -103,12 +106,19 @@ export function prep(raw) {
     task_domain: union("task_domain", findings.map(f => f.task_domain)),
     analysis_level: union("analysis_level", findings.map(f => f.analysis_level)),
     network: union("network", findings.flatMap(f => [f.network_a, f.network_b])),
+    year: [...new Set(papers.map(p => p.year).filter(isFinite))].sort((a, b) => a - b),
     clinical_group: [...new Set([...vocab.filter(r => r.variable === "clinical_condition" && r.group && r.group !== "None").map(r => r.group), ...papers.flatMap(p => p.condGroups)])],
     mental_health_group: [...new Set([...vocab.filter(r => r.variable === "mental_health_measure" && r.group).map(r => r.group), ...papers.flatMap(p => p.mhGroups)])],
     media_domain: union("media_domain", papers.flatMap(p => p.media)),
     cohort: [...new Set(papers.flatMap(p => p.cohorts))].sort(),
     country: [...new Set(papers.flatMap(p => p.countries))].sort()
   };
+  // Network matrix: Gordon networks (vocab group). The nine core networks are always drawn; other Gordon networks only when a finding uses them.
+  // Networks outside that set (cerebellar, language, "multiple networks") are listed below the matrix instead.
+  const netGroup = groupOf("network"), CORE = 9, gordon = inVocab("network").filter(n => netGroup[n] === "Gordon networks");
+  const usedNets = new Set(findings.flatMap(f => [f.network_a, f.network_b]).filter(Boolean));
+  opt.networkMatrix = gordon.filter((n, i) => i < CORE || usedNets.has(n) || n === "Subcortical / reward");
+  opt.networkOutside = opt.network.filter(n => !opt.networkMatrix.includes(n));
   // Exposure measures ordered by group so the grouped checkbox reads Questionnaire › … first
   const groups = [...new Set(opt.exposure_measure.map(m => measGroup[m]))];
   opt.exposure_measure.sort((a, b) => groups.indexOf(measGroup[a]) - groups.indexOf(measGroup[b]));
@@ -163,8 +173,10 @@ export function prep(raw) {
 }
 
 export function passFilters(p, F) {
-  const ageOk = isNaN(p.age_min) || (p.age_max >= F.ageMin && p.age_min <= F.ageMax);
-  return p.fmri_types.some(t => F.types.includes(t)) && ageOk &&
+  // age: the paper's span (range, or mean when only mean ± SD is reported) must overlap the chosen ages; papers without any age pass
+  const ageOk = isNaN(p.band_lo) || (p.band_hi >= F.ageMin && p.band_lo <= F.ageMax);
+  const yearOk = !isFinite(p.year) || (p.year >= F.yearMin && p.year <= F.yearMax);
+  return p.fmri_types.some(t => F.types.includes(t)) && ageOk && yearOk &&
     // "No task (resting state)" also keeps papers that have task data next to their resting-state data
     (p.task_domains.some(t => F.tasks.includes(t)) || (F.tasks.includes(NONE.task) && (!p.task_domains.length || p.fmri_types.includes("Rest")))) &&
     (!p.media.length || p.media.some(m => F.media.includes(m))) &&
@@ -271,7 +283,7 @@ export function findingCards(title, sub, list, unit, {compact = false} = {}) {
   list.forEach(f => { if (!byPaper.has(f.paper_id)) byPaper.set(f.paper_id, []); byPaper.get(f.paper_id).push(f); });
   const cards = [...byPaper.values()].map(fs => {
     const p = fs[0].paper;
-    return `<div class="sbr-fcard"><div class="sbr-fhead"><b>${esc(p.authors)} (${p.year})</b>${p.preprint ? '<span class="sbr-tag pre">Preprint</span>' : ""}<span class="sbr-muted">N = ${fmtN(p.n)} · ${esc(p.cohort)} · ${ageText(p)}</span></div>
+    return `<div class="sbr-fcard"><div class="sbr-fhead"><b>${esc(p.authors)} (${p.year})</b>${p.preprint ? '<span class="sbr-tag pre">Preprint</span>' : ""}${accessTag(p)}<span class="sbr-muted">N = ${fmtN(p.n)} · ${esc(p.cohort)} · ${ageText(p)}</span></div>
       <div class="sbr-muted sbr-small">${esc(p.title)}</div>
       <ul>${fs.map(f => `<li>${sentence(f)} &nbsp;${pill(f)}${f.exposure_variable ? `<div class="sbr-muted sbr-small">${esc(f.exposure_variable)}${f.task_contrast ? " · " + esc(f.task_contrast) : ""}${String(f.corrected).toLowerCase() === "true" ? "" : " · <i>uncorrected</i>"}</div>` : ""}<span class="sbr-src">${esc(f.source_location)}</span></li>`).join("")}</ul></div>`;
   }).join("");
@@ -321,7 +333,7 @@ export function clickBars(groups, unit) {
 // groups: [{name, items}] (db.trees); a group with a single item of the same name is a plain checkbox, others open into their items.
 // .value = ticked items.
 export const flatTree = options => options.map(o => ({name: o, items: [o]}));
-export function groupTree(groups, {label, value = [], counts = {}, note = "", open = false} = {}) {
+export function groupTree(groups, {label, value = [], counts = {}, note = "", open = false, cls = ""} = {}) {
   const sel = new Set(value), order = groups.flatMap(g => g.items);
   const single = g => g.items.length === 1 && g.items[0] === g.name;
   const root = el(`<div class="sbr-tree"><details class="sbr-fsec"${open ? " open" : ""}><summary><span class="k">${esc(label)}</span><span class="v"></span><span class="c">▾</span></summary>
@@ -332,6 +344,7 @@ export function groupTree(groups, {label, value = [], counts = {}, note = "", op
       ${single(g) ? `<span class="sbr-tree-n">${counts[g.items[0]] ?? ""}</span>` : `<button type="button" class="sbr-tree-caret" aria-expanded="false" title="Show the ${g.items.length} options">${g.items.length}<span>▸</span></button>`}</div>
       ${single(g) ? "" : `<div class="sbr-tree-items" hidden>${g.items.map(v => `<label><input type="checkbox" data-value="${esc(v)}"><span>${esc(v)}</span><span class="sbr-tree-n">${counts[v] ?? ""}</span></label>`).join("")}</div>`}
     </div>`).join("")}</div></details></div>`);
+  if (cls) root.classList.add("sbr-" + cls);
   const summary = root.querySelector("summary");
   const sync = () => {
     root.querySelectorAll("input[data-value]:not([data-group])").forEach(i => { i.checked = sel.has(i.dataset.value); });
@@ -364,6 +377,38 @@ export function groupTree(groups, {label, value = [], counts = {}, note = "", op
   // Set the ticked items from code (e.g. when another filter changes); silent = don't notify
   root.setValue = (values, {silent = false} = {}) => { sel.clear(); values.forEach(v => sel.add(v)); sync(); if (!silent) root.dispatchEvent(new Event("input", {bubbles: true})); };
   root.allValues = order;
+  root.reset = opts => root.setValue(order, opts);
+  sync();
+  return root;
+}
+
+// A numeric range as a pill ("Age · All ▾") that opens into From / To fields, plus an optional checkbox (extra).
+// .value = {from, to, extra}
+export function rangeFilter(label, {min, max, step = 1, unit = "", extra = null, note = "", cls = ""} = {}) {
+  const root = el(`<div class="sbr-tree sbr-range"><details class="sbr-fsec"><summary><span class="k">${esc(label)}</span><span class="v"></span><span class="c">▾</span></summary>
+    <div class="sbr-fsec-body"><div class="sbr-drop-btns"><button type="button" data-all="1">All</button></div>
+    ${note ? `<div class="sbr-tree-note">${esc(note)}</div>` : ""}
+    <div class="sbr-range-row"><label>From <input type="number" data-k="from" min="${min}" max="${max}" step="${step}" value="${min}"></label>
+      <span class="sbr-range-dash">–</span><label>To <input type="number" data-k="to" min="${min}" max="${max}" step="${step}" value="${max}"></label>${unit ? `<span class="sbr-range-unit">${esc(unit)}</span>` : ""}</div>
+    ${extra ? `<label class="sbr-range-extra"><input type="checkbox" data-k="extra"><span>${esc(extra)}</span></label>` : ""}</div></details></div>`);
+  if (cls) root.classList.add("sbr-" + cls);
+  const [a, b] = ["from", "to"].map(k => root.querySelector(`input[data-k="${k}"]`)), x = root.querySelector('input[data-k="extra"]');
+  const clamp = v => Math.min(max, Math.max(min, isFinite(+v) && v !== "" ? +v : min));
+  const sync = () => {
+    let lo = clamp(a.value), hi = a.value === "" ? max : clamp(b.value);
+    if (lo > hi) [lo, hi] = [hi, lo];
+    root.value = {from: lo, to: hi, extra: !!(x && x.checked)};
+    const all = lo === min && hi === max;
+    root.querySelector("summary .v").textContent = (all ? "All" : `${lo}–${hi}${unit ? " " + unit : ""}`) + (root.value.extra ? " · under-18s" : "");
+    root.classList.toggle("on", !all || root.value.extra);
+  };
+  root.addEventListener("input", e => { if (e.target !== root) sync(); });
+  root.addEventListener("change", e => { if (e.target.type === "number") { const v = root.value; a.value = v.from; b.value = v.to; } });
+  root.querySelector("button[data-all]").addEventListener("click", () => root.setValue({from: min, to: max, extra: false}));
+  root.setValue = ({from = min, to = max, extra = false} = {}, {silent = false} = {}) => {
+    a.value = from; b.value = to; if (x) x.checked = extra; sync(); if (!silent) root.dispatchEvent(new Event("input", {bubbles: true}));
+  };
+  root.reset = opts => root.setValue({}, opts);
   sync();
   return root;
 }
@@ -389,6 +434,7 @@ export function filterSection(label, parts) {
     trees.forEach(t => t.setValue(b.dataset.all === "1" ? t.allValues : [], {silent: true}));
     sync(); root.dispatchEvent(new Event("input", {bubbles: true}));
   });
+  root.reset = ({silent = false} = {}) => { trees.forEach(t => t.setValue(t.allValues, {silent: true})); sync(); if (!silent) root.dispatchEvent(new Event("input", {bubbles: true})); };
   sync();
   return root;
 }
@@ -487,11 +533,12 @@ export function paperList(ps, heading, {findings = null} = {}) {
   const byPaper = findings ? d3group(findings.filter(f => !f.is_summary), f => f.paper_id) : null;
   const cohorts = new Set(ps.flatMap(p => p.cohorts)).size;
   const root = el(`<div class="sbr-plist"><h4>${esc(heading)} · ${ps.length} paper${ps.length === 1 ? "" : "s"} from ${cohorts} independent cohort${cohorts === 1 ? "" : "s"}</h4>
-    <div class="sbr-tagkey">Tags: <span class="sbr-tag t-cohort">Cohort · wave</span><span class="sbr-tag t-design">Design</span><span class="sbr-tag t-fmri">fMRI type</span><span class="sbr-tag t-meas">Exposure assessment</span><span class="sbr-tag t-clin">Clinical group</span><span class="sbr-tag pre">Preprint</span></div>
+    <div class="sbr-tagkey">Tags: <span class="sbr-tag t-cohort">Cohort · wave</span><span class="sbr-tag t-design">Design</span><span class="sbr-tag t-fmri">fMRI type</span><span class="sbr-tag t-meas">Exposure assessment</span><span class="sbr-tag t-clin">Clinical group</span><span class="sbr-tag pre">Preprint</span><span class="sbr-tag t-access">⚠ Not extracted from the full article</span></div>
     ${ps.map(p => `<div class="sbr-prow"><div><div><b>${esc(p.authors)} (${p.year})</b></div><div class="sbr-muted sbr-small">${esc(p.title)}</div>
       <div class="sbr-tags"><span class="sbr-tag t-cohort">${esc(p.cohort)}${p.wave ? " · " + esc(p.wave) : ""}</span><span class="sbr-tag t-design">${esc(p.design)}</span>
       <span class="sbr-tag t-fmri">${p.fmri_types.map(esc).join(" + ")} fMRI</span><span class="sbr-tag t-meas">${esc(p.exposure_measure_type)} › ${esc(p.exposure_measure)}</span>
-      ${p.conditions.map(c => `<span class="sbr-tag t-clin">${esc(c)}</span>`).join("")}${p.preprint ? '<span class="sbr-tag pre">Preprint</span>' : ""}${p.doi ? `<a class="sbr-tag t-doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}</div>
+      ${p.conditions.map(c => `<span class="sbr-tag t-clin">${esc(c)}</span>`).join("")}${p.preprint ? '<span class="sbr-tag pre">Preprint</span>' : ""}${accessTag(p)}${p.doi ? `<a class="sbr-tag t-doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}</div>
+      ${p.access_note && p.fulltext_access !== "Full text" ? `<div class="sbr-access-note">${esc(p.access_note)}</div>` : ""}
       <div class="sbr-muted sbr-small">Adjusted for: ${p.covariates.map(esc).join(", ") || "none"} · Moderators: ${p.moderators.map(esc).join(", ") || "none"}</div>
       ${byPaper && byPaper.get(p.paper_id) ? `<details class="sbr-pfind" data-paper="${esc(p.paper_id)}"><summary>All ${byPaper.get(p.paper_id).length} findings of this paper</summary></details>` : ""}</div>
       <div class="sbr-r">N = ${fmtN(p.n)}<br>${ageText(p)}<br>${esc(p.country)}</div></div>`).join("")}</div>`);
@@ -517,7 +564,11 @@ export function normRegion(r) {
   let k = r.toLowerCase().replace(/^(left|right|bilateral|lh|rh)[ _-]+/, "").replace(/^ctx-[lr]h-/, "").trim();
   return ALIASES[k] || k;
 }
-export const regionName = k => k ? k.charAt(0).toUpperCase() + k.slice(1) : "";
+// Desikan-Killiany labels shown in plain words where the atlas abbreviates
+const PRETTY = {"bankssts": "Banks of the superior temporal sulcus", "pars opercularis": "Pars opercularis (inferior frontal gyrus)",
+  "pars triangularis": "Pars triangularis (inferior frontal gyrus)", "pars orbitalis": "Pars orbitalis (inferior frontal gyrus)",
+  "isthmus cingulate": "Isthmus of the cingulate", "pericalcarine": "Pericalcarine (primary visual cortex)", "accumbens": "Nucleus accumbens"};
+export const regionName = k => !k ? "" : PRETTY[k] || k.charAt(0).toUpperCase() + k.slice(1);
 // Summary rows ("whole-brain (no clusters)", "other ... clusters") are findings but not regions
 export const isRegion = k => !!k && !/^(whole|other|summary)/i.test(k);
 

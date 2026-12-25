@@ -1,92 +1,94 @@
 {
- "papers": {
-  "paper_id": "R0146",
-  "authors": "He X, Hu J, Yin M, Zhang W, Qiu B",
-  "year": 2023,
-  "title": "Screen Media Use Affects Subcortical Structures, Resting-State Functional Connectivity, and Mental Health Problems in Early Adolescence",
-  "doi": "10.3390/brainsci13101452",
-  "preprint": "false",
-  "sample_id": "R0146-ABCD",
-  "design": "Longitudinal",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "TV / video; Social media; Smartphone; General screen time",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "ABCD-STQ",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "Age; Sex; Race / ethnicity; SES; Head motion; Site / scanner",
-  "moderators": "",
-  "mental_health_measures": "Internalizing; Externalizing",
-  "source_location": "Materials and Methods 2.1-2.3",
-  "extractor_notes": "ABCD release 4.0, baseline screen use predicting Year-2 cortical network-subcortical RSFC (Gordon 12 networks x 8 subcortical regions), controlling baseline level. Results reported only as a heatmap (Figure 2) - coded as summary rows per exposure; needs detailed coding from the figure. Video game results not coded. Subcortical volume results (social media -> smaller hippocampus, caudate, thalamus) are structural, not coded."
- },
- "samples": [
-  {
-   "sample_id": "R0146-ABCD",
-   "cohort": "ABCD",
-   "wave": "Baseline and Year 2",
-   "country": "USA",
-   "n": 4619,
-   "age_min": 9,
-   "age_max": 12,
-   "age_mean": 9.5,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Materials and Methods 2.1; Table 1",
-   "extractor_notes": "2396 male.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "association_type": "Direct",
-  "corrected": "TRUE",
-  "correction_method": "FDR over 96 connections"
- },
- "findings": [
-  {
-   "exposure_variable": "Passive media use (TV shows/movies + online videos), T1",
-   "exposure_label": "More passive screen media (TV and videos)",
-   "analysis_level": "Between-network",
-   "network_a": "Other (multiple cortical networks)",
-   "network_b": "Subcortical / reward",
-   "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
-   "is_summary": "TRUE",
-   "direction": "negative",
-   "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
-   "source_location": "Results 3.3; Figure 2",
-   "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+  "papers": {
+    "paper_id": "R0146",
+    "authors": "He X, Hu J, Yin M, Zhang W, Qiu B",
+    "year": 2023,
+    "title": "Screen Media Use Affects Subcortical Structures, Resting-State Functional Connectivity, and Mental Health Problems in Early Adolescence",
+    "doi": "10.3390/brainsci13101452",
+    "preprint": "false",
+    "sample_id": "R0146-ABCD",
+    "design": "Longitudinal",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "TV / video; Social media; Smartphone; General screen time",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "ABCD-STQ",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "Age; Sex; Race / ethnicity; SES; Head motion; Site / scanner",
+    "moderators": "",
+    "mental_health_measures": "Internalizing; Externalizing",
+    "source_location": "Materials and Methods 2.1-2.3",
+    "extractor_notes": "ABCD release 4.0, baseline screen use predicting Year-2 cortical network-subcortical RSFC (Gordon 12 networks x 8 subcortical regions), controlling baseline level. Results reported only as a heatmap (Figure 2) - coded as summary rows per exposure; needs detailed coding from the figure. Video game results not coded. Subcortical volume results (social media -> smaller hippocampus, caudate, thalamus) are structural, not coded.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "exposure_variable": "Social media composite (texting + video chat + social networking sites), T1",
-   "exposure_label": "More social media and messaging",
-   "analysis_level": "Between-network",
-   "network_a": "Other (multiple cortical networks)",
-   "network_b": "Subcortical / reward",
-   "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
-   "is_summary": "TRUE",
-   "direction": "negative",
-   "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
-   "source_location": "Results 3.3; Figure 2",
-   "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+  "samples": [
+    {
+      "sample_id": "R0146-ABCD",
+      "cohort": "ABCD",
+      "wave": "Baseline and Year 2",
+      "country": "USA",
+      "n": 4619,
+      "age_min": 9,
+      "age_max": 12,
+      "age_mean": 9.5,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Materials and Methods 2.1; Table 1",
+      "extractor_notes": "2396 male.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "association_type": "Direct",
+    "corrected": "TRUE",
+    "correction_method": "FDR over 96 connections"
   },
-  {
-   "exposure_variable": "Total screen time (incl. video games), T1",
-   "exposure_label": "More total screen time",
-   "analysis_level": "Between-network",
-   "network_a": "Other (multiple cortical networks)",
-   "network_b": "Subcortical / reward",
-   "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
-   "is_summary": "TRUE",
-   "direction": "negative",
-   "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
-   "source_location": "Results 3.3; Figure 2",
-   "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
-  }
- ]
+  "findings": [
+    {
+      "exposure_variable": "Passive media use (TV shows/movies + online videos), T1",
+      "exposure_label": "More passive screen media (TV and videos)",
+      "analysis_level": "Between-network",
+      "network_a": "Other (multiple cortical networks)",
+      "network_b": "Subcortical / reward",
+      "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
+      "is_summary": "TRUE",
+      "direction": "negative",
+      "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
+      "source_location": "Results 3.3; Figure 2",
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+    },
+    {
+      "exposure_variable": "Social media composite (texting + video chat + social networking sites), T1",
+      "exposure_label": "More social media and messaging",
+      "analysis_level": "Between-network",
+      "network_a": "Other (multiple cortical networks)",
+      "network_b": "Subcortical / reward",
+      "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
+      "is_summary": "TRUE",
+      "direction": "negative",
+      "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
+      "source_location": "Results 3.3; Figure 2",
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+    },
+    {
+      "exposure_variable": "Total screen time (incl. video games), T1",
+      "exposure_label": "More total screen time",
+      "analysis_level": "Between-network",
+      "network_a": "Other (multiple cortical networks)",
+      "network_b": "Subcortical / reward",
+      "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
+      "is_summary": "TRUE",
+      "direction": "negative",
+      "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
+      "source_location": "Results 3.3; Figure 2",
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+    }
+  ]
 }

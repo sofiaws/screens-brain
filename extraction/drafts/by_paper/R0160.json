@@ -1,165 +1,167 @@
 {
- "papers": {
-  "paper_id": "R0160",
-  "authors": "Song K, Zhang JL, Zhou N, Fu Y, Zou B, Xu LX, Wang Z, Li X, Zhao Y, Potenza M, Fang X, Zhang JT",
-  "year": 2023,
-  "title": "Youth Screen Media Activity Patterns and Associations With Behavioral Developmental Measures and Resting-state Brain Functional Connectivity",
-  "doi": "10.1016/j.jaac.2023.02.014",
-  "preprint": "false",
-  "sample_id": "R0160-ABCD-Y0-Y2",
-  "design": "Longitudinal",
-  "fmri_types": "Rest",
-  "task_domains": "",
-  "media_domains": "TV / video; General screen time",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "ABCD-YSTS",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Atlas-wide",
-  "covariates": "Age; Sex; Race / ethnicity; Handedness; SES; Head motion; Site / scanner",
-  "moderators": "",
-  "mental_health_measures": "Internalizing; Externalizing",
-  "source_location": "Method (Screen Media Activity; Resting-state Brain Functional Connections; Covariates; Statistical Analysis)",
-  "extractor_notes": "Exposure = K-means screen-media pattern: 'video-centric higher-frequency' (subgroup 1, n=3151) vs lower-frequency (n=8664), from the 14-item Youth Screen Time Questionnaire. RSFC = ABCD tabulated Gordon networks (13 cortical) + 19 subcortical ROIs: 91 cortical (78 between, 13 within) + 247 cortical-subcortical = 338 tests, FDR. Site and family as random effects (coded as Site / scanner). HCP-D (n=624) used only to validate the screen patterns, not in RSFC analyses. Individual significant edges are shown in Figure 2C/D and Figure S11-S12 (supplement not available) - only edges named in the text are coded. Psychotic-like experiences also analysed (not in vocab). New vocabulary: covariate 'Handedness'; networks 'Auditory', 'Retrosplenial temporal', 'Cingulo-parietal' exist in the paper's Gordon parcellation. Media domains: the video-centric pattern also includes gaming time; coded as TV/video and general screen time because video games are out of scope."
- },
- "samples": [
-  {
-   "sample_id": "R0160-ABCD-Y0-Y2",
-   "cohort": "ABCD",
-   "wave": "Baseline to 2-year follow-up",
-   "country": "USA",
-   "n": 11815,
-   "age_min": 9,
-   "age_max": 12,
-   "age_mean": 9.92,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Method, Study Design and Participants; Abstract",
-   "extractor_notes": "11,815 with screen data at baseline; RSFC N after quality control not given in main text (Figure S1). Mean age 119.0 months. ABCD 4.0 release.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "rest",
-  "association_type": "Direct",
-  "exposure_variable": "Video-centric higher-frequency vs lower-frequency screen-media pattern (baseline)",
-  "corrected": "TRUE",
-  "correction_method": "FDR across 338 RSFC tests",
-  "source_location": "Results, Cross-sectional (RSFC paragraph); Discussion para 4; Figure 2C-D"
- },
- "findings": [
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Visual",
-   "network_b": "Auditory",
-   "direction": "positive",
-   "extractor_notes": "'greater RSFC strength ... between visual and auditory networks' (Discussion). Auditory network not in vocab.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+  "papers": {
+    "paper_id": "R0160",
+    "authors": "Song K, Zhang JL, Zhou N, Fu Y, Zou B, Xu LX, Wang Z, Li X, Zhao Y, Potenza M, Fang X, Zhang JT",
+    "year": 2023,
+    "title": "Youth Screen Media Activity Patterns and Associations With Behavioral Developmental Measures and Resting-state Brain Functional Connectivity",
+    "doi": "10.1016/j.jaac.2023.02.014",
+    "preprint": "false",
+    "sample_id": "R0160-ABCD-Y0-Y2",
+    "design": "Longitudinal",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "TV / video; General screen time",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "ABCD-YSTS",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Atlas-wide",
+    "covariates": "Age; Sex; Race / ethnicity; Handedness; SES; Head motion; Site / scanner",
+    "moderators": "",
+    "mental_health_measures": "Internalizing; Externalizing",
+    "source_location": "Method (Screen Media Activity; Resting-state Brain Functional Connections; Covariates; Statistical Analysis)",
+    "extractor_notes": "Exposure = K-means screen-media pattern: 'video-centric higher-frequency' (subgroup 1, n=3151) vs lower-frequency (n=8664), from the 14-item Youth Screen Time Questionnaire. RSFC = ABCD tabulated Gordon networks (13 cortical) + 19 subcortical ROIs: 91 cortical (78 between, 13 within) + 247 cortical-subcortical = 338 tests, FDR. Site and family as random effects (coded as Site / scanner). HCP-D (n=624) used only to validate the screen patterns, not in RSFC analyses. Individual significant edges are shown in Figure 2C/D and Figure S11-S12 (supplement not available) - only edges named in the text are coded. Psychotic-like experiences also analysed (not in vocab). New vocabulary: covariate 'Handedness'; networks 'Auditory', 'Retrosplenial temporal', 'Cingulo-parietal' exist in the paper's Gordon parcellation. Media domains: the video-centric pattern also includes gaming time; coded as TV/video and general screen time because video games are out of scope.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Default mode",
-   "network_b": "Visual",
-   "direction": "positive",
-   "extractor_notes": "DMN hyper-connected with visual network (Discussion).",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+  "samples": [
+    {
+      "sample_id": "R0160-ABCD-Y0-Y2",
+      "cohort": "ABCD",
+      "wave": "Baseline to 2-year follow-up",
+      "country": "USA",
+      "n": 11815,
+      "age_min": 9,
+      "age_max": 12,
+      "age_mean": 9.92,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Method, Study Design and Participants; Abstract",
+      "extractor_notes": "11,815 with screen data at baseline; RSFC N after quality control not given in main text (Figure S1). Mean age 119.0 months. ABCD 4.0 release.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "association_type": "Direct",
+    "exposure_variable": "Video-centric higher-frequency vs lower-frequency screen-media pattern (baseline)",
+    "corrected": "TRUE",
+    "correction_method": "FDR across 338 RSFC tests",
+    "source_location": "Results, Cross-sectional (RSFC paragraph); Discussion para 4; Figure 2C-D"
   },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Default mode",
-   "network_b": "Dorsal attention",
-   "direction": "positive",
-   "extractor_notes": "DMN hyper-connected with DAN (Discussion).",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Seed-based",
-   "seed": "ventral diencephalon",
-   "hemisphere": "L",
-   "target": "Salience",
-   "network_a": "Salience",
-   "network_b": "Subcortical / reward",
-   "direction": "positive",
-   "effect_r": 0.13,
-   "effect_reported": "standardized β = 0.13, 95% CI 0.08-0.18, FDR p<.001",
-   "extractor_notes": "Largest effect. Cortical network-to-subcortical ROI connection coded as seed-based (seed = subcortical ROI). β from LME with covariates (r ≈ β).",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Seed-based",
-   "seed": "subcortical ROIs (several)",
-   "target": "Ventral attention",
-   "network_a": "Ventral attention",
-   "network_b": "Subcortical / reward",
-   "direction": "negative",
-   "extractor_notes": "'ventral and dorsal attention networks were hypo-connected to a set of subcortical structures' - specific ROIs only in Figure 2D.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Seed-based",
-   "seed": "subcortical ROIs (several)",
-   "target": "Dorsal attention",
-   "network_a": "Dorsal attention",
-   "network_b": "Subcortical / reward",
-   "direction": "negative",
-   "extractor_notes": "As above.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Within-network",
-   "network_a": "Cingulo-opercular",
-   "network_b": "Cingulo-opercular",
-   "direction": "negative",
-   "extractor_notes": "'cingulo-opercular network showed weaker within-network connections'.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Seed-based",
-   "seed": "subcortical ROIs incl. amygdala",
-   "target": "Cingulo-opercular",
-   "network_a": "Cingulo-opercular",
-   "network_b": "Subcortical / reward",
-   "direction": "negative",
-   "extractor_notes": "CON hypo-connected to subcortical regions, 'especially the amygdala'.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Frontoparietal",
-   "network_b": "Visual",
-   "direction": "ns",
-   "extractor_notes": "Explicitly reported as not significant (Discussion).",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Between-network",
-   "network_a": "Frontoparietal",
-   "network_b": "Ventral attention",
-   "direction": "ns",
-   "extractor_notes": "'no significant difference in RSFC between frontal parietal network and visual or language network (VAN)'.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
-  },
-  {
-   "analysis_level": "Between-network",
-   "metric": "Summary: all 338 RSFC tests",
-   "direction": "unclear",
-   "extractor_notes": "38/338 significant after FDR: positive 6 cortical + 10 cortical-subcortical; negative 6 cortical + 16 cortical-subcortical. ~300 tests non-significant. Full edge list needs Figure S11-S12 (supplement). This row stands in for the uncoded edges; replace when the supplement is available.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use",
-   "is_summary": "TRUE"
-  },
-  {
-   "analysis_level": "Between-network",
-   "metric": "Summary: longitudinal RSFC (baseline to Y2)",
-   "direction": "unclear",
-   "exposure_variable": "Baseline screen pattern, longitudinal growth model (Y0-Y2)",
-   "correction_method": "FDR; simple effects Bonferroni",
-   "source_location": "Results, Longitudinal Results; Figure 3D",
-   "extractor_notes": "16 RSFCs with significant main effect of screen group; 4 still different at 2-year follow-up (Figure 3D, not in text); no significant time x group interactions after FDR.",
-   "exposure_label": "High-frequency, video-centric vs low-frequency screen use",
-   "is_summary": "TRUE"
-  }
- ]
+  "findings": [
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Visual",
+      "network_b": "Auditory",
+      "direction": "positive",
+      "extractor_notes": "'greater RSFC strength ... between visual and auditory networks' (Discussion). Auditory network not in vocab.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Default mode",
+      "network_b": "Visual",
+      "direction": "positive",
+      "extractor_notes": "DMN hyper-connected with visual network (Discussion).",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Default mode",
+      "network_b": "Dorsal attention",
+      "direction": "positive",
+      "extractor_notes": "DMN hyper-connected with DAN (Discussion).",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Seed-based",
+      "seed": "ventral diencephalon",
+      "hemisphere": "L",
+      "target": "Salience",
+      "network_a": "Salience",
+      "network_b": "Subcortical / reward",
+      "direction": "positive",
+      "effect_r": 0.13,
+      "effect_reported": "standardized β = 0.13, 95% CI 0.08-0.18, FDR p<.001",
+      "extractor_notes": "Largest effect. Cortical network-to-subcortical ROI connection coded as seed-based (seed = subcortical ROI). β from LME with covariates (r ≈ β).",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Seed-based",
+      "seed": "subcortical ROIs (several)",
+      "target": "Ventral attention",
+      "network_a": "Ventral attention",
+      "network_b": "Subcortical / reward",
+      "direction": "negative",
+      "extractor_notes": "'ventral and dorsal attention networks were hypo-connected to a set of subcortical structures' - specific ROIs only in Figure 2D.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Seed-based",
+      "seed": "subcortical ROIs (several)",
+      "target": "Dorsal attention",
+      "network_a": "Dorsal attention",
+      "network_b": "Subcortical / reward",
+      "direction": "negative",
+      "extractor_notes": "As above.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Within-network",
+      "network_a": "Cingulo-opercular",
+      "network_b": "Cingulo-opercular",
+      "direction": "negative",
+      "extractor_notes": "'cingulo-opercular network showed weaker within-network connections'.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Seed-based",
+      "seed": "subcortical ROIs incl. amygdala",
+      "target": "Cingulo-opercular",
+      "network_a": "Cingulo-opercular",
+      "network_b": "Subcortical / reward",
+      "direction": "negative",
+      "extractor_notes": "CON hypo-connected to subcortical regions, 'especially the amygdala'.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Frontoparietal",
+      "network_b": "Visual",
+      "direction": "ns",
+      "extractor_notes": "Explicitly reported as not significant (Discussion).",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Between-network",
+      "network_a": "Frontoparietal",
+      "network_b": "Ventral attention",
+      "direction": "ns",
+      "extractor_notes": "'no significant difference in RSFC between frontal parietal network and visual or language network (VAN)'.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use"
+    },
+    {
+      "analysis_level": "Between-network",
+      "metric": "Summary: all 338 RSFC tests",
+      "direction": "unclear",
+      "extractor_notes": "38/338 significant after FDR: positive 6 cortical + 10 cortical-subcortical; negative 6 cortical + 16 cortical-subcortical. ~300 tests non-significant. Full edge list needs Figure S11-S12 (supplement). This row stands in for the uncoded edges; replace when the supplement is available.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use",
+      "is_summary": "TRUE"
+    },
+    {
+      "analysis_level": "Between-network",
+      "metric": "Summary: longitudinal RSFC (baseline to Y2)",
+      "direction": "unclear",
+      "exposure_variable": "Baseline screen pattern, longitudinal growth model (Y0-Y2)",
+      "correction_method": "FDR; simple effects Bonferroni",
+      "source_location": "Results, Longitudinal Results; Figure 3D",
+      "extractor_notes": "16 RSFCs with significant main effect of screen group; 4 still different at 2-year follow-up (Figure 3D, not in text); no significant time x group interactions after FDR.",
+      "exposure_label": "High-frequency, video-centric vs low-frequency screen use",
+      "is_summary": "TRUE"
+    }
+  ]
 }

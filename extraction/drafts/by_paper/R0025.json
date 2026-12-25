@@ -22,7 +22,9 @@
     "moderators": "",
     "mental_health_measures": "Depressive symptoms; Smartphone / social media addiction symptoms",
     "source_location": "Materials and methods 2.1-2.7",
-    "extractor_notes": "Tianjin Normal University: behavioural sample of 660 (middle school + university); fMRI subset of 110 university students (face-matching task: angry/fearful faces vs shapes). ROI activation strength and IS-RSA pattern analyses with problematic smartphone use (SAS-SV). Mediation (greed -> depression -> visual patterns -> PSU) and transcriptomic analyses not coded."
+    "extractor_notes": "Tianjin Normal University: behavioural sample of 660 (middle school + university); fMRI subset of 110 university students (face-matching task: angry/fearful faces vs shapes). ROI activation strength and IS-RSA pattern analyses with problematic smartphone use (SAS-SV). Mediation (greed -> depression -> visual patterns -> PSU) and transcriptomic analyses not coded.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
   "samples": [
     {

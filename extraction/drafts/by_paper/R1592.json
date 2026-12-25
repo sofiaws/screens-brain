@@ -22,7 +22,9 @@
     "moderators": "",
     "mental_health_measures": "Depressive symptoms",
     "source_location": "Materials and Methods",
-    "extractor_notes": "Dartmouth first-year students (two cohorts); StudentLife app logged phone unlock duration (screen time proxy) over the first term. Subgenual cingulate seed-to-voxel RSFC correlated with unlock duration (exploratory whole brain in Cohort 1; replication masked in Cohort 2). Depression (PHQ) and circadian-similarity analyses not coded. Same Dartmouth StudentLife setting as R0261 and R1766 - possible overlap."
+    "extractor_notes": "Dartmouth first-year students (two cohorts); StudentLife app logged phone unlock duration (screen time proxy) over the first term. Subgenual cingulate seed-to-voxel RSFC correlated with unlock duration (exploratory whole brain in Cohort 1; replication masked in Cohort 2). Depression (PHQ) and circadian-similarity analyses not coded. Same Dartmouth StudentLife setting as R0261 and R1766 - possible overlap.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
   "samples": [
     {

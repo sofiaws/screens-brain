@@ -22,7 +22,9 @@
     "moderators": "",
     "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
     "source_location": "Methods and materials 2.1-2.8",
-    "extractor_notes": "Cognitive-fatigue paradigm (Stroop + dual 1-back in the scanner) in PSU vs non-PSU young adults. Group activation (GRF) and vmPFC beta-series FC. RT-activation correlations (NAcc, MCC) are across groups and not exposure findings. Likely overlapping sample with R1437 (same hospital, same recruitment and scanner). New vocab: task_domain 'Inhibitory control (Stroop / dual 1-back)'."
+    "extractor_notes": "Cognitive-fatigue paradigm (Stroop + dual 1-back in the scanner) in PSU vs non-PSU young adults. Group activation (GRF) and vmPFC beta-series FC. RT-activation correlations (NAcc, MCC) are across groups and not exposure findings. Likely overlapping sample with R1437 (same hospital, same recruitment and scanner). New vocab: task_domain 'Inhibitory control (Stroop / dual 1-back)'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
   "samples": [
     {

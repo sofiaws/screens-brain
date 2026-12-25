@@ -1,99 +1,101 @@
 {
- "papers": {
-  "paper_id": "R0261",
-  "authors": "Lopez RB, Heatherton TF, Wagner DD",
-  "year": 2020,
-  "title": "Media multitasking is associated with higher risk for obesity and increased responsiveness to rewarding food stimuli",
-  "doi": "10.1007/s11682-019-00056-0",
-  "preprint": "false",
-  "sample_id": "R0261-DART",
-  "design": "Cross-sectional",
-  "fmri_types": "Task",
-  "task_domains": "Food cue reactivity",
-  "media_domains": "General screen time; Smartphone",
-  "exposure_construct": "Media multitasking",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "MMT-R",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "ROI",
-  "covariates": "BMI",
-  "moderators": "",
-  "mental_health_measures": "",
-  "source_location": "Study 1-2 Method",
-  "extractor_notes": "Dartmouth undergraduates (StudentLife smartphone sensing). Food-cue reactivity (indoor/outdoor judgement task with incidental food images). Media multitasking (MMT-R) related to a frontoparietal-vs-reward balance index; mediation to GPS-inferred time in campus eateries. New vocab: exposure_construct 'Media multitasking', task_domain 'Food cue reactivity', covariate 'BMI'."
- },
- "samples": [
-  {
-   "sample_id": "R0261-DART",
-   "cohort": "Dartmouth StudentLife food-cue sample",
-   "wave": "",
-   "country": "USA",
-   "n": 72,
-   "age_min": 18,
-   "age_max": 22,
-   "age_mean": 19.0,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Study 1-2 Participants",
-   "extractor_notes": "Full cohort name: Dartmouth StudentLife / food-cue fMRI sample (Lopez, Wagner). 52 female; subset of the 132 Study 1 participants.",
-   "age_sd": ""
-  }
- ],
- "measures": [
-  {
-   "instrument_id": "MMT-R",
-   "name": "Media Multitasking-Revised scale (Lopez et al.)",
-   "measure_type": "Questionnaire",
-   "measure": "Self-report",
-   "constructs": "Media multitasking",
-   "respondent": "Young adult",
-   "format": "18 items; compulsive phone checking and media distractibility/interference; total 18-90",
-   "time_frame": "",
-   "platforms": "",
-   "source_location": "R0261 Assessment of media multitasking",
-   "extractor_notes": ""
-  }
- ],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Food cue reactivity",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "exposure_variable": "Media Multitasking-Revised score",
-  "exposure_label": "More media multitasking",
-  "task_contrast": "food > non-food images",
-  "corrected": "FALSE",
-  "correction_method": "none"
- },
- "findings": [
-  {
-   "region": "",
-   "analysis_level": "Graph metrics",
-   "metric": "Self-regulation / reward balance (frontoparietal minus reward-system activity to food cues)",
-   "direction": "negative",
-   "effect_r": -0.328,
-   "effect_reported": "r(70) = -.328, b = -0.026, t = -2.90, p = .005 (holds controlling BMI and body fat)",
-   "p_value": 0.005,
-   "source_location": "Study 2 Results; Figure 2",
-   "extractor_notes": "Composite index: standardised mean frontoparietal (8 Power ROIs) minus reward (bilateral ventral striatum + lateral OFC) activity, food > non-food. Coded under graph metrics as a whole-brain composite index (no single region); consider a separate category."
+  "papers": {
+    "paper_id": "R0261",
+    "authors": "Lopez RB, Heatherton TF, Wagner DD",
+    "year": 2020,
+    "title": "Media multitasking is associated with higher risk for obesity and increased responsiveness to rewarding food stimuli",
+    "doi": "10.1007/s11682-019-00056-0",
+    "preprint": "false",
+    "sample_id": "R0261-DART",
+    "design": "Cross-sectional",
+    "fmri_types": "Task",
+    "task_domains": "Food cue reactivity",
+    "media_domains": "General screen time; Smartphone",
+    "exposure_construct": "Media multitasking",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "MMT-R",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "covariates": "BMI",
+    "moderators": "",
+    "mental_health_measures": "",
+    "source_location": "Study 1-2 Method",
+    "extractor_notes": "Dartmouth undergraduates (StudentLife smartphone sensing). Food-cue reactivity (indoor/outdoor judgement task with incidental food images). Media multitasking (MMT-R) related to a frontoparietal-vs-reward balance index; mediation to GPS-inferred time in campus eateries. New vocab: exposure_construct 'Media multitasking', task_domain 'Food cue reactivity', covariate 'BMI'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "other: reward system (bilateral ventral striatum + lateral OFC)",
-   "direction": "positive",
-   "effect_reported": "b = 0.027, t = 2.40, p = .019 (controlling BMI)",
-   "p_value": 0.019,
-   "source_location": "Study 2 Results",
-   "extractor_notes": "Aggregate reward ROI activity to food vs non-food cues."
+  "samples": [
+    {
+      "sample_id": "R0261-DART",
+      "cohort": "Dartmouth StudentLife food-cue sample",
+      "wave": "",
+      "country": "USA",
+      "n": 72,
+      "age_min": 18,
+      "age_max": 22,
+      "age_mean": 19.0,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Study 1-2 Participants",
+      "extractor_notes": "Full cohort name: Dartmouth StudentLife / food-cue fMRI sample (Lopez, Wagner). 52 female; subset of the 132 Study 1 participants.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "MMT-R",
+      "name": "Media Multitasking-Revised scale (Lopez et al.)",
+      "measure_type": "Questionnaire",
+      "measure": "Self-report",
+      "constructs": "Media multitasking",
+      "respondent": "Young adult",
+      "format": "18 items; compulsive phone checking and media distractibility/interference; total 18-90",
+      "time_frame": "",
+      "platforms": "",
+      "source_location": "R0261 Assessment of media multitasking",
+      "extractor_notes": ""
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Food cue reactivity",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "exposure_variable": "Media Multitasking-Revised score",
+    "exposure_label": "More media multitasking",
+    "task_contrast": "food > non-food images",
+    "corrected": "FALSE",
+    "correction_method": "none"
   },
-  {
-   "region": "other: frontoparietal control network (8 Power ROIs)",
-   "direction": "ns",
-   "effect_reported": "b = -0.001, t = -0.08, p = .935 (controlling BMI)",
-   "p_value": 0.935,
-   "source_location": "Study 2 Results",
-   "extractor_notes": "Aggregate frontoparietal ROI activity to food vs non-food cues."
-  }
- ]
+  "findings": [
+    {
+      "region": "",
+      "analysis_level": "Graph metrics",
+      "metric": "Self-regulation / reward balance (frontoparietal minus reward-system activity to food cues)",
+      "direction": "negative",
+      "effect_r": -0.328,
+      "effect_reported": "r(70) = -.328, b = -0.026, t = -2.90, p = .005 (holds controlling BMI and body fat)",
+      "p_value": 0.005,
+      "source_location": "Study 2 Results; Figure 2",
+      "extractor_notes": "Composite index: standardised mean frontoparietal (8 Power ROIs) minus reward (bilateral ventral striatum + lateral OFC) activity, food > non-food. Coded under graph metrics as a whole-brain composite index (no single region); consider a separate category."
+    },
+    {
+      "region": "other: reward system (bilateral ventral striatum + lateral OFC)",
+      "direction": "positive",
+      "effect_reported": "b = 0.027, t = 2.40, p = .019 (controlling BMI)",
+      "p_value": 0.019,
+      "source_location": "Study 2 Results",
+      "extractor_notes": "Aggregate reward ROI activity to food vs non-food cues."
+    },
+    {
+      "region": "other: frontoparietal control network (8 Power ROIs)",
+      "direction": "ns",
+      "effect_reported": "b = -0.001, t = -0.08, p = .935 (controlling BMI)",
+      "p_value": 0.935,
+      "source_location": "Study 2 Results",
+      "extractor_notes": "Aggregate frontoparietal ROI activity to food vs non-food cues."
+    }
+  ]
 }

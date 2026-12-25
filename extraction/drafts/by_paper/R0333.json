@@ -1,323 +1,325 @@
 {
- "papers": {
-  "paper_id": "R0333",
-  "authors": "Sherman LE, Payton AA, Hernandez LM, Greenfield PM, Dapretto M",
-  "year": 2016,
-  "title": "The Power of the Like in Adolescence: Effects of Peer Influence on Neural and Behavioral Responses to Social Media",
-  "doi": "10.1177/0956797616645673",
-  "preprint": "false",
-  "sample_id": "R0333-UCLA",
-  "design": "Experimental",
-  "fmri_types": "Task",
-  "task_domains": "Social media \"like\" paradigm",
-  "media_domains": "Social media",
-  "exposure_construct": "Social feedback (likes)",
-  "exposure_measure_type": "Experimental",
-  "exposure_measure": "In-scanner paradigm",
-  "instrument_id": "SHERMAN-INSTAGRAM-TASK",
-  "platforms": "Instagram (simulated)",
-  "study_type": "In-scanner paradigm",
-  "analysis_approach": "Whole-brain",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "",
-  "source_location": "Method (Participants and fMRI paradigm; Data acquisition and analyses)",
-  "extractor_notes": "Within-subject contrast of photos shown with many (23-45) vs few (0-22) likes, for neutral peer photos, risky peer photos and participants' own photos. Whole-brain analysis restricted to a task-active mask; plus a priori NAcc ROIs. Also coded in the paper but not here (not a screen-exposure contrast): risky vs neutral photos (less cognitive-control activation for risky; Table S2). First-level regressors included choice, RT and luminosity. Full region lists in Table S1 (supplement). Same lab as R0313, R0284 (Sherman/Dapretto, UCLA): R0313 likely includes an extended version of this sample - flag for cohort overlap. SAME high school sample as R0284 (pooled re-analysis); college replication in R0313."
- },
- "samples": [
-  {
-   "sample_id": "R0333-UCLA",
-   "cohort": "UCLA Instagram study (high school)",
-   "wave": "",
-   "country": "USA",
-   "n": 32,
-   "age_min": 13,
-   "age_max": 18,
-   "age_mean": "",
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Method, Participants",
-   "extractor_notes": "Full cohort name: UCLA Instagram Like study (Sherman) - high school sample. 34 recruited (18 female), 32 analysed. Mean age not reported in main text.",
-   "age_sd": ""
-  }
- ],
- "measures": [
-  {
-   "instrument_id": "SHERMAN-INSTAGRAM-TASK",
-   "name": "Simulated Instagram 'like' task (Sherman et al., 2016)",
-   "measure_type": "Experimental",
-   "measure": "In-scanner paradigm",
-   "constructs": "Social feedback (likes)",
-   "respondent": "In scanner",
-   "format": "148 photos (66 neutral, 42 risky, 40 own) shown 3 s each with a like count (popular 23-45, unpopular 0-22, counterbalanced across two versions); participant chooses Like or Next",
-   "time_frame": "Scan session (11 min 44 s)",
-   "platforms": "Instagram (simulated)",
-   "source_location": "R0333 Method",
-   "extractor_notes": "Participants believed ~50 peers had viewed and liked the photos."
-  }
- ],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Social media \"like\" paradigm",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "exposure_variable": "Many vs few likes (within-subject)",
-  "corrected": "TRUE"
- },
- "findings": [
-  {
-   "task_contrast": "many likes > few likes, neutral photos",
-   "region": "lateral occipital",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Paper: 'visual cortex extending to the precuneus'",
-   "exposure_label": "Many vs few likes"
+  "papers": {
+    "paper_id": "R0333",
+    "authors": "Sherman LE, Payton AA, Hernandez LM, Greenfield PM, Dapretto M",
+    "year": 2016,
+    "title": "The Power of the Like in Adolescence: Effects of Peer Influence on Neural and Behavioral Responses to Social Media",
+    "doi": "10.1177/0956797616645673",
+    "preprint": "false",
+    "sample_id": "R0333-UCLA",
+    "design": "Experimental",
+    "fmri_types": "Task",
+    "task_domains": "Social media \"like\" paradigm",
+    "media_domains": "Social media",
+    "exposure_construct": "Social feedback (likes)",
+    "exposure_measure_type": "Experimental",
+    "exposure_measure": "In-scanner paradigm",
+    "instrument_id": "SHERMAN-INSTAGRAM-TASK",
+    "platforms": "Instagram (simulated)",
+    "study_type": "In-scanner paradigm",
+    "analysis_approach": "Whole-brain",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "",
+    "source_location": "Method (Participants and fMRI paradigm; Data acquisition and analyses)",
+    "extractor_notes": "Within-subject contrast of photos shown with many (23-45) vs few (0-22) likes, for neutral peer photos, risky peer photos and participants' own photos. Whole-brain analysis restricted to a task-active mask; plus a priori NAcc ROIs. Also coded in the paper but not here (not a screen-exposure contrast): risky vs neutral photos (less cognitive-control activation for risky; Table S2). First-level regressors included choice, RT and luminosity. Full region lists in Table S1 (supplement). Same lab as R0313, R0284 (Sherman/Dapretto, UCLA): R0313 likely includes an extended version of this sample - flag for cohort overlap. SAME high school sample as R0284 (pooled re-analysis); college replication in R0313.",
+    "fulltext_access": "Full text; supplement not read",
+    "access_note": "The article was read in full, but its Table S1 could not be retrieved, so some findings have no statistic."
   },
-  {
-   "task_contrast": "many likes > few likes, neutral photos",
-   "region": "precuneus",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "",
-   "exposure_label": "Many vs few likes"
+  "samples": [
+    {
+      "sample_id": "R0333-UCLA",
+      "cohort": "UCLA Instagram study (high school)",
+      "wave": "",
+      "country": "USA",
+      "n": 32,
+      "age_min": 13,
+      "age_max": 18,
+      "age_mean": "",
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Method, Participants",
+      "extractor_notes": "Full cohort name: UCLA Instagram Like study (Sherman) - high school sample. 34 recruited (18 female), 32 analysed. Mean age not reported in main text.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "SHERMAN-INSTAGRAM-TASK",
+      "name": "Simulated Instagram 'like' task (Sherman et al., 2016)",
+      "measure_type": "Experimental",
+      "measure": "In-scanner paradigm",
+      "constructs": "Social feedback (likes)",
+      "respondent": "In scanner",
+      "format": "148 photos (66 neutral, 42 risky, 40 own) shown 3 s each with a like count (popular 23-45, unpopular 0-22, counterbalanced across two versions); participant chooses Like or Next",
+      "time_frame": "Scan session (11 min 44 s)",
+      "platforms": "Instagram (simulated)",
+      "source_location": "R0333 Method",
+      "extractor_notes": "Participants believed ~50 peers had viewed and liked the photos."
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Social media \"like\" paradigm",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "exposure_variable": "Many vs few likes (within-subject)",
+    "corrected": "TRUE"
   },
-  {
-   "task_contrast": "many likes > few likes, neutral photos",
-   "region": "cerebellum",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, risky photos",
-   "region": "precentral",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Paper: one left frontal cluster from precentral gyrus through middle frontal and inferior frontal gyrus",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, risky photos",
-   "region": "caudal middle frontal",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Paper: same cluster; DK middle frontal subdivision uncertain",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, risky photos",
-   "region": "pars opercularis",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Paper: same cluster; 'inferior frontal gyrus' (subdivision uncertain)",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "precuneus",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "superior frontal",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Paper: 'medial prefrontal cortex' (dorsal vs ventral not specified). Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "temporal pole",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "lateral occipital",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "hippocampus",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "accumbens",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "caudate",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "putamen",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "thalamus",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "ventral tegmental area",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "brainstem",
-   "hemisphere": "",
-   "direction": "positive",
-   "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
-   "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
-   "extractor_notes": "Table S1 has the complete list.",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "few likes > many likes, neutral photos",
-   "region": "whole-brain (no clusters)",
-   "direction": "ns",
-   "source_location": "Results para 2",
-   "correction_method": "cluster-corrected p<.05, z>2.3",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "few likes > many likes, risky photos",
-   "region": "whole-brain (no clusters)",
-   "direction": "ns",
-   "source_location": "Results para 2",
-   "correction_method": "cluster-corrected p<.05, z>2.3",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "few likes > many likes, own photos",
-   "region": "whole-brain (no clusters)",
-   "direction": "ns",
-   "source_location": "Results para 2",
-   "correction_method": "cluster-corrected p<.05, z>2.3",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, neutral photos",
-   "region": "accumbens",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, neutral photos",
-   "region": "accumbens",
-   "hemisphere": "R",
-   "direction": "ns",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "accumbens",
-   "hemisphere": "L",
-   "direction": "positive",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, own photos",
-   "region": "accumbens",
-   "hemisphere": "R",
-   "direction": "positive",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, risky photos",
-   "region": "accumbens",
-   "hemisphere": "L",
-   "direction": "ns",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  },
-  {
-   "task_contrast": "many likes > few likes, risky photos",
-   "region": "accumbens",
-   "hemisphere": "R",
-   "direction": "ns",
-   "source_location": "Results, last paragraph; Figure 2c",
-   "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
-   "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
-   "exposure_label": "Many vs few likes"
-  }
- ]
+  "findings": [
+    {
+      "task_contrast": "many likes > few likes, neutral photos",
+      "region": "lateral occipital",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Paper: 'visual cortex extending to the precuneus'",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, neutral photos",
+      "region": "precuneus",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, neutral photos",
+      "region": "cerebellum",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, risky photos",
+      "region": "precentral",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Paper: one left frontal cluster from precentral gyrus through middle frontal and inferior frontal gyrus",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, risky photos",
+      "region": "caudal middle frontal",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Paper: same cluster; DK middle frontal subdivision uncertain",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, risky photos",
+      "region": "pars opercularis",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Paper: same cluster; 'inferior frontal gyrus' (subdivision uncertain)",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "precuneus",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "superior frontal",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Paper: 'medial prefrontal cortex' (dorsal vs ventral not specified). Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "temporal pole",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "lateral occipital",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "hippocampus",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "accumbens",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "caudate",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "putamen",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "thalamus",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "ventral tegmental area",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "brainstem",
+      "hemisphere": "",
+      "direction": "positive",
+      "source_location": "Results para 2; Figure 2a; Table S1 (supplement, not available)",
+      "correction_method": "cluster-corrected p<.05, z>2.3, within task-active mask",
+      "extractor_notes": "Table S1 has the complete list.",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "few likes > many likes, neutral photos",
+      "region": "whole-brain (no clusters)",
+      "direction": "ns",
+      "source_location": "Results para 2",
+      "correction_method": "cluster-corrected p<.05, z>2.3",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "few likes > many likes, risky photos",
+      "region": "whole-brain (no clusters)",
+      "direction": "ns",
+      "source_location": "Results para 2",
+      "correction_method": "cluster-corrected p<.05, z>2.3",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "few likes > many likes, own photos",
+      "region": "whole-brain (no clusters)",
+      "direction": "ns",
+      "source_location": "Results para 2",
+      "correction_method": "cluster-corrected p<.05, z>2.3",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, neutral photos",
+      "region": "accumbens",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, neutral photos",
+      "region": "accumbens",
+      "hemisphere": "R",
+      "direction": "ns",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "accumbens",
+      "hemisphere": "L",
+      "direction": "positive",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, own photos",
+      "region": "accumbens",
+      "hemisphere": "R",
+      "direction": "positive",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, risky photos",
+      "region": "accumbens",
+      "hemisphere": "L",
+      "direction": "ns",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    },
+    {
+      "task_contrast": "many likes > few likes, risky photos",
+      "region": "accumbens",
+      "hemisphere": "R",
+      "direction": "ns",
+      "source_location": "Results, last paragraph; Figure 2c",
+      "correction_method": "small-volume correction within NAcc ROI (3dClustSim, k>=53)",
+      "extractor_notes": "Paper: nucleus accumbens. ROI (8-mm sphere from independent MID study), small-volume correction (k>=53).",
+      "exposure_label": "Many vs few likes"
+    }
+  ]
 }

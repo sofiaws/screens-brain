@@ -1,490 +1,492 @@
 {
- "papers": {
-  "paper_id": "R1634",
-  "authors": "Chun JW, Choi J, Kim JY, Cho H, Ahn KJ, Nam JH, Choi JS, Kim DJ",
-  "year": 2017,
-  "title": "Altered brain activity and the effect of personality traits in excessive smartphone use during facial emotion processing",
-  "doi": "10.1038/s41598-017-08824-y",
-  "preprint": "false",
-  "sample_id": "R1634-SP; R1634-NC",
-  "design": "Case-control",
-  "fmri_types": "Task",
-  "task_domains": "Emotion processing",
-  "media_domains": "Smartphone",
-  "exposure_construct": "Problematic use",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "SAPS",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Whole-brain",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "Smartphone / social media addiction symptoms",
-  "source_location": "Methods",
-  "extractor_notes": "Adults 19-35 with excessive smartphone use (SAPS) vs controls; facial emotion discrimination task with valence repetition / transition. Flexible factorial group comparisons (FWE p < .001, k > 100). Only within-group condition effects and ROI interactions otherwise; BIS/BAS correlations not coded. Seoul St. Mary's Hospital (Kim DJ, Chun JW) - adult sample, distinct from adolescent studies R0180 / R0277."
- },
- "samples": [
-  {
-   "sample_id": "R1634-SP",
-   "cohort": "Seoul St. Mary's young adults",
-   "wave": "",
-   "country": "South Korea",
-   "n": 25,
-   "age_min": 19,
-   "age_max": 35,
-   "age_mean": 27.76,
-   "clinical_condition": "Problematic smartphone use",
-   "clinical_criteria": "SAPS > 44 or subscale cut-offs",
-   "source_location": "Methods; Table 1",
-   "extractor_notes": "Full cohort name: Seoul St. Mary's Hospital adult excessive smartphone use fMRI study (Chun et al. 2017). Mean age 27.8 (SD 6.0); 13 male; ~45 h/week smartphone.",
-   "age_sd": ""
+  "papers": {
+    "paper_id": "R1634",
+    "authors": "Chun JW, Choi J, Kim JY, Cho H, Ahn KJ, Nam JH, Choi JS, Kim DJ",
+    "year": 2017,
+    "title": "Altered brain activity and the effect of personality traits in excessive smartphone use during facial emotion processing",
+    "doi": "10.1038/s41598-017-08824-y",
+    "preprint": "false",
+    "sample_id": "R1634-SP; R1634-NC",
+    "design": "Case-control",
+    "fmri_types": "Task",
+    "task_domains": "Emotion processing",
+    "media_domains": "Smartphone",
+    "exposure_construct": "Problematic use",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "SAPS",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Whole-brain",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "Smartphone / social media addiction symptoms",
+    "source_location": "Methods",
+    "extractor_notes": "Adults 19-35 with excessive smartphone use (SAPS) vs controls; facial emotion discrimination task with valence repetition / transition. Flexible factorial group comparisons (FWE p < .001, k > 100). Only within-group condition effects and ROI interactions otherwise; BIS/BAS correlations not coded. Seoul St. Mary's Hospital (Kim DJ, Chun JW) - adult sample, distinct from adolescent studies R0180 / R0277.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "sample_id": "R1634-NC",
-   "cohort": "Seoul St. Mary's young adults",
-   "wave": "",
-   "country": "South Korea",
-   "n": 27,
-   "age_min": 19,
-   "age_max": 35,
-   "age_mean": 28.93,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Table 1",
-   "extractor_notes": "Full cohort name: Seoul St. Mary's Hospital adult excessive smartphone use fMRI study (Chun et al. 2017). 18 male.",
-   "age_sd": ""
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Emotion processing",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "exposure_variable": "Excessive smartphone use (n = 25) vs controls (n = 27)",
-  "exposure_label": "Excessive smartphone use vs controls",
-  "corrected": "TRUE",
-  "correction_method": "FWE p < .001, k > 100"
- },
- "findings": [
-  {
-   "region": "precentral",
-   "hemisphere": "left",
-   "task_contrast": "happy faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.82,
-   "effect_reported": "peak T = 10.12, k = 342",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L precentral; MNI (-52, 2, 40); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+  "samples": [
+    {
+      "sample_id": "R1634-SP",
+      "cohort": "Seoul St. Mary's young adults",
+      "wave": "",
+      "country": "South Korea",
+      "n": 25,
+      "age_min": 19,
+      "age_max": 35,
+      "age_mean": 27.76,
+      "clinical_condition": "Problematic smartphone use",
+      "clinical_criteria": "SAPS > 44 or subscale cut-offs",
+      "source_location": "Methods; Table 1",
+      "extractor_notes": "Full cohort name: Seoul St. Mary's Hospital adult excessive smartphone use fMRI study (Chun et al. 2017). Mean age 27.8 (SD 6.0); 13 male; ~45 h/week smartphone.",
+      "age_sd": ""
+    },
+    {
+      "sample_id": "R1634-NC",
+      "cohort": "Seoul St. Mary's young adults",
+      "wave": "",
+      "country": "South Korea",
+      "n": 27,
+      "age_min": 19,
+      "age_max": 35,
+      "age_mean": 28.93,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Table 1",
+      "extractor_notes": "Full cohort name: Seoul St. Mary's Hospital adult excessive smartphone use fMRI study (Chun et al. 2017). 18 male.",
+      "age_sd": ""
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Emotion processing",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "exposure_variable": "Excessive smartphone use (n = 25) vs controls (n = 27)",
+    "exposure_label": "Excessive smartphone use vs controls",
+    "corrected": "TRUE",
+    "correction_method": "FWE p < .001, k > 100"
   },
-  {
-   "region": "lingual",
-   "hemisphere": "left",
-   "task_contrast": "happy faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.784,
-   "effect_reported": "peak T = 8.93, k = 319",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L lingual; MNI (-14, -80, -2); tool distance 3.3 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lateral occipital",
-   "hemisphere": "right",
-   "task_contrast": "happy faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.731,
-   "effect_reported": "peak T = 7.58, k = 122",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R inferior temporal; MNI (48, -72, -4); tool distance 3.6 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "happy faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.731,
-   "effect_reported": "peak T = 7.58, k = 171",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L middle frontal; MNI (-42, 40, 24); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "happy faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.721,
-   "effect_reported": "peak T = 7.36, k = 217",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L middle temporal; MNI (-36, -54, 62); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "whole-brain (no clusters)",
-   "task_contrast": "happy faces, SP > NC",
-   "direction": "ns",
-   "source_location": "Results; Tables 3-4",
-   "extractor_notes": "No regions with greater activity in excessive smartphone users."
-  },
-  {
-   "region": "precentral",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.817,
-   "effect_reported": "peak T = 10.03, k = 366",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L precentral; MNI (-52, 4, 46); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "precentral",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.798,
-   "effect_reported": "peak T = 9.35, k = 301",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R precentral; MNI (48, 6, 52); tool distance 3.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lingual",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.801,
-   "effect_reported": "peak T = 9.47, k = 761",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L lingual; MNI (-18, -80, -4); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lateral occipital",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.787,
-   "effect_reported": "peak T = 9.03, k = 205",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R middle temporal; MNI (42, -68, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "bankssts",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.775,
-   "effect_reported": "peak T = 8.66, k = 807",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L middle temporal; MNI (-56, -52, 10); tool distance 2.8 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.777,
-   "effect_reported": "peak T = 8.74, k = 694",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R superior parietal; MNI (38, -52, 62); tool distance 2.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lateral occipital",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.793,
-   "effect_reported": "peak T = 9.2, k = 365",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L middle occipital; MNI (-38, -88, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "caudal anterior cingulate",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.772,
-   "effect_reported": "peak T = 8.58, k = 338",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R dorsal ACC; MNI (4, 12, 32); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.766,
-   "effect_reported": "peak T = 8.43, k = 190",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L DLPFC; MNI (-42, 38, 20); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior frontal",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.733,
-   "effect_reported": "peak T = 7.63, k = 402",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R SMA; MNI (2, -4, 66); tool distance 4.5 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "cuneus",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.743,
-   "effect_reported": "peak T = 7.84, k = 210",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R cuneus; MNI (6, -88, 14); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "thalamus",
-   "hemisphere": "right",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.738,
-   "effect_reported": "peak T = 7.73, k = 372",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R thalamus; MNI (18, -10, 6); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "cerebellum",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.735,
-   "effect_reported": "peak T = 7.67, k = 118",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L cerebellum; MNI (-20, -60, -14); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.726,
-   "effect_reported": "peak T = 7.46, k = 271",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L superior occipital; MNI (-24, -90, 30); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "angry faces, group comparison",
-   "direction": "negative",
-   "effect_r": -0.723,
-   "effect_reported": "peak T = 7.4, k = 239",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L middle frontal; MNI (-24, 50, 34); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "whole-brain (no clusters)",
-   "task_contrast": "angry faces, SP > NC",
-   "direction": "ns",
-   "source_location": "Results; Tables 3-4",
-   "extractor_notes": "No regions with greater activity in excessive smartphone users."
-  },
-  {
-   "region": "lateral occipital",
-   "hemisphere": "right",
-   "task_contrast": "emotional repetition (same valence as previous face), group comparison",
-   "direction": "negative",
-   "effect_r": -0.784,
-   "effect_reported": "peak T = 8.94, k = 167",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R inferior temporal; MNI (46, -72, -4); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lingual",
-   "hemisphere": "left",
-   "task_contrast": "emotional repetition (same valence as previous face), group comparison",
-   "direction": "negative",
-   "effect_r": -0.773,
-   "effect_reported": "peak T = 8.61, k = 374",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L lingual; MNI (-16, -80, -2); tool distance 4.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "precentral",
-   "hemisphere": "left",
-   "task_contrast": "emotional repetition (same valence as previous face), group comparison",
-   "direction": "negative",
-   "effect_r": -0.758,
-   "effect_reported": "peak T = 8.21, k = 147",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L precentral; MNI (-52, 4, 46); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "whole-brain (no clusters)",
-   "task_contrast": "emotional repetition (same valence as previous face), SP > NC",
-   "direction": "ns",
-   "source_location": "Results; Tables 3-4",
-   "extractor_notes": "No regions with greater activity in excessive smartphone users."
-  },
-  {
-   "region": "precentral",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.878,
-   "effect_reported": "peak T = 12.98, k = 811",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L precentral; MNI (-50, 2, 42); tool distance 1.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "precentral",
-   "hemisphere": "right",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.798,
-   "effect_reported": "peak T = 9.36, k = 257",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R precentral; MNI (48, 8, 50); tool distance 2.8 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lingual",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.832,
-   "effect_reported": "peak T = 10.62, k = 698",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L lingual; MNI (-16, -82, -4); tool distance 3.6 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "bankssts",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.808,
-   "effect_reported": "peak T = 9.68, k = 2108",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L superior temporal sulcus; MNI (-50, -52, 6); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.797,
-   "effect_reported": "peak T = 9.34, k = 270",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L superior parietal; MNI (-30, -66, 60); tool distance None mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic. No grey matter within 6 mm; mapped from paper label."
-  },
-  {
-   "region": "rostral middle frontal",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.8,
-   "effect_reported": "peak T = 9.44, k = 749",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L DLPFC; MNI (-44, 40, 22); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "lateral occipital",
-   "hemisphere": "right",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.785,
-   "effect_reported": "peak T = 8.97, k = 149",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R inferior temporal; MNI (42, -66, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior frontal",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.768,
-   "effect_reported": "peak T = 8.47, k = 482",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L SMA; MNI (-6, 0, 68); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "pars triangularis",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.757,
-   "effect_reported": "peak T = 8.19, k = 137",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L inferior frontal; MNI (-44, 24, 2); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "supramarginal",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.772,
-   "effect_reported": "peak T = 8.6, k = 214",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L supramarginal; MNI (-54, -50, 30); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "caudal anterior cingulate",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.745,
-   "effect_reported": "peak T = 7.89, k = 380",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L dorsal ACC; MNI (0, 14, 32); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "supramarginal",
-   "hemisphere": "",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.743,
-   "effect_reported": "peak T = 7.84, k = 173",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R temporo-parietal junction; MNI (62, -56, 20); tool distance None mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic. No grey matter within 6 mm; mapped from paper label."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.726,
-   "effect_reported": "peak T = 7.46, k = 566",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L inferior parietal; MNI (-44, -46, 56); tool distance 5.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.715,
-   "effect_reported": "peak T = 7.24, k = 109",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: L superior occipital; MNI (-24, -90, 30); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "cuneus",
-   "hemisphere": "right",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.698,
-   "effect_reported": "peak T = 6.89, k = 101",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R cuneus; MNI (4, -90, 16); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "superior frontal",
-   "hemisphere": "right",
-   "task_contrast": "emotional transition (valence change), group comparison",
-   "direction": "negative",
-   "effect_r": -0.685,
-   "effect_reported": "peak T = 6.65, k = 101",
-   "source_location": "Results, Functional MRI; Tables 3-4",
-   "extractor_notes": "Paper label: R superior frontal; MNI (4, 34, 46); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
-  },
-  {
-   "region": "whole-brain (no clusters)",
-   "task_contrast": "emotional transition (valence change), SP > NC",
-   "direction": "ns",
-   "source_location": "Results; Tables 3-4",
-   "extractor_notes": "No regions with greater activity in excessive smartphone users."
-  }
- ]
+  "findings": [
+    {
+      "region": "precentral",
+      "hemisphere": "left",
+      "task_contrast": "happy faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.82,
+      "effect_reported": "peak T = 10.12, k = 342",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L precentral; MNI (-52, 2, 40); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lingual",
+      "hemisphere": "left",
+      "task_contrast": "happy faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.784,
+      "effect_reported": "peak T = 8.93, k = 319",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L lingual; MNI (-14, -80, -2); tool distance 3.3 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lateral occipital",
+      "hemisphere": "right",
+      "task_contrast": "happy faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.731,
+      "effect_reported": "peak T = 7.58, k = 122",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R inferior temporal; MNI (48, -72, -4); tool distance 3.6 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "happy faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.731,
+      "effect_reported": "peak T = 7.58, k = 171",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L middle frontal; MNI (-42, 40, 24); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "happy faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.721,
+      "effect_reported": "peak T = 7.36, k = 217",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L middle temporal; MNI (-36, -54, 62); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "whole-brain (no clusters)",
+      "task_contrast": "happy faces, SP > NC",
+      "direction": "ns",
+      "source_location": "Results; Tables 3-4",
+      "extractor_notes": "No regions with greater activity in excessive smartphone users."
+    },
+    {
+      "region": "precentral",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.817,
+      "effect_reported": "peak T = 10.03, k = 366",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L precentral; MNI (-52, 4, 46); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "precentral",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.798,
+      "effect_reported": "peak T = 9.35, k = 301",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R precentral; MNI (48, 6, 52); tool distance 3.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lingual",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.801,
+      "effect_reported": "peak T = 9.47, k = 761",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L lingual; MNI (-18, -80, -4); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lateral occipital",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.787,
+      "effect_reported": "peak T = 9.03, k = 205",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R middle temporal; MNI (42, -68, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "bankssts",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.775,
+      "effect_reported": "peak T = 8.66, k = 807",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L middle temporal; MNI (-56, -52, 10); tool distance 2.8 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.777,
+      "effect_reported": "peak T = 8.74, k = 694",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R superior parietal; MNI (38, -52, 62); tool distance 2.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lateral occipital",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.793,
+      "effect_reported": "peak T = 9.2, k = 365",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L middle occipital; MNI (-38, -88, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "caudal anterior cingulate",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.772,
+      "effect_reported": "peak T = 8.58, k = 338",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R dorsal ACC; MNI (4, 12, 32); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.766,
+      "effect_reported": "peak T = 8.43, k = 190",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L DLPFC; MNI (-42, 38, 20); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior frontal",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.733,
+      "effect_reported": "peak T = 7.63, k = 402",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R SMA; MNI (2, -4, 66); tool distance 4.5 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "cuneus",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.743,
+      "effect_reported": "peak T = 7.84, k = 210",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R cuneus; MNI (6, -88, 14); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "thalamus",
+      "hemisphere": "right",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.738,
+      "effect_reported": "peak T = 7.73, k = 372",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R thalamus; MNI (18, -10, 6); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "cerebellum",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.735,
+      "effect_reported": "peak T = 7.67, k = 118",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L cerebellum; MNI (-20, -60, -14); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.726,
+      "effect_reported": "peak T = 7.46, k = 271",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L superior occipital; MNI (-24, -90, 30); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "angry faces, group comparison",
+      "direction": "negative",
+      "effect_r": -0.723,
+      "effect_reported": "peak T = 7.4, k = 239",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L middle frontal; MNI (-24, 50, 34); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "whole-brain (no clusters)",
+      "task_contrast": "angry faces, SP > NC",
+      "direction": "ns",
+      "source_location": "Results; Tables 3-4",
+      "extractor_notes": "No regions with greater activity in excessive smartphone users."
+    },
+    {
+      "region": "lateral occipital",
+      "hemisphere": "right",
+      "task_contrast": "emotional repetition (same valence as previous face), group comparison",
+      "direction": "negative",
+      "effect_r": -0.784,
+      "effect_reported": "peak T = 8.94, k = 167",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R inferior temporal; MNI (46, -72, -4); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lingual",
+      "hemisphere": "left",
+      "task_contrast": "emotional repetition (same valence as previous face), group comparison",
+      "direction": "negative",
+      "effect_r": -0.773,
+      "effect_reported": "peak T = 8.61, k = 374",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L lingual; MNI (-16, -80, -2); tool distance 4.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "precentral",
+      "hemisphere": "left",
+      "task_contrast": "emotional repetition (same valence as previous face), group comparison",
+      "direction": "negative",
+      "effect_r": -0.758,
+      "effect_reported": "peak T = 8.21, k = 147",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L precentral; MNI (-52, 4, 46); tool distance 2.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "whole-brain (no clusters)",
+      "task_contrast": "emotional repetition (same valence as previous face), SP > NC",
+      "direction": "ns",
+      "source_location": "Results; Tables 3-4",
+      "extractor_notes": "No regions with greater activity in excessive smartphone users."
+    },
+    {
+      "region": "precentral",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.878,
+      "effect_reported": "peak T = 12.98, k = 811",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L precentral; MNI (-50, 2, 42); tool distance 1.4 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "precentral",
+      "hemisphere": "right",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.798,
+      "effect_reported": "peak T = 9.36, k = 257",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R precentral; MNI (48, 8, 50); tool distance 2.8 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lingual",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.832,
+      "effect_reported": "peak T = 10.62, k = 698",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L lingual; MNI (-16, -82, -4); tool distance 3.6 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "bankssts",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.808,
+      "effect_reported": "peak T = 9.68, k = 2108",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L superior temporal sulcus; MNI (-50, -52, 6); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.797,
+      "effect_reported": "peak T = 9.34, k = 270",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L superior parietal; MNI (-30, -66, 60); tool distance None mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic. No grey matter within 6 mm; mapped from paper label."
+    },
+    {
+      "region": "rostral middle frontal",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.8,
+      "effect_reported": "peak T = 9.44, k = 749",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L DLPFC; MNI (-44, 40, 22); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "lateral occipital",
+      "hemisphere": "right",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.785,
+      "effect_reported": "peak T = 8.97, k = 149",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R inferior temporal; MNI (42, -66, -2); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior frontal",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.768,
+      "effect_reported": "peak T = 8.47, k = 482",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L SMA; MNI (-6, 0, 68); tool distance 0.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "pars triangularis",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.757,
+      "effect_reported": "peak T = 8.19, k = 137",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L inferior frontal; MNI (-44, 24, 2); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "supramarginal",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.772,
+      "effect_reported": "peak T = 8.6, k = 214",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L supramarginal; MNI (-54, -50, 30); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "caudal anterior cingulate",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.745,
+      "effect_reported": "peak T = 7.89, k = 380",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L dorsal ACC; MNI (0, 14, 32); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "supramarginal",
+      "hemisphere": "",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.743,
+      "effect_reported": "peak T = 7.84, k = 173",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R temporo-parietal junction; MNI (62, -56, 20); tool distance None mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic. No grey matter within 6 mm; mapped from paper label."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.726,
+      "effect_reported": "peak T = 7.46, k = 566",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L inferior parietal; MNI (-44, -46, 56); tool distance 5.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.715,
+      "effect_reported": "peak T = 7.24, k = 109",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: L superior occipital; MNI (-24, -90, 30); tool distance 4.2 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "cuneus",
+      "hemisphere": "right",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.698,
+      "effect_reported": "peak T = 6.89, k = 101",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R cuneus; MNI (4, -90, 16); tool distance 1.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "superior frontal",
+      "hemisphere": "right",
+      "task_contrast": "emotional transition (valence change), group comparison",
+      "direction": "negative",
+      "effect_r": -0.685,
+      "effect_reported": "peak T = 6.65, k = 101",
+      "source_location": "Results, Functional MRI; Tables 3-4",
+      "extractor_notes": "Paper label: R superior frontal; MNI (4, 34, 46); tool distance 2.0 mm. FWE p < .001, k > 100. Very large peak T values for a 25 vs 27 comparison - treat with caution. Peak statistic."
+    },
+    {
+      "region": "whole-brain (no clusters)",
+      "task_contrast": "emotional transition (valence change), SP > NC",
+      "direction": "ns",
+      "source_location": "Results; Tables 3-4",
+      "extractor_notes": "No regions with greater activity in excessive smartphone users."
+    }
+  ]
 }

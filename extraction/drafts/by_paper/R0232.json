@@ -1,262 +1,264 @@
 {
- "papers": {
-  "paper_id": "R0232",
-  "authors": "Efraim M, Kirwan CB, Muncy NM, Tucker LA, Kwon S, Bailey BW",
-  "year": 2021,
-  "title": "Acute after-school screen time in children decreases impulse control and activation toward high-calorie food stimuli in brain regions related to reward and attention",
-  "doi": "10.1007/s11682-019-00244-y",
-  "preprint": "false",
-  "sample_id": "R0232-BYU",
-  "design": "Experimental",
-  "fmri_types": "Task",
-  "task_domains": "Food cue go/no-go",
-  "media_domains": "TV / video; General screen time",
-  "exposure_construct": "Total screen time",
-  "exposure_measure_type": "Experimental",
-  "exposure_measure": "Acute exposure (3 h screen session)",
-  "instrument_id": "",
-  "platforms": "",
-  "study_type": "Acute exposure experiment",
-  "analysis_approach": "ROI",
-  "covariates": "",
-  "moderators": "",
-  "mental_health_measures": "",
-  "source_location": "Methods (Research design, Procedures, fMRI, Statistical analysis)",
-  "extractor_notes": "Randomised crossover: 3 h after-school sedentary screen session (seated video games - Minecraft / Viva Pinata - then a G-rated film) vs 3 h active play, one week apart; fMRI food go/no-go (no-go = high-calorie pictures) afterwards. The screen condition includes video games (out of scope component) and is confounded with sedentariness. ROI mixed models (DKT labels in a study template), BH correction q = .2. New vocab: task_domain 'Food cue go/no-go', exposure_measure 'Acute exposure (3 h screen session)'."
- },
- "samples": [
-  {
-   "sample_id": "R0232-BYU",
-   "cohort": "BYU after-school screen time study",
-   "wave": "",
-   "country": "USA",
-   "n": 32,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 8.7,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Methods, Participants; Table 1",
-   "extractor_notes": "Full cohort name: Brigham Young University after-school screen time fMRI study (Efraim et al.). 12 girls; age SD 0.48. Age SD from Participants.",
-   "age_sd": "0.48"
-  }
- ],
- "measures": [],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Food cue go/no-go",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "exposure_variable": "3 h sedentary screen time vs 3 h active play (within subjects, randomised order)",
-  "exposure_label": "Sedentary screen time vs active play",
-  "task_contrast": "high- vs low-calorie food pictures, change after screen vs active session",
-  "corrected": "TRUE",
-  "correction_method": "Benjamini-Hochberg (q = .2)"
- },
- "findings": [
-  {
-   "region": "medial orbitofrontal",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.049,
-   "effect_reported": "condition x stimulus F(1,62) = 0.15, p = 0.7; betas active hi/lo 0.4/-0.1, sedentary hi/lo 0.2/-0.12",
-   "p_value": 0.7,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+  "papers": {
+    "paper_id": "R0232",
+    "authors": "Efraim M, Kirwan CB, Muncy NM, Tucker LA, Kwon S, Bailey BW",
+    "year": 2021,
+    "title": "Acute after-school screen time in children decreases impulse control and activation toward high-calorie food stimuli in brain regions related to reward and attention",
+    "doi": "10.1007/s11682-019-00244-y",
+    "preprint": "false",
+    "sample_id": "R0232-BYU",
+    "design": "Experimental",
+    "fmri_types": "Task",
+    "task_domains": "Food cue go/no-go",
+    "media_domains": "TV / video; General screen time",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Experimental",
+    "exposure_measure": "Acute exposure (3 h screen session)",
+    "instrument_id": "",
+    "platforms": "",
+    "study_type": "Acute exposure experiment",
+    "analysis_approach": "ROI",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "",
+    "source_location": "Methods (Research design, Procedures, fMRI, Statistical analysis)",
+    "extractor_notes": "Randomised crossover: 3 h after-school sedentary screen session (seated video games - Minecraft / Viva Pinata - then a G-rated film) vs 3 h active play, one week apart; fMRI food go/no-go (no-go = high-calorie pictures) afterwards. The screen condition includes video games (out of scope component) and is confounded with sedentariness. ROI mixed models (DKT labels in a study template), BH correction q = .2. New vocab: task_domain 'Food cue go/no-go', exposure_measure 'Acute exposure (3 h screen session)'.",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "medial orbitofrontal",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.097,
-   "effect_reported": "condition x stimulus F(1,62) = 0.59, p = 0.45; betas active hi/lo 0.52/-0.12, sedentary hi/lo 0.16/-0.08",
-   "p_value": 0.45,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+  "samples": [
+    {
+      "sample_id": "R0232-BYU",
+      "cohort": "BYU after-school screen time study",
+      "wave": "",
+      "country": "USA",
+      "n": 32,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 8.7,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods, Participants; Table 1",
+      "extractor_notes": "Full cohort name: Brigham Young University after-school screen time fMRI study (Efraim et al.). 12 girls; age SD 0.48. Age SD from Participants.",
+      "age_sd": "0.48"
+    }
+  ],
+  "measures": [],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Food cue go/no-go",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "exposure_variable": "3 h sedentary screen time vs 3 h active play (within subjects, randomised order)",
+    "exposure_label": "Sedentary screen time vs active play",
+    "task_contrast": "high- vs low-calorie food pictures, change after screen vs active session",
+    "corrected": "TRUE",
+    "correction_method": "Benjamini-Hochberg (q = .2)"
   },
-  {
-   "region": "lateral orbitofrontal",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.151,
-   "effect_reported": "condition x stimulus F(1,62) = 1.44, p = 0.23; betas active hi/lo 0.73/-0.03, sedentary hi/lo 0.41/0.1",
-   "p_value": 0.23,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "lateral orbitofrontal",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.156,
-   "effect_reported": "condition x stimulus F(1,62) = 1.54, p = 0.22; betas active hi/lo 0.74/-0.09, sedentary hi/lo 0.39/0.11",
-   "p_value": 0.22,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "postcentral",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.261,
-   "effect_reported": "condition x stimulus F(1,62) = 4.54, p = 0.03; betas active hi/lo 0.19/0.01, sedentary hi/lo -0.16/0.6",
-   "p_value": 0.03,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "postcentral",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.241,
-   "effect_reported": "condition x stimulus F(1,62) = 3.83, p = 0.05; betas active hi/lo 0.27/0.06, sedentary hi/lo -0.2/0.73",
-   "p_value": 0.05,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "right",
-   "direction": "negative",
-   "effect_r": -0.312,
-   "effect_reported": "condition x stimulus F(1,62) = 6.7, p = 0.01; betas active hi/lo 0.62/0.06, sedentary hi/lo 0.14/0.71",
-   "p_value": 0.01,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "superior parietal",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.228,
-   "effect_reported": "condition x stimulus F(1,62) = 3.4, p = 0.07; betas active hi/lo 0.66/0.15, sedentary hi/lo 0.17/0.74",
-   "p_value": 0.07,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "caudal anterior cingulate",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.253,
-   "effect_reported": "condition x stimulus F(1,62) = 4.25, p = 0.04; betas active hi/lo 0.45/0.07, sedentary hi/lo 0.1/0.64",
-   "p_value": 0.04,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "caudal anterior cingulate",
-   "hemisphere": "left",
-   "direction": "negative",
-   "effect_r": -0.285,
-   "effect_reported": "condition x stimulus F(1,62) = 5.5, p = 0.02; betas active hi/lo 0.91/0.37, sedentary hi/lo 0.43/1.09",
-   "p_value": 0.02,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "hippocampus",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.168,
-   "effect_reported": "condition x stimulus F(1,62) = 1.79, p = 0.19; betas active hi/lo 0.94/0.04, sedentary hi/lo 0.54/0.52",
-   "p_value": 0.19,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "hippocampus",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.215,
-   "effect_reported": "condition x stimulus F(1,62) = 3.0, p = 0.09; betas active hi/lo 0.75/-0.16, sedentary hi/lo 0.28/0.5",
-   "p_value": 0.09,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "accumbens",
-   "hemisphere": "bilateral",
-   "direction": "ns",
-   "effect_r": -0.252,
-   "effect_reported": "condition x stimulus F(1,62) = 4.2, p = 0.04; betas active hi/lo 0.64/-0.18, sedentary hi/lo -0.01/0.49",
-   "p_value": 0.04,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "caudate",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.175,
-   "effect_reported": "condition x stimulus F(1,62) = 1.97, p = 0.17; betas active hi/lo 0.58/-0.04, sedentary hi/lo 0.52/0.68",
-   "p_value": 0.17,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "caudate",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.238,
-   "effect_reported": "condition x stimulus F(1,62) = 3.72, p = 0.05; betas active hi/lo 0.67/-0.26, sedentary hi/lo 0.05/0.64",
-   "p_value": 0.05,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "putamen",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.175,
-   "effect_reported": "condition x stimulus F(1,62) = 1.97, p = 0.17; betas active hi/lo 0.58/-0.04, sedentary hi/lo 0.52/0.68",
-   "p_value": 0.17,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "putamen",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.2,
-   "effect_reported": "condition x stimulus F(1,62) = 2.58, p = 0.11; betas active hi/lo 0.67/-0.11, sedentary hi/lo 0.43/0.79",
-   "p_value": 0.11,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "insula",
-   "hemisphere": "right",
-   "direction": "ns",
-   "effect_r": -0.144,
-   "effect_reported": "condition x stimulus F(1,62) = 1.32, p = 0.26; betas active hi/lo 0.57/0.02, sedentary hi/lo 0.52/0.66",
-   "p_value": 0.26,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "insula",
-   "hemisphere": "left",
-   "direction": "ns",
-   "effect_r": -0.18,
-   "effect_reported": "condition x stimulus F(1,62) = 2.08, p = 0.15; betas active hi/lo 0.62/-0.15, sedentary hi/lo 0.39/0.74",
-   "p_value": 0.15,
-   "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
-   "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
-  },
-  {
-   "region": "other: all a priori ROIs (main effect of condition)",
-   "task_contrast": "sedentary screen day vs active day, all food pictures",
-   "direction": "ns",
-   "source_location": "Results",
-   "extractor_notes": "No main effect of condition in any ROI."
-  },
-  {
-   "region": "whole-brain (no clusters)",
-   "task_contrast": "condition main effect and interactions, whole brain",
-   "direction": "ns",
-   "source_location": "Results",
-   "extractor_notes": "Whole-brain AFNI analysis (p < .001, k > 20) found no regions."
-  }
- ]
+  "findings": [
+    {
+      "region": "medial orbitofrontal",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.049,
+      "effect_reported": "condition x stimulus F(1,62) = 0.15, p = 0.7; betas active hi/lo 0.4/-0.1, sedentary hi/lo 0.2/-0.12",
+      "p_value": 0.7,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "medial orbitofrontal",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.097,
+      "effect_reported": "condition x stimulus F(1,62) = 0.59, p = 0.45; betas active hi/lo 0.52/-0.12, sedentary hi/lo 0.16/-0.08",
+      "p_value": 0.45,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "lateral orbitofrontal",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.151,
+      "effect_reported": "condition x stimulus F(1,62) = 1.44, p = 0.23; betas active hi/lo 0.73/-0.03, sedentary hi/lo 0.41/0.1",
+      "p_value": 0.23,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "lateral orbitofrontal",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.156,
+      "effect_reported": "condition x stimulus F(1,62) = 1.54, p = 0.22; betas active hi/lo 0.74/-0.09, sedentary hi/lo 0.39/0.11",
+      "p_value": 0.22,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "postcentral",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.261,
+      "effect_reported": "condition x stimulus F(1,62) = 4.54, p = 0.03; betas active hi/lo 0.19/0.01, sedentary hi/lo -0.16/0.6",
+      "p_value": 0.03,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "postcentral",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.241,
+      "effect_reported": "condition x stimulus F(1,62) = 3.83, p = 0.05; betas active hi/lo 0.27/0.06, sedentary hi/lo -0.2/0.73",
+      "p_value": 0.05,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "right",
+      "direction": "negative",
+      "effect_r": -0.312,
+      "effect_reported": "condition x stimulus F(1,62) = 6.7, p = 0.01; betas active hi/lo 0.62/0.06, sedentary hi/lo 0.14/0.71",
+      "p_value": 0.01,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "superior parietal",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.228,
+      "effect_reported": "condition x stimulus F(1,62) = 3.4, p = 0.07; betas active hi/lo 0.66/0.15, sedentary hi/lo 0.17/0.74",
+      "p_value": 0.07,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "caudal anterior cingulate",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.253,
+      "effect_reported": "condition x stimulus F(1,62) = 4.25, p = 0.04; betas active hi/lo 0.45/0.07, sedentary hi/lo 0.1/0.64",
+      "p_value": 0.04,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "caudal anterior cingulate",
+      "hemisphere": "left",
+      "direction": "negative",
+      "effect_r": -0.285,
+      "effect_reported": "condition x stimulus F(1,62) = 5.5, p = 0.02; betas active hi/lo 0.91/0.37, sedentary hi/lo 0.43/1.09",
+      "p_value": 0.02,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "hippocampus",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.168,
+      "effect_reported": "condition x stimulus F(1,62) = 1.79, p = 0.19; betas active hi/lo 0.94/0.04, sedentary hi/lo 0.54/0.52",
+      "p_value": 0.19,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "hippocampus",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.215,
+      "effect_reported": "condition x stimulus F(1,62) = 3.0, p = 0.09; betas active hi/lo 0.75/-0.16, sedentary hi/lo 0.28/0.5",
+      "p_value": 0.09,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "accumbens",
+      "hemisphere": "bilateral",
+      "direction": "ns",
+      "effect_r": -0.252,
+      "effect_reported": "condition x stimulus F(1,62) = 4.2, p = 0.04; betas active hi/lo 0.64/-0.18, sedentary hi/lo -0.01/0.49",
+      "p_value": 0.04,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "caudate",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.175,
+      "effect_reported": "condition x stimulus F(1,62) = 1.97, p = 0.17; betas active hi/lo 0.58/-0.04, sedentary hi/lo 0.52/0.68",
+      "p_value": 0.17,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "caudate",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.238,
+      "effect_reported": "condition x stimulus F(1,62) = 3.72, p = 0.05; betas active hi/lo 0.67/-0.26, sedentary hi/lo 0.05/0.64",
+      "p_value": 0.05,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). p < .05 uncorrected but not significant after Benjamini-Hochberg (q = .2). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "putamen",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.175,
+      "effect_reported": "condition x stimulus F(1,62) = 1.97, p = 0.17; betas active hi/lo 0.58/-0.04, sedentary hi/lo 0.52/0.68",
+      "p_value": 0.17,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "putamen",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.2,
+      "effect_reported": "condition x stimulus F(1,62) = 2.58, p = 0.11; betas active hi/lo 0.67/-0.11, sedentary hi/lo 0.43/0.79",
+      "p_value": 0.11,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "insula",
+      "hemisphere": "right",
+      "direction": "ns",
+      "effect_r": -0.144,
+      "effect_reported": "condition x stimulus F(1,62) = 1.32, p = 0.26; betas active hi/lo 0.57/0.02, sedentary hi/lo 0.52/0.66",
+      "p_value": 0.26,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "insula",
+      "hemisphere": "left",
+      "direction": "ns",
+      "effect_r": -0.18,
+      "effect_reported": "condition x stimulus F(1,62) = 2.08, p = 0.15; betas active hi/lo 0.62/-0.15, sedentary hi/lo 0.39/0.74",
+      "p_value": 0.15,
+      "source_location": "Results, Reward and cognitive control activation; Table 4; Figure 3",
+      "extractor_notes": "Coded as the change in the high- minus low-calorie response after sedentary screen time vs active play (negative = high>low difference reversed/reduced after screen time). Note: right caudate/putamen and some other rows have identical values in Table 4 (possible copy error)."
+    },
+    {
+      "region": "other: all a priori ROIs (main effect of condition)",
+      "task_contrast": "sedentary screen day vs active day, all food pictures",
+      "direction": "ns",
+      "source_location": "Results",
+      "extractor_notes": "No main effect of condition in any ROI."
+    },
+    {
+      "region": "whole-brain (no clusters)",
+      "task_contrast": "condition main effect and interactions, whole brain",
+      "direction": "ns",
+      "source_location": "Results",
+      "extractor_notes": "Whole-brain AFNI analysis (p < .001, k > 20) found no regions."
+    }
+  ]
 }

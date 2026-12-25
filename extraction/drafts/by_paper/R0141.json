@@ -1,120 +1,122 @@
 {
- "papers": {
-  "paper_id": "R0141",
-  "authors": "Flannery JS, Burnell K, Kwon SJ, Jorgensen NA, Prinstein MJ, Lindquist KA, Telzer EH",
-  "year": 2024,
-  "title": "Developmental changes in brain function linked with addiction-like social media use two years later",
-  "doi": "10.1093/scan/nsae008",
-  "preprint": "false",
-  "sample_id": "R0141-TELZER-NC",
-  "design": "Longitudinal",
-  "fmri_types": "Task",
-  "task_domains": "Social reward (SID)",
-  "media_domains": "Social media",
-  "exposure_construct": "Problematic use",
-  "exposure_measure_type": "Questionnaire",
-  "exposure_measure": "Self-report",
-  "instrument_id": "R0141-ASMU",
-  "platforms": "",
-  "study_type": "Real-world use",
-  "analysis_approach": "Whole-brain",
-  "covariates": "Sex; Puberty",
-  "moderators": "Sex",
-  "mental_health_measures": "Depressive symptoms; Smartphone / social media addiction symptoms",
-  "source_location": "Methods (Participants, Measures, SID task, MRI data analysis, Statistical analysis)",
-  "extractor_notes": "1-3 annual fMRI scans (grades 6-9) with a social incentive delay task; ASMU and depression measured ~2.3 years after the last scan (grades 10-11). Multilevel whole-brain (within a NeuroSynth 'social' mask, SVC) ASMU x puberty x gender model on positive social feedback vs neutral. Moderated mediation: vmPFC and rIFG decline -> ASMU -> depression in girls only. SAME COHORT as R0012, R0116, R0144, R0165 (Telzer NC)."
- },
- "samples": [
-  {
-   "sample_id": "R0141-TELZER-NC",
-   "cohort": "North Carolina middle-school cohort",
-   "wave": "Waves 1-3 (fMRI), wave 4 (survey)",
-   "country": "USA",
-   "n": 103,
-   "age_min": "",
-   "age_max": "",
-   "age_mean": 13.7,
-   "clinical_condition": "None (community sample)",
-   "clinical_criteria": "",
-   "source_location": "Table 1",
-   "extractor_notes": "Full cohort name: Telzer lab North Carolina middle-school fMRI cohort. Mean ages per scan: 12.8, 13.7, 14.7; survey 17.0. 256 scans; 51.5% girls, 2.9% nonbinary. Age range not reported (approx. 12-15 at scans). Age SD from Table 1 (wave 2).",
-   "age_sd": "0.6"
-  }
- ],
- "measures": [
-  {
-   "instrument_id": "R0141-ASMU",
-   "name": "Addiction-like social media use questionnaire (7 DSM-5 SUD-based items; Flannery et al.)",
-   "measure_type": "Questionnaire",
-   "measure": "Self-report",
-   "constructs": "Problematic use",
-   "respondent": "Child/adolescent",
-   "format": "7 items (craving, interference, missing it ...), never / sometimes / often; symptom count 0-7; >= 6 = high ASMU",
-   "time_frame": "",
-   "platforms": "",
-   "source_location": "R0141 Measures",
-   "extractor_notes": ""
-  }
- ],
- "finding_defaults": {
-  "fmri_context": "task",
-  "task_domain": "Social reward (SID)",
-  "analysis_level": "Activation",
-  "association_type": "Direct",
-  "task_contrast": "positive social feedback (smiling face) > neutral feedback",
-  "corrected": "TRUE",
-  "correction_method": "voxel p < .005 + cluster extent (AFNI 3dClustSim ACF) within NeuroSynth 'social' mask",
-  "exposure_label": "More addiction-like social media use"
- },
- "findings": [
-  {
-   "region": "medial orbitofrontal",
-   "hemisphere": "bilateral",
-   "metric": "Change in activation across puberty",
-   "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
-   "direction": "negative",
-   "effect_reported": "ASMU group x puberty interaction, cluster 358 voxels",
-   "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
-   "extractor_notes": "Paper label: vmPFC. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+  "papers": {
+    "paper_id": "R0141",
+    "authors": "Flannery JS, Burnell K, Kwon SJ, Jorgensen NA, Prinstein MJ, Lindquist KA, Telzer EH",
+    "year": 2024,
+    "title": "Developmental changes in brain function linked with addiction-like social media use two years later",
+    "doi": "10.1093/scan/nsae008",
+    "preprint": "false",
+    "sample_id": "R0141-TELZER-NC",
+    "design": "Longitudinal",
+    "fmri_types": "Task",
+    "task_domains": "Social reward (SID)",
+    "media_domains": "Social media",
+    "exposure_construct": "Problematic use",
+    "exposure_measure_type": "Questionnaire",
+    "exposure_measure": "Self-report",
+    "instrument_id": "R0141-ASMU",
+    "platforms": "",
+    "study_type": "Real-world use",
+    "analysis_approach": "Whole-brain",
+    "covariates": "Sex; Puberty",
+    "moderators": "Sex",
+    "mental_health_measures": "Depressive symptoms; Smartphone / social media addiction symptoms",
+    "source_location": "Methods (Participants, Measures, SID task, MRI data analysis, Statistical analysis)",
+    "extractor_notes": "1-3 annual fMRI scans (grades 6-9) with a social incentive delay task; ASMU and depression measured ~2.3 years after the last scan (grades 10-11). Multilevel whole-brain (within a NeuroSynth 'social' mask, SVC) ASMU x puberty x gender model on positive social feedback vs neutral. Moderated mediation: vmPFC and rIFG decline -> ASMU -> depression in girls only. SAME COHORT as R0012, R0116, R0144, R0165 (Telzer NC).",
+    "fulltext_access": "Full text",
+    "access_note": ""
   },
-  {
-   "region": "superior frontal",
-   "hemisphere": "bilateral",
-   "metric": "Change in activation across puberty",
-   "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
-   "direction": "negative",
-   "effect_reported": "ASMU group x puberty interaction, cluster 393 voxels",
-   "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
-   "extractor_notes": "Paper label: mPFC (medial; exact peak in Suppl. Table S1). High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+  "samples": [
+    {
+      "sample_id": "R0141-TELZER-NC",
+      "cohort": "North Carolina middle-school cohort",
+      "wave": "Waves 1-3 (fMRI), wave 4 (survey)",
+      "country": "USA",
+      "n": 103,
+      "age_min": "",
+      "age_max": "",
+      "age_mean": 13.7,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Table 1",
+      "extractor_notes": "Full cohort name: Telzer lab North Carolina middle-school fMRI cohort. Mean ages per scan: 12.8, 13.7, 14.7; survey 17.0. 256 scans; 51.5% girls, 2.9% nonbinary. Age range not reported (approx. 12-15 at scans). Age SD from Table 1 (wave 2).",
+      "age_sd": "0.6"
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "R0141-ASMU",
+      "name": "Addiction-like social media use questionnaire (7 DSM-5 SUD-based items; Flannery et al.)",
+      "measure_type": "Questionnaire",
+      "measure": "Self-report",
+      "constructs": "Problematic use",
+      "respondent": "Child/adolescent",
+      "format": "7 items (craving, interference, missing it ...), never / sometimes / often; symptom count 0-7; >= 6 = high ASMU",
+      "time_frame": "",
+      "platforms": "",
+      "source_location": "R0141 Measures",
+      "extractor_notes": ""
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "task",
+    "task_domain": "Social reward (SID)",
+    "analysis_level": "Activation",
+    "association_type": "Direct",
+    "task_contrast": "positive social feedback (smiling face) > neutral feedback",
+    "corrected": "TRUE",
+    "correction_method": "voxel p < .005 + cluster extent (AFNI 3dClustSim ACF) within NeuroSynth 'social' mask",
+    "exposure_label": "More addiction-like social media use"
   },
-  {
-   "region": "posterior cingulate",
-   "hemisphere": "bilateral",
-   "metric": "Change in activation across puberty",
-   "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
-   "direction": "negative",
-   "effect_reported": "ASMU group x puberty interaction, cluster 295 voxels",
-   "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
-   "extractor_notes": "Paper label: PCC. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
-  },
-  {
-   "region": "pars triangularis",
-   "hemisphere": "right",
-   "metric": "Change in activation across puberty",
-   "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
-   "direction": "negative",
-   "effect_reported": "ASMU group x puberty interaction, cluster 226 voxels",
-   "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
-   "extractor_notes": "Paper label: right inferior frontal gyrus. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
-  },
-  {
-   "region": "whole-brain (no clusters surviving)",
-   "exposure_variable": "ASMU symptom count (continuous)",
-   "metric": "Change in activation across puberty",
-   "direction": "ns",
-   "effect_reported": "ASMU x puberty clusters in PCC and vmPFC at p < .005 did not survive cluster-extent threshold",
-   "source_location": "Results, Changes in social feedback brain responsivity",
-   "extractor_notes": "Continuous ASMU; three-way ASMU x puberty x gender n.s. in both analyses; anticipation contrast n.s."
-  }
- ]
+  "findings": [
+    {
+      "region": "medial orbitofrontal",
+      "hemisphere": "bilateral",
+      "metric": "Change in activation across puberty",
+      "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
+      "direction": "negative",
+      "effect_reported": "ASMU group x puberty interaction, cluster 358 voxels",
+      "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
+      "extractor_notes": "Paper label: vmPFC. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+    },
+    {
+      "region": "superior frontal",
+      "hemisphere": "bilateral",
+      "metric": "Change in activation across puberty",
+      "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
+      "direction": "negative",
+      "effect_reported": "ASMU group x puberty interaction, cluster 393 voxels",
+      "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
+      "extractor_notes": "Paper label: mPFC (medial; exact peak in Suppl. Table S1). High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+    },
+    {
+      "region": "posterior cingulate",
+      "hemisphere": "bilateral",
+      "metric": "Change in activation across puberty",
+      "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
+      "direction": "negative",
+      "effect_reported": "ASMU group x puberty interaction, cluster 295 voxels",
+      "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
+      "extractor_notes": "Paper label: PCC. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+    },
+    {
+      "region": "pars triangularis",
+      "hemisphere": "right",
+      "metric": "Change in activation across puberty",
+      "exposure_variable": "High (>= 6 symptoms) vs low addiction-like social media use (ASMU), ~2.3 years after last scan",
+      "direction": "negative",
+      "effect_reported": "ASMU group x puberty interaction, cluster 226 voxels",
+      "source_location": "Results, Changes in social feedback brain responsivity; Figure 2; Suppl. Table S1",
+      "extractor_notes": "Paper label: right inferior frontal gyrus. High-ASMU adolescents were hyper-responsive to positive social feedback before puberty and decreased with pubertal development; low-ASMU adolescents increased. Coded negative = more ASMU, steeper decline. Paper cautions against over-interpreting disordinal whole-brain interactions."
+    },
+    {
+      "region": "whole-brain (no clusters surviving)",
+      "exposure_variable": "ASMU symptom count (continuous)",
+      "metric": "Change in activation across puberty",
+      "direction": "ns",
+      "effect_reported": "ASMU x puberty clusters in PCC and vmPFC at p < .005 did not survive cluster-extent threshold",
+      "source_location": "Results, Changes in social feedback brain responsivity",
+      "extractor_notes": "Continuous ASMU; three-way ASMU x puberty x gender n.s. in both analyses; anticipation contrast n.s."
+    }
+  ]
 }
