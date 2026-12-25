@@ -273,10 +273,8 @@ export function sentence(f) {
 // Effect: r when it could be derived, otherwise the paper's own statistic, otherwise nothing
 const effectText = f => !isNaN(f.effect_r) ? fmtR(f.effect_r) : (f.effect_reported || "").split(/[,;(]/)[0].trim();
 export const pill = f => `<span class="sbr-pill ${f.dir}" title="${esc(f.effect_reported || "")}">${ARROW[f.dir]}</span>${effectText(f) ? ` <span class="sbr-eff">${esc(effectText(f))}</span>` : ""}`;
-const CARD_LEGEND = `<div class="sbr-cardlegend">Each line reads <b>exposure → brain</b>, with the exposure always as the "more" side (more use, the clinical group, the screen condition, many likes). <span class="sbr-pill pos">↑ higher</span> / <span class="sbr-pill neg">↓ lower</span> = higher / lower activation or connectivity ·
-  <span class="sbr-pill mixed">significant, direction not reported</span> · <span class="sbr-pill null">n.s.</span> = no significant association ·
-  <b>r</b> = effect size as a correlation (converted from the reported statistic); otherwise the paper's own statistic is shown, e.g. β or t ·
-  <i>uncorrected</i> = no correction for multiple comparisons · grey text = where in the paper the value comes from</div>`;
+const CARD_LEGEND = `<div class="sbr-cardlegend">Read as <b>more exposure → brain</b>. <span class="sbr-pill pos">↑ higher</span> <span class="sbr-pill neg">↓ lower</span>
+  <span class="sbr-pill mixed">direction not reported</span> <span class="sbr-pill null">n.s.</span> · <b>r</b> = effect size; grey = source in the paper</div>`;
 
 export function findingCards(title, sub, list, unit, {compact = false} = {}) {
   if (!list.length) return el(`<div class="sbr-empty">No findings match the current filters here.</div>`);
@@ -708,7 +706,7 @@ export function seedList(groups) {
 
 export const legend = (lead = "More use =") => el(`<div class="sbr-legend"><span class="lead">${lead}</span>
   <span><span class="sw pos"></span>higher</span><span><span class="sw neg"></span>lower</span>
-  <span><span class="sw mixed"></span>mixed or direction not reported</span><span><span class="sw null"></span>no association</span></div>`);
+  <span><span class="sw mixed"></span>mixed</span><span><span class="sw null"></span>no association</span></div>`);
 
 export function toCSV(rows) {
   if (!rows.length) return "";

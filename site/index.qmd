@@ -119,7 +119,7 @@ statsOf = countMode === "Every test" ? statsOfTests : (list => voteStats(list, u
 
 ```{ojs}
 //| output: false
-tallyNote = countMode === "Every test" ? "Every tested association counts separately, so a paper with many tests weighs more." : `Each ${unit === "Papers" ? "paper" : "cohort"} counts once per region or connection, however many tests it ran: higher or lower if its significant tests agree, mixed if they disagree, no association if none was significant. Switch “Findings” in the filter panel to “Every test” to count each test separately.`
+tallyNote = countMode === "Every test" ? "Each test counts separately." : `Each ${unit === "Papers" ? "paper" : "cohort"} counts once per region or connection.`
 ```
 
 ```{ojs}
@@ -329,10 +329,10 @@ seedGroups = {
 {
   const u = units(P), all = units(db.papers);
   const card = (v, l, sub) => `<div class="sbr-stat"><div class="v">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
-  return html`<div class="sbr-head"><div class="sbr-head-illus" aria-hidden="true">${ILLUS.network}</div>
+  return html`<div class="sbr-head"><div class="sbr-head-illus" aria-hidden="true">${ILLUS.brainPhone}</div>
     <span class="sbr-label">Living systematic map · fMRI · ages 0–30</span>
     <p class="sbr-lede">Every task-based and resting-state fMRI study linking social media use or screen time to brain function in children, adolescents and young adults (0–30). Filter the evidence, see where findings cluster, and download the coded data.</p>
-    <p class="sbr-scope"><b>Included:</b> English-language papers and preprints · participants aged 0–30 · task or resting-state fMRI · social media, AI chatbots or agents, smartphones, short video, cyberbullying or general screen time / TV (measured in daily life or manipulated in an experiment) · found through PubMed and OpenAlex, searched every two weeks. Video games and internet addiction are not included. <a href="search.html">Search and inclusion criteria in detail →</a></p>
+    <p class="sbr-scope"><b>Included:</b> English-language papers and preprints · participants aged 0–30 · task or resting-state fMRI · social media, AI, smartphones, short video, cyberbullying or screen time / TV · PubMed and OpenAlex, searched every two weeks. <a href="search.html">Criteria in detail →</a></p>
     <div class="sbr-status"><span><span class="dot"></span>Last search <b>${status.last_search}</b></span><span>Next search <b>${status.next_search}</b> (every two weeks)</span><span>Data release <b>${status.release}</b></span></div>
   </div>
   <div class="sbr-stats">${[
@@ -351,7 +351,7 @@ seedGroups = {
 ::: {.card title="What has been studied"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Click any bar to list its papers on the right; bars with ▸ open into their sub-categories. Bars count ${unit === "Papers" ? "papers" : "independent cohorts (all papers from one cohort count once)"}.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Bars count ${unit === "Papers" ? "papers" : "independent cohorts"}. Click a bar to list its papers; ▸ opens sub-categories.</p>`
 ```
 
 ```{ojs}
@@ -377,7 +377,7 @@ viewof gapSel = {
     marks: [Plot.cell(shown, {x: "level", y: "exposure", fill: "n", rx: 4}),
             Plot.text(shown, {x: "level", y: "exposure", text: d => d.n || "", fill: d => d.n > max / 2 ? "white" : cssVar("--sbr-ink")}),
             Plot.tip(shown, Plot.pointer({x: "level", y: "exposure", title: d => `${d.exposure} × ${d.level}: ${d.n} ${unit === "Papers" ? "papers" : "cohorts"}${d.n ? "\nClick to list them" : ""}`}))]});
-  const wrap = html`<div>${plot}<p class="sbr-muted sbr-small sbr-tight">${unit === "Papers" ? "Papers" : "Independent cohorts"} with at least one tested association in each cell; empty cells are evidence gaps. Click a cell to list its papers on the right.</p></div>`;
+  const wrap = html`<div>${plot}<p class="sbr-muted sbr-small sbr-tight">${unit === "Papers" ? "Papers" : "Cohorts"} per cell; empty cells are evidence gaps. Click a cell to list its papers.</p></div>`;
   wrap.value = null;
   plot.addEventListener("input", e => e.stopPropagation());
   plot.addEventListener("click", () => { if (plot.value && plot.value.n) { wrap.value = {exposure: plot.value.exposure, level: plot.value.level, t: Date.now()}; wrap.dispatchEvent(new Event("input", {bubbles: true})); } });
@@ -409,9 +409,7 @@ viewof esSel = {
       Plot.dot(pts, Plot.pointer({x: d => d.paper.n, y: "effect_r", r: 7, stroke: "currentColor", strokeWidth: 1.5, fill: "none"})),
       Plot.tip(pts, Plot.pointer({x: d => d.paper.n, y: "effect_r", title: d => `${d.paper.authors.split(",")[0]} et al. (${d.paper.year})\n${findingLabel(d)}\n${fmtR(d.effect_r)}, N = ${fmtN(d.paper.n)}${isPeak(d) ? "\nPeak-voxel value: overstates the effect" : ""}\nClick to show the paper`}))]});
   const nP = new Set(pts.map(f => f.paper_id)).size;
-  const wrap = html`<div>${legend()}${plot}<p class="sbr-muted sbr-small sbr-tight">Each dot is one tested association with an effect size (${fmtN(pts.length)} from ${nP} papers). Click a dot to show its paper on the right.
-    ${nPeak ? `${esPeak ? "Hollow dots are" : `${fmtN(nPeak)} more are hidden: they are`} effect sizes computed from the peak voxel of a whole-brain cluster, which overstate the true effect, especially in small samples.` : ""}
-    Findings reported only as regression weights, t values or factor loadings without the information needed for conversion have no r and are not shown; they are in the other views.</p></div>`;
+  const wrap = html`<div>${legend()}${plot}<p class="sbr-muted sbr-small sbr-tight">One dot per test with an effect size r (${fmtN(pts.length)} from ${nP} papers). ${nPeak ? `${esPeak ? "Hollow dots" : `${fmtN(nPeak)} hidden dots`}: peak-voxel effects, which overstate the effect.` : ""}</p></div>`;
   wrap.value = null;
   plot.addEventListener("input", e => e.stopPropagation());  // pointer moves: not a selection
   plot.addEventListener("click", () => { if (plot.value) { wrap.value = {f: plot.value, t: Date.now()}; wrap.dispatchEvent(new Event("input", {bubbles: true})); } });
@@ -555,7 +553,7 @@ viewof regionSel = brain3d(THREE, brainMesh, regionHemiStats, {invalidation})
 ```
 
 ```{ojs}
-html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Desikan-Killiany atlas on the FreeSurfer fsaverage brain. Drag to rotate, scroll to zoom, hover for counts, click a coloured region for its findings. Colour = direction of the significant findings, strength = share that were significant. ${tallyNote} Tested regions with no association are grey, untested regions stay pale, so ROI choices and null results remain visible. <b>Deep structures</b> shows the subcortex (accumbens, caudate, putamen, pallidum, thalamus, amygdala, hippocampus, ventral midbrain, cerebellum, brainstem). Findings without a hemisphere are shown on both sides.${unmapped.length ? ` Not on the atlas (listed on the right only): ${unmapped.map(esc).join(", ")}.` : ""}</p>`
+html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Click a region for its findings; drag to rotate. Colour = direction, strength = share significant; grey = tested, no association; pale = not tested.${unmapped.length ? ` Not on the brain (list only): ${unmapped.map(esc).join(", ")}.` : ""}</p>`
 ```
 
 :::
@@ -563,7 +561,7 @@ html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Desikan-Killiany atlas 
 ::: {.card title="Regions A–Z (significant / tested)"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">${countMode === "Every test" ? "Counts are tests." : `Counts are ${unit === "Papers" ? "papers" : "cohorts"}: significant / all that tested the region.`} Whole-brain papers report only the regions that survived, so they cannot add a “no association” for a region.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Significant / tested ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"}.</p>`
 ```
 
 ```{ojs}
@@ -609,7 +607,7 @@ outsideRows = [...d3.rollup(netF.filter(f => db.opt.networkOutside.includes(f.ne
 ```
 
 ```{ojs}
-outHead = outsideRows.length ? html`<h6 class="sbr-subhead">Outside the standard networks</h6><p class="sbr-muted sbr-small sbr-tight">Connections with systems that are not one of the networks in the matrix (e.g. a language network).</p>` : html`<span></span>`
+outHead = outsideRows.length ? html`<h6 class="sbr-subhead">Outside the standard networks</h6>` : html`<span></span>`
 ```
 
 ```{ojs}
@@ -617,7 +615,7 @@ viewof outPick = outsideRows.length ? rankList(outsideRows, null) : Object.assig
 ```
 
 ```{ojs}
-html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"} in the cell; diagonal = within-network. ${tallyNote} Networks follow the Gordon et al. (2016) parcellation plus a subcortical / reward set; other atlases are mapped to the closest network. The last rows add the cerebellum and <b>Multiple networks</b> (a paper pooled several networks into one measure). Connections with other systems (e.g. a language network) are listed below the matrix. ${ctx !== "Rest" ? `During tasks most connectivity is reported between single regions (seed-based, psychophysiological interaction), so it appears under <b>Seed-based connectivity</b> below rather than in this matrix.` : ""}</p>`
+html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"}; diagonal = within-network. Gordon networks; <b>Multiple networks</b> = several pooled by the paper.</p>`
 ```
 
 :::
@@ -625,7 +623,7 @@ html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode ==
 ::: {.card title="Seed-based connectivity"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Connectivity between a seed and other regions (rest, or task-based such as psychophysiological interaction). Seeds and targets are listed A–Z, lobe first. Open a seed to see its targets.</p><p class="sbr-muted sbr-small sbr-tight">A seed can also be a <b>whole network</b>: some papers first split the resting-state signal into networks with independent component analysis (ICA), then use one network's time course as the seed and ask which regions are more or less connected to it (e.g. “Salience network (whole network as seed, from ICA)”).</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Open a seed to see its targets. A seed can be a whole network found with ICA.</p>`
 ```
 
 ```{ojs}
@@ -637,7 +635,7 @@ viewof seedSel = groupedRank(seedGroups.map(g => ({name: g.seed, rows: g.items})
 ::: {.card title="Network topology (graph metrics)"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Graph theory treats the brain as a network of regions. Metrics are grouped by <b>type</b> (integration, segregation, centrality, …) or by <b>scope</b> (one number for the whole brain, for one network, or for a single region). Open a group to see its measures.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Graph metrics, grouped by type or by scope. Open a group to see its measures.</p>`
 ```
 
 ```{ojs}
@@ -659,7 +657,7 @@ viewof graphSel = {
 ::: {.card title="Predictive models"}
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Machine-learning models (e.g. connectome-based predictive modelling) and model-derived brain scores (e.g. a multivariate neural signature) related to screen use. Each result is shown as the paper reports it: <b>r</b> between predicted and observed values for prediction models, <b>accuracy</b> for classifiers, <b>β</b> when a model-derived score is related to screen use. Open a model to see the values.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Models that predict screen use from brain data, shown as reported (r, accuracy or β).</p>`
 ```
 
 ```{ojs}
@@ -722,7 +720,7 @@ viewof paperQ = Inputs.search(P.slice().sort((a, b) => b.year - a.year || a.auth
 ```
 
 ```{ojs}
-html`<p class="sbr-muted sbr-small sbr-tight">Every included paper that passes the filters. Open “All findings of this paper” to see each tested association, including non-significant ones.</p>`
+html`<p class="sbr-muted sbr-small sbr-tight">Papers that pass the filters; open one to see all its findings.</p>`
 ```
 
 ```{ojs}

@@ -395,3 +395,5 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 .sbr-ctext { font-size: 12px; }
 /* Bars always keep room to show (narrow two-column cards squeezed them to zero) */
 .sbr-bar-row { grid-template-columns: minmax(0, 1.5fr) minmax(48px, 1fr) 3em; }
+/* Sidebar: room for the panel's collapse arrow above the reset button */
+.sbr-resetall { margin-top: 30px; }

@@ -28,8 +28,36 @@ function network() {
 
 const icon = (body, label) => `<svg class="sbr-illus-icon" viewBox="0 0 120 100" role="img" aria-label="${label}">${body}</svg>`;
 
+// Brain (side view) with a BOLD timecourse inside, a smartphone beside it (Sofia 2026-12-25)
+function brainPhone() {
+  // smooth wavy signal through the middle of the brain
+  const xs = [52, 64, 76, 88, 100, 112, 124, 136, 148, 160, 172, 184], ys = [74, 62, 78, 58, 74, 54, 80, 60, 72, 52, 70, 64];
+  let d = `M${xs[0]},${ys[0]}`;
+  for (let i = 1; i < xs.length; i++) { const mx = (xs[i - 1] + xs[i]) / 2; d += ` C${mx},${ys[i - 1]} ${mx},${ys[i]} ${xs[i]},${ys[i]}`; }
+  return `<svg class="sbr-illus-net" viewBox="0 0 300 170" role="img" aria-label="Illustration: a brain with a signal time course and a smartphone">
+    <ellipse cx="160" cy="124" rx="24" ry="14" fill="${SOFT}" stroke="${INK}" stroke-width="2.2"/>
+    <path d="M138 124 C140 136 142 146 146 156 L158 156 C154 144 152 134 152 126 Z" fill="${SOFT}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M60,40 C80,18 130,14 160,26 C185,34 202,56 200,80 C200,100 188,112 172,116 C166,126 150,130 138,124 C126,134 106,134 98,126 C82,130 64,126 56,114 C36,110 22,94 24,76 C24,58 40,46 60,40 Z"
+      fill="${PALE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <g fill="none" stroke="${SOFT}" stroke-width="2.4" stroke-linecap="round">
+      <path d="M118 24 C112 50 126 70 118 104"/><path d="M58 96 C84 86 108 90 142 98"/>
+      <path d="M68 48 C82 40 94 52 106 44"/><path d="M134 40 C144 50 158 44 172 54"/><path d="M40 70 C48 62 50 58 46 52"/><path d="M178 92 C184 86 190 88 194 80"/>
+    </g>
+    <path d="${d}" fill="none" stroke="${STRONG}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M222 74 C212 62 206 64 198 70" fill="none" stroke="${NODE}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+    <rect x="226" y="34" width="54" height="104" rx="11" fill="${SOFT}" stroke="${INK}" stroke-width="2.6"/>
+    <rect x="232" y="46" width="42" height="78" rx="4" fill="${PALE}"/>
+    <rect x="245" y="39" width="16" height="3" rx="1.5" fill="${INK}"/>
+    <rect x="236" y="52" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><circle cx="243" cy="60" r="3.5" fill="${NODE}"/><line x1="250" y1="58" x2="265" y2="58" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="63" x2="260" y2="63" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="236" y="74" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><path d="M243 85 l-3.4-3.4 a2.2 2.2 0 0 1 3.4-2.8 a2.2 2.2 0 0 1 3.4 2.8 z" fill="${STRONG}"/><line x1="250" y1="80" x2="265" y2="80" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="85" x2="258" y2="85" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="236" y="96" width="15" height="15" rx="3" fill="${NODE}"/><rect x="255" y="96" width="15" height="15" rx="3" fill="${SOFT}" stroke="${NODE}" stroke-width="1.2"/>
+    <rect x="244" y="129" width="18" height="3" rx="1.5" fill="${INK}"/>
+  </svg>`;
+}
+
 export const ILLUS = {
   network: network(),
+  brainPhone: brainPhone(),
   // stacked cohorts / data sets
   datasets: icon(`
     <ellipse cx="60" cy="24" rx="34" ry="11" fill="${SOFT}" stroke="${INK}" stroke-width="2.5"/>
