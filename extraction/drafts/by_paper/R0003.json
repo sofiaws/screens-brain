@@ -10,7 +10,7 @@
     "design": "Longitudinal",
     "fmri_types": "Task",
     "task_domains": "Working memory (n-back); Reward (MID); Inhibitory control (SST)",
-    "media_domains": "TV / video; Smartphone; Social media",
+    "media_domains": "TV / video;Smartphone;Social media",
     "exposure_construct": "Total screen time",
     "exposure_measure_type": "Questionnaire",
     "exposure_measure": "Self-report",

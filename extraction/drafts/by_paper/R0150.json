@@ -10,7 +10,7 @@
     "design": "Longitudinal",
     "fmri_types": "Task",
     "task_domains": "Social feedback",
-    "media_domains": "Social media; Internet (general)",
+    "media_domains": "Social media;Internet",
     "exposure_construct": "Active vs passive use",
     "exposure_measure_type": "Questionnaire",
     "exposure_measure": "Self-report",

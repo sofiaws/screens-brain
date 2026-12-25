@@ -30,15 +30,17 @@ const icon = (body, label) => `<svg class="sbr-illus-icon" viewBox="0 0 120 100"
 
 // Brain (side view) with a BOLD timecourse inside, a smartphone beside it (Sofia 2026-12-25)
 function brainPhone() {
-  // simple brain seen from above (two hemispheres), a BOLD-like time course across it, a smartphone beside it (Sofia 2026-12-25)
-  const xs = [42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 160], ys = [80, 70, 84, 66, 80, 62, 84, 66, 80, 64, 76];
-  let d = `M${xs[0]},${ys[0]}`;
-  for (let i = 1; i < xs.length; i++) { const mx = (xs[i - 1] + xs[i]) / 2; d += ` C${mx},${ys[i - 1]} ${mx},${ys[i]} ${xs[i]},${ys[i]}`; }
-  const hemi = h => `<path d="${h}" fill="${PALE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  return `<svg class="sbr-illus-net" viewBox="0 0 290 160" role="img" aria-label="Illustration: a brain with a signal time course and a smartphone">
-    ${hemi("M97 20 C70 12 42 24 34 52 C25 74 28 104 44 122 C58 138 82 144 97 136 C93 100 93 58 97 20 Z")}${hemi("M 103 20 C 130 12 158 24 166 52 C 175 74 172 104 156 122 C 142 138 118 144 103 136 C 107 100 107 58 103 20 Z")}
-    <g fill="none" stroke="${SOFT}" stroke-width="2.4" stroke-linecap="round"><path d="M52 42 C64 38 74 46 72 58"/><path d="M38 78 C52 74 62 84 58 96"/><path d="M58 120 C68 112 80 114 84 126"/><path d="M80 28 C88 38 84 50 90 60"/><path d="M74 74 C82 82 80 92 88 98"/><path d="M 148 42 C 136 38 126 46 128 58"/><path d="M 162 78 C 148 74 138 84 142 96"/><path d="M 142 120 C 132 112 120 114 116 126"/><path d="M 120 28 C 112 38 116 50 110 60"/><path d="M 126 74 C 118 82 120 92 112 98"/></g>
-    <path d="${d}" fill="none" stroke="${STRONG}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  // contour of the brain (side view, facing left, with the cerebellum) in blue, a jagged time series inside, a smartphone beside it
+  // (Sofia 2026-12-25, after a reference sketch)
+  const ts = [[48, 60], [58, 60], [62, 50], [66, 70], [70, 56], [76, 62], [80, 38], [86, 80], [90, 52], [96, 64], [100, 46], [106, 74],
+    [110, 58], [116, 62], [120, 40], [126, 78], [130, 54], [136, 64], [140, 50], [146, 68], [150, 60], [168, 60]].map(p => p.join(",")).join(" ");
+  const line = `fill="none" stroke="${STRONG}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<svg class="sbr-illus-net" viewBox="0 0 290 160" role="img" aria-label="Illustration: outline of a brain with a time series inside, and a smartphone">
+    <path d="M146 104 C146 124 164 138 182 132 C196 126 198 106 188 92" ${line}/>
+    <path d="M156 118 C166 124 178 124 188 118 M160 128 C168 132 178 132 186 127" fill="none" stroke="${NODE}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M28 80 C22 54 42 26 78 18 C112 10 152 14 172 32 C192 48 198 74 188 92 C182 102 168 106 154 104 C140 108 126 116 108 116 C90 116 76 112 68 104 C64 98 60 94 54 96 C42 100 32 94 28 80 Z" ${line}/>
+    <path d="M58 96 C74 86 96 86 116 90" fill="none" stroke="${NODE}" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="${ts}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="216" y="28" width="54" height="104" rx="11" fill="${SOFT}" stroke="${INK}" stroke-width="2.6"/>
     <rect x="222" y="40" width="42" height="78" rx="4" fill="${PALE}"/>
     <rect x="235" y="33" width="16" height="3" rx="1.5" fill="${INK}"/>

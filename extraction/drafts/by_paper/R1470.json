@@ -10,7 +10,7 @@
     "design": "Experimental",
     "fmri_types": "Task",
     "task_domains": "Social media content viewing",
-    "media_domains": "Social media; TV / video",
+    "media_domains": "Social media;TV / video",
     "exposure_construct": "Short-video viewing",
     "exposure_measure_type": "Experimental",
     "exposure_measure": "In-scanner paradigm",

@@ -10,7 +10,7 @@
     "design": "Experimental",
     "fmri_types": "Task",
     "task_domains": "Food cue go/no-go",
-    "media_domains": "TV / video;Screen time (general)",
+    "media_domains": "TV / video;Screen time",
     "exposure_construct": "Total screen time",
     "exposure_measure_type": "Experimental",
     "exposure_measure": "Acute exposure (3 h screen session)",

@@ -10,7 +10,7 @@
     "design": "Cross-sectional",
     "fmri_types": "Task",
     "task_domains": "Story listening",
-    "media_domains": "Screen time (general)",
+    "media_domains": "Screen time",
     "exposure_construct": "Total screen time",
     "exposure_measure_type": "Other (cohort era)",
     "exposure_measure": "Era of childhood (no individual measure)",
