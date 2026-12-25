@@ -397,3 +397,8 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 .sbr-bar-row { grid-template-columns: minmax(0, 1.5fr) minmax(48px, 1fr) 3em; }
 /* Sidebar: room for the panel's collapse arrow above the reset button */
 .sbr-resetall { margin-top: 30px; }
+/* Counting switches at the bottom of the filter rail */
+.sbr-rail-head { margin: 10px 0 8px; padding-top: 12px; border-top: 1px solid var(--sbr-line); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sbr-muted); }
+/* Region lists: lobe in bold, part in italic */
+.sbr-rank-label b, .sbr-seed-name b { font-weight: 600; }
+.sbr-rank-label i, .sbr-seed-name i { font-style: italic; color: var(--sbr-muted); }

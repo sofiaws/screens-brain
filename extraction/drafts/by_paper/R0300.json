@@ -10,7 +10,7 @@
     "design": "Cross-sectional",
     "fmri_types": "Rest",
     "task_domains": "",
-    "media_domains": "General screen time",
+    "media_domains": "Screen time (general)",
     "exposure_construct": "Total screen time",
     "exposure_measure_type": "Questionnaire",
     "exposure_measure": "Parent report",

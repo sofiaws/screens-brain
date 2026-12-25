@@ -16,7 +16,7 @@ format:
 //| output: false
 import {ILLUS} from "./js/illus.js"
 import {prep, passFilters, units, count, statsOf as statsOfTests, voteStats, tone, findingLabel, findingCards, clickBars, paperList,
-        netMatrix, rankList, rangeFilter, nestedTree, seedList, legend, groupTree, flatTree, filterSection, NONE, groupSelect, groupedRank, graphScope, graphFamily, GRAPH_FAMILY_HELP, regionName, seedName, normRegion, isRegion, exposureText, measureText, fmtN, fmtR, esc, toCSV} from "./js/atlas.js"
+        netMatrix, rankList, rangeFilter, nestedTree, seedList, legend, groupTree, flatTree, filterSection, NONE, groupSelect, groupedRank, graphScope, graphFamily, GRAPH_FAMILY_HELP, regionName, seedName, regionHTML, normRegion, isRegion, exposureText, measureText, fmtN, fmtR, esc, toCSV} from "./js/atlas.js"
 ```
 
 ```{ojs}
@@ -76,9 +76,6 @@ resetAll = {
 ```
 
 ```{ojs}
-viewof unit = Inputs.radio(["Papers", "Independent cohorts"], {value: "Papers", label: "Count"})
-viewof countMode = Inputs.radio(["Once per paper", "Every test"], {value: "Once per paper", label: "Findings"})
-countHelp = html`<div class="sbr-tree-note sbr-count-help"><b>Once per paper</b>: in the brain map, matrix and lists, a paper counts once per region or connection, however many statistical tests it ran on it. <b>Every test</b>: each test counts separately, so papers that ran many tests weigh more.</div>`
 viewof fFmri = nestedTree([
     {name: "Task", items: db.trees.task_domain.filter(g => g.name !== NONE.task).map(g => g.items.length === 1 && g.items[0] === g.name ? g.items[0] : g)},
     {name: "Rest", items: [NONE.task]}],
@@ -86,7 +83,9 @@ viewof fFmri = nestedTree([
 viewof fDesign = groupTree(flatTree(db.opt.design), {label: "Design", value: db.opt.design, cls: "fpair"})
 viewof fStype = groupTree(flatTree(db.opt.study_type), {label: "Study type", value: db.opt.study_type})
 viewof fAge = rangeFilter("Age", {min: 0, max: 30, unit: "years", extra: "Only studies that include under-18s", note: "Keeps papers whose sample overlaps these ages (the reported range, or the mean age when only mean ± SD is given)", cls: "fpair"})
-viewof fCountry = groupTree(db.trees.country, {label: "Country", note: "Grouped by world region", value: db.trees.country.flatMap(g => g.items), counts: db.counts})
+viewof fCountry = groupTree(db.trees.country, {label: "Country", note: "Grouped by world region", value: db.trees.country.flatMap(g => g.items), counts: db.counts, cls: "fpair"})
+viewof fYear = rangeFilter("Publication year", {min: db.opt.year[0], max: db.opt.year[db.opt.year.length - 1], cls: "fpair"})
+viewof fCohort = groupTree(db.trees.cohort, {label: "Sample / cohort", note: "Grouped by country", value: db.trees.cohort.flatMap(g => g.items), counts: db.counts})
 viewof fExp = groupTree(db.trees.exposure_construct, {label: "Exposure", value: db.trees.exposure_construct.flatMap(g => g.items), counts: db.counts, cls: "fpair"})
 viewof fMeas = groupTree(db.trees.exposure_measure, {label: "Exposure assessment", value: db.trees.exposure_measure.flatMap(g => g.items), counts: db.counts})
 viewof fMedia = groupTree(flatTree(db.opt.media_domain), {label: "Media domain", value: db.opt.media_domain, counts: db.counts})
@@ -95,9 +94,11 @@ viewof fMH = filterSection("Mental health", {
   sx: groupTree(db.trees.symptom, {label: "Symptoms", note: "Symptom measures analysed with the fMRI data", value: db.trees.symptom.flatMap(g => g.items), counts: db.counts})})
 viewof fFactors = groupTree(db.trees.factor, {label: "Associated factors", note: "Variables a paper adjusted for or tested as a moderator", value: db.trees.factor.flatMap(g => g.items), counts: db.counts, cls: "fpair"})
 viewof fRole = Inputs.radio(["Either", "Adjusted for", "Tested as moderator"], {value: "Either", label: "Factor role"})
-viewof fYear = rangeFilter("Publication year", {min: db.opt.year[0], max: db.opt.year[db.opt.year.length - 1], cls: "fpair"})
-viewof fCohort = groupTree(db.trees.cohort, {label: "Sample / cohort", note: "Grouped by country", value: db.trees.cohort.flatMap(g => g.items), counts: db.counts})
 viewof fPre = Inputs.toggle({label: "Include preprints", value: true})
+countHead = html`<div class="sbr-rail-head">Counting</div>`
+viewof unit = Inputs.radio(["Papers", "Independent cohorts"], {value: "Papers", label: "Count"})
+viewof countMode = Inputs.radio(["Once per paper", "Every test"], {value: "Once per paper", label: "Findings"})
+countHelp = html`<div class="sbr-tree-note sbr-count-help"><b>Once per paper</b>: in the brain map, matrix and lists, a paper counts once per region or connection, however many statistical tests it ran on it. <b>Every test</b>: each test counts separately, so papers that ran many tests weigh more.</div>`
 ```
 
 ```{ojs}
@@ -565,7 +566,7 @@ html`<p class="sbr-muted sbr-small sbr-tight">Significant / tested ${countMode =
 ```
 
 ```{ojs}
-viewof rankSel = rankList([...regionStats].map(([k, s]) => ({key: k, label: regionName(k), stats: s})).sort((a, b) => a.label.localeCompare(b.label)), regionSel)
+viewof rankSel = rankList([...regionStats].map(([k, s]) => ({key: k, label: regionName(k), stats: s})).sort((a, b) => a.label.localeCompare(b.label)), regionSel, {fmt: regionHTML})
 ```
 
 :::
@@ -627,7 +628,7 @@ html`<p class="sbr-muted sbr-small sbr-tight">Open a seed to see its targets. A 
 ```
 
 ```{ojs}
-viewof seedSel = groupedRank(seedGroups.map(g => ({name: g.seed, rows: g.items})), {noun: "target", limit: 12, more: "seeds"})
+viewof seedSel = groupedRank(seedGroups.map(g => ({name: g.seed, rows: g.items})), {noun: "target", limit: 12, more: "seeds", fmt: regionHTML})
 ```
 
 :::

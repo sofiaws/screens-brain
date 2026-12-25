@@ -547,15 +547,16 @@ export const GRAPH_FAMILY_HELP = {
 };
 
 // Collapsible groups of ranked rows; .value = key of the clicked row
-export function groupedRank(groups, {open = false, help = {}, noun = "measure", limit = Infinity, more = "groups"} = {}) {
+export function groupedRank(groups, {open = false, help = {}, noun = "measure", limit = Infinity, more = "groups", fmt = null} = {}) {
+  const show = x => fmt ? fmt(x) : esc(x);
   const root = el(`<div class="sbr-seeds">${groups.length ? "" : '<div class="sbr-empty">Nothing under these filters.</div>'}</div>`);
   const max = Math.max(1, ...groups.flatMap(g => g.rows.map(r => r.stats.tested)));
   for (const g of groups) {
     const n = g.rows.reduce((a, r) => a + r.stats.tested, 0), sig = g.rows.reduce((a, r) => a + r.stats.pos + r.stats.neg + (r.stats.mixed || 0), 0);
-    const d = el(`<details class="sbr-gr" ${open ? "open" : ""}><summary><span class="sbr-seed-name">${esc(g.name)}</span>
+    const d = el(`<details class="sbr-gr" ${open ? "open" : ""}><summary><span class="sbr-seed-name">${show(g.name)}</span>
       <span class="sbr-muted sbr-small">${help[g.name] ? esc(help[g.name]) + " · " : ""}${g.rows.length} ${noun}${g.rows.length === 1 ? "" : "s"}, ${sig}/${n} significant</span></summary></details>`);
     for (const r of g.rows)
-      d.append(el(`<button class="sbr-rank-row sbr-seed-row" data-key="${esc(r.key)}"><span class="sbr-rank-label" title="${esc(r.label)}">${esc(r.label)}</span>${stackHTML(r.stats, max)}<span class="sbr-bar-val">${r.stats.pos + r.stats.neg + (r.stats.mixed || 0)}/${r.stats.tested}</span></button>`));
+      d.append(el(`<button class="sbr-rank-row sbr-seed-row" data-key="${esc(r.key)}"><span class="sbr-rank-label" title="${esc(r.label)}">${show(r.label)}</span>${stackHTML(r.stats, max)}<span class="sbr-bar-val">${r.stats.pos + r.stats.neg + (r.stats.mixed || 0)}/${r.stats.tested}</span></button>`));
     if (root.children.length >= limit) d.hidden = true;
     root.append(d);
   }
@@ -631,6 +632,13 @@ const PRETTY = {
 export const regionName = k => !k ? "" : PRETTY[k] || k.charAt(0).toUpperCase() + k.slice(1);
 // Seeds that are whole networks rather than regions get a plain-words label
 const SEED_LABEL = {"Salience network (ICA component)": "Salience network (whole network as seed, from ICA)"};
+// Region label as HTML: lobe / structure in bold, the specific part in italic ("<b>Temporal</b> <i>superior</i>")
+export function regionHTML(label) {
+  const m = String(label).match(/^([^(,]+?)(?:, ([^(]+?))? \(([^)]+)\)(.*)$/);
+  if (!m) return `<b>${esc(label)}</b>`;
+  const [, main, qual, part, rest] = m;
+  return `<b>${esc(main)}</b> <i>${qual ? esc(qual) + " · " : ""}${esc(part)}</i>${rest ? `<span class="sbr-muted">${esc(rest)}</span>` : ""}`;
+}
 export const seedName = s => SEED_LABEL[s] || regionName(normRegion(s)) || s;
 // Summary rows ("whole-brain (no clusters)", "other ... clusters") are findings but not regions
 export const isRegion = k => !!k && !/^(whole|other|summary)/i.test(k);
@@ -663,12 +671,13 @@ export function netMatrix(nets, cellStats, selected) {
 }
 
 // ---------- Ranked list (regions / seeds / metrics) ----------
-export function rankList(rows, selected) {
+export function rankList(rows, selected, {fmt = null} = {}) {
+  const show = x => fmt ? fmt(x) : esc(x);
   // rows: [{key, label, stats}]
   const root = el(`<div class="sbr-rank">${rows.length ? "" : '<div class="sbr-empty">Nothing tested yet under these filters.</div>'}</div>`);
   const max = Math.max(1, ...rows.map(r => r.stats.tested));
   rows.forEach(r => {
-    const b = el(`<button class="sbr-rank-row ${selected === r.key ? "sel" : ""}" data-key="${esc(r.key)}"><span class="sbr-rank-label" title="${esc(r.label)}">${esc(r.label)}</span>
+    const b = el(`<button class="sbr-rank-row ${selected === r.key ? "sel" : ""}" data-key="${esc(r.key)}"><span class="sbr-rank-label" title="${esc(r.label)}">${show(r.label)}</span>
       ${stackHTML(r.stats, max)}<span class="sbr-bar-val">${r.stats.pos + r.stats.neg + (r.stats.mixed || 0)}/${r.stats.tested}</span></button>`);
     root.append(b);
   });

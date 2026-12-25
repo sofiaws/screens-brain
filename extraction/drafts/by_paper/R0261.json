@@ -10,7 +10,7 @@
     "design": "Cross-sectional",
     "fmri_types": "Task",
     "task_domains": "Food cue reactivity",
-    "media_domains": "General screen time; Smartphone",
+    "media_domains": "Screen time (general);Smartphone",
     "exposure_construct": "Media multitasking",
     "exposure_measure_type": "Questionnaire",
     "exposure_measure": "Self-report",

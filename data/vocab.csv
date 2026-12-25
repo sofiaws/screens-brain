@@ -90,7 +90,7 @@ mental_health_measure,Wellbeing / life satisfaction,Wellbeing & loneliness,v0.1
 mental_health_measure,Loneliness,Wellbeing & loneliness,v0.1
 mental_health_measure,Sleep problems,Other,v0.1
 mental_health_measure,Self-harm / suicidality,Other,v0.1
-media_domain,General screen time,,v0.1
+media_domain,Screen time (general),,v0.1
 media_domain,Internet (general),,v0.1
 media_domain,Smartphone,,v0.1
 media_domain,TV / video,,v0.1

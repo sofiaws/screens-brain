@@ -10,7 +10,7 @@
     "design": "Longitudinal",
     "fmri_types": "Rest",
     "task_domains": "",
-    "media_domains": "General screen time; TV / video; Smartphone; Social media",
+    "media_domains": "Screen time (general);TV / video;Smartphone;Social media",
     "exposure_construct": "Total screen time",
     "exposure_measure_type": "Questionnaire",
     "exposure_measure": "Self-report",

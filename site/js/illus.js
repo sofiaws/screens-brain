@@ -30,28 +30,22 @@ const icon = (body, label) => `<svg class="sbr-illus-icon" viewBox="0 0 120 100"
 
 // Brain (side view) with a BOLD timecourse inside, a smartphone beside it (Sofia 2026-12-25)
 function brainPhone() {
-  // smooth wavy signal through the middle of the brain
-  const xs = [52, 64, 76, 88, 100, 112, 124, 136, 148, 160, 172, 184], ys = [74, 62, 78, 58, 74, 54, 80, 60, 72, 52, 70, 64];
+  // simple brain seen from above (two hemispheres), a BOLD-like time course across it, a smartphone beside it (Sofia 2026-12-25)
+  const xs = [42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 160], ys = [80, 70, 84, 66, 80, 62, 84, 66, 80, 64, 76];
   let d = `M${xs[0]},${ys[0]}`;
   for (let i = 1; i < xs.length; i++) { const mx = (xs[i - 1] + xs[i]) / 2; d += ` C${mx},${ys[i - 1]} ${mx},${ys[i]} ${xs[i]},${ys[i]}`; }
-  return `<svg class="sbr-illus-net" viewBox="0 0 300 170" role="img" aria-label="Illustration: a brain with a signal time course and a smartphone">
-    <ellipse cx="160" cy="124" rx="24" ry="14" fill="${SOFT}" stroke="${INK}" stroke-width="2.2"/>
-    <path d="M138 124 C140 136 142 146 146 156 L158 156 C154 144 152 134 152 126 Z" fill="${SOFT}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M60,40 C80,18 130,14 160,26 C185,34 202,56 200,80 C200,100 188,112 172,116 C166,126 150,130 138,124 C126,134 106,134 98,126 C82,130 64,126 56,114 C36,110 22,94 24,76 C24,58 40,46 60,40 Z"
-      fill="${PALE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-    <g fill="none" stroke="${SOFT}" stroke-width="2.4" stroke-linecap="round">
-      <path d="M118 24 C112 50 126 70 118 104"/><path d="M58 96 C84 86 108 90 142 98"/>
-      <path d="M68 48 C82 40 94 52 106 44"/><path d="M134 40 C144 50 158 44 172 54"/><path d="M40 70 C48 62 50 58 46 52"/><path d="M178 92 C184 86 190 88 194 80"/>
-    </g>
-    <path d="${d}" fill="none" stroke="${STRONG}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M222 74 C212 62 206 64 198 70" fill="none" stroke="${NODE}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-    <rect x="226" y="34" width="54" height="104" rx="11" fill="${SOFT}" stroke="${INK}" stroke-width="2.6"/>
-    <rect x="232" y="46" width="42" height="78" rx="4" fill="${PALE}"/>
-    <rect x="245" y="39" width="16" height="3" rx="1.5" fill="${INK}"/>
-    <rect x="236" y="52" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><circle cx="243" cy="60" r="3.5" fill="${NODE}"/><line x1="250" y1="58" x2="265" y2="58" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="63" x2="260" y2="63" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="236" y="74" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><path d="M243 85 l-3.4-3.4 a2.2 2.2 0 0 1 3.4-2.8 a2.2 2.2 0 0 1 3.4 2.8 z" fill="${STRONG}"/><line x1="250" y1="80" x2="265" y2="80" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="250" y1="85" x2="258" y2="85" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
-    <rect x="236" y="96" width="15" height="15" rx="3" fill="${NODE}"/><rect x="255" y="96" width="15" height="15" rx="3" fill="${SOFT}" stroke="${NODE}" stroke-width="1.2"/>
-    <rect x="244" y="129" width="18" height="3" rx="1.5" fill="${INK}"/>
+  const hemi = h => `<path d="${h}" fill="${PALE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  return `<svg class="sbr-illus-net" viewBox="0 0 290 160" role="img" aria-label="Illustration: a brain with a signal time course and a smartphone">
+    ${hemi("M97 20 C70 12 42 24 34 52 C25 74 28 104 44 122 C58 138 82 144 97 136 C93 100 93 58 97 20 Z")}${hemi("M 103 20 C 130 12 158 24 166 52 C 175 74 172 104 156 122 C 142 138 118 144 103 136 C 107 100 107 58 103 20 Z")}
+    <g fill="none" stroke="${SOFT}" stroke-width="2.4" stroke-linecap="round"><path d="M52 42 C64 38 74 46 72 58"/><path d="M38 78 C52 74 62 84 58 96"/><path d="M58 120 C68 112 80 114 84 126"/><path d="M80 28 C88 38 84 50 90 60"/><path d="M74 74 C82 82 80 92 88 98"/><path d="M 148 42 C 136 38 126 46 128 58"/><path d="M 162 78 C 148 74 138 84 142 96"/><path d="M 142 120 C 132 112 120 114 116 126"/><path d="M 120 28 C 112 38 116 50 110 60"/><path d="M 126 74 C 118 82 120 92 112 98"/></g>
+    <path d="${d}" fill="none" stroke="${STRONG}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="216" y="28" width="54" height="104" rx="11" fill="${SOFT}" stroke="${INK}" stroke-width="2.6"/>
+    <rect x="222" y="40" width="42" height="78" rx="4" fill="${PALE}"/>
+    <rect x="235" y="33" width="16" height="3" rx="1.5" fill="${INK}"/>
+    <rect x="226" y="46" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><circle cx="233" cy="54" r="3.5" fill="${NODE}"/><line x1="240" y1="52" x2="255" y2="52" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="240" y1="57" x2="250" y2="57" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="226" y="68" width="34" height="16" rx="4" fill="#fff" stroke="${NODE}" stroke-width="1.5"/><path d="M233 79 l-3.4-3.4 a2.2 2.2 0 0 1 3.4-2.8 a2.2 2.2 0 0 1 3.4 2.8 z" fill="${STRONG}"/><line x1="240" y1="74" x2="255" y2="74" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/><line x1="240" y1="79" x2="248" y2="79" stroke="${SOFT}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="226" y="90" width="15" height="15" rx="3" fill="${NODE}"/><rect x="245" y="90" width="15" height="15" rx="3" fill="${SOFT}" stroke="${NODE}" stroke-width="1.2"/>
+    <rect x="234" y="123" width="18" height="3" rx="1.5" fill="${INK}"/>
   </svg>`;
 }
 
