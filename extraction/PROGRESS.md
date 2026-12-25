@@ -11,7 +11,7 @@ R0405, R0415, R1427, R1432, R1467, R1509, R1579, R1674, R1694, R1706, R1713, R17
 Excluded 2026-10-26: R2217 (fNIRS), R1861 (no AI vs non-AI comparison; draft in drafts/excluded/). R0442 dropped (no full text).
 
 Flags for Sofia:
-- R0574: conference abstract only (SPSP 2014) - probably exclude.
+- R0574: conference abstract only (SPSP 2014) - excluded by Sofia 2026-12-25 (draft in drafts/excluded/).
 - R0146, R0081, R1895, R0114: key results only in figures / supplements - need coding from figures.
 - Possible overlapping samples noted in each paper's extractor_notes (Telzer NC, Heidelberg, Seoul St. Mary's, Jiangsu, Dartmouth, Zhejiang, Jilin).
 
