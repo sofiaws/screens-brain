@@ -330,7 +330,7 @@ seedGroups = {
 {
   const u = units(P), all = units(db.papers);
   const card = (v, l, sub) => `<div class="sbr-stat"><div class="v">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
-  return html`<div class="sbr-head"><div class="sbr-head-illus" aria-hidden="true">${ILLUS.brainPhone}</div>
+  return html`<div class="sbr-head"><div class="sbr-head-illus" aria-hidden="true"><img src="assets/brain-phone.png" alt=""></div>
     <span class="sbr-label">Living systematic map · fMRI · ages 0–30</span>
     <p class="sbr-lede">Every task-based and resting-state fMRI study linking social media use or screen time to brain function in children, adolescents and young adults (0–30). Filter the evidence, see where findings cluster, and download the coded data.</p>
     <p class="sbr-scope"><b>Included:</b> English-language papers and preprints · participants aged 0–30 · task or resting-state fMRI · social media, AI, smartphones, short video, cyberbullying or screen time / TV · PubMed and OpenAlex, searched every two weeks. <a href="search.html">Criteria in detail →</a></p>

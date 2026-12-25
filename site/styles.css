@@ -402,3 +402,6 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 /* Region lists: lobe in bold, part in italic */
 .sbr-rank-label b, .sbr-seed-name b { font-weight: 600; }
 .sbr-rank-label i, .sbr-seed-name i { font-style: italic; color: var(--sbr-muted); }
+/* Header figure: Sofia's brain + phone drawing (2026-12-25); white paper blends into the card, lines turn light in dark mode */
+.sbr-head-illus img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+.quarto-dark .sbr-head-illus img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }

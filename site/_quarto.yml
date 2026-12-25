@@ -5,6 +5,7 @@ project:
   resources:
     - data/*.csv
     - assets/*.json
+    - assets/*.png
 
 website:
   title: "Digital Media & Functional Brain Development"
