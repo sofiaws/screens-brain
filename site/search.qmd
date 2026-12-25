@@ -3,6 +3,18 @@ title: "Search & screening"
 subtitle: "What the map includes, how studies are found, and how many records were screened. Searches are re-run every two weeks."
 ---
 
+```{ojs}
+//| echo: false
+import {pageIllus} from "./js/illus.js"
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+pageIllus("search")
+```
+
+
 ## In short
 
 The map covers **English-language papers and preprints** that relate **social media use, engagement with AI, smartphone use, general screen time / TV, short video or cyberbullying** to **task or resting-state fMRI** in people **aged 0–30**. Studies are found through PubMed and OpenAlex, screened on title and abstract and then on full text, and every include/exclude decision is made by the review lead. Video games, internet gaming disorder and internet addiction are not included.

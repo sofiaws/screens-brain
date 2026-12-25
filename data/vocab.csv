@@ -35,10 +35,9 @@ network,Auditory,Gordon networks,v0.1
 network,Cingulo-parietal,Gordon networks,v0.1
 network,Retrosplenial temporal,Gordon networks,v0.1
 network,Subcortical / reward,Gordon networks,v0.1
-network,Cerebellar,Outside the standard networks,v0.1
+network,Cerebellar,Additional matrix networks,v0.1
+network,Multiple networks,Additional matrix networks,v0.1
 network,Language,Outside the standard networks,v0.1
-network,Other (multiple networks),Outside the standard networks,v0.1
-network,Other (multiple cortical networks),Outside the standard networks,v0.1
 covariate,Age,Demographics,v0.1
 covariate,Sex,Demographics,v0.1
 covariate,SES,Socioeconomic & family,v0.1

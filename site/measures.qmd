@@ -5,6 +5,18 @@ subtitle: "Library of the instruments used to measure social media use, AI use a
 
 ```{ojs}
 //| echo: false
+import {pageIllus} from "./js/illus.js"
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+pageIllus("measures")
+```
+
+
+```{ojs}
+//| echo: false
 import {esc} from "./js/atlas.js"
 measures = FileAttachment("data/measures.csv").csv()
 papers = FileAttachment("data/papers.csv").csv()

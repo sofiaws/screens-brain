@@ -86,9 +86,9 @@
       "source_location": "Results 3.2; Figures 4-5",
       "analysis_level": "Between-network",
       "network_a": "Ventral attention",
-      "network_b": "Other (multiple networks)",
+      "network_b": "Multiple networks",
       "direction": "negative",
-      "extractor_notes": "Factor 1 = less SMA with higher ventral attention and DMN connectivity and very low visual-auditory connectivity; signs inverted here so positive = more SMA. Descriptive factor pattern, uncorrected, and NOT stable at the 2-year follow-up (OSM-2). 'High connectivity to and within the VAN'."
+      "extractor_notes": "Factor 1 = less SMA with higher ventral attention and DMN connectivity and very low visual-auditory connectivity; signs inverted here so positive = more SMA. Descriptive factor pattern, uncorrected, and NOT stable at the 2-year follow-up (OSM-2). 'High connectivity to and within the VAN'. Network label was \"Other (multiple networks)\"; renamed \"Multiple networks\" 2026-12-25 (several networks pooled by the paper)."
     },
     {
       "exposure_variable": "Screen media activities (GFA factor 1 loads negatively on all six SMA, baseline)",
@@ -99,9 +99,9 @@
       "source_location": "Results 3.2; Figures 4-5",
       "analysis_level": "Between-network",
       "network_a": "Default mode",
-      "network_b": "Other (multiple networks)",
+      "network_b": "Multiple networks",
       "direction": "negative",
-      "extractor_notes": "Factor 1 = less SMA with higher ventral attention and DMN connectivity and very low visual-auditory connectivity; signs inverted here so positive = more SMA. Descriptive factor pattern, uncorrected, and NOT stable at the 2-year follow-up (OSM-2). 'DMN had high connectivity with other networks'."
+      "extractor_notes": "Factor 1 = less SMA with higher ventral attention and DMN connectivity and very low visual-auditory connectivity; signs inverted here so positive = more SMA. Descriptive factor pattern, uncorrected, and NOT stable at the 2-year follow-up (OSM-2). 'DMN had high connectivity with other networks'. Network label was \"Other (multiple networks)\"; renamed \"Multiple networks\" 2026-12-25 (several networks pooled by the paper)."
     },
     {
       "exposure_variable": "Screen media activities (GFA factor 1 loads negatively on all six SMA, baseline)",

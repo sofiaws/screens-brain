@@ -114,10 +114,12 @@ export function prep(raw) {
     country: [...new Set(papers.flatMap(p => p.countries))].sort()
   };
   // Network matrix: Gordon networks (vocab group). The nine core networks are always drawn; other Gordon networks only when a finding uses them.
-  // Networks outside that set (cerebellar, language, "multiple networks") are listed below the matrix instead.
+  // Networks outside these (e.g. language) are listed below the matrix instead.
   const netGroup = groupOf("network"), CORE = 9, gordon = inVocab("network").filter(n => netGroup[n] === "Gordon networks");
   const usedNets = new Set(findings.flatMap(f => [f.network_a, f.network_b]).filter(Boolean));
-  opt.networkMatrix = gordon.filter((n, i) => i < CORE || usedNets.has(n) || n === "Subcortical / reward");
+  // after them: cerebellar and "multiple networks" (several networks pooled by the paper), when used (Sofia 2026-12-25)
+  const extra = inVocab("network").filter(n => netGroup[n] === "Additional matrix networks" && usedNets.has(n));
+  opt.networkMatrix = [...gordon.filter((n, i) => i < CORE || usedNets.has(n) || n === "Subcortical / reward"), ...extra];
   opt.networkOutside = opt.network.filter(n => !opt.networkMatrix.includes(n));
   // Exposure measures ordered by group so the grouped checkbox reads Questionnaire › … first
   const groups = [...new Set(opt.exposure_measure.map(m => measGroup[m]))];
@@ -243,7 +245,7 @@ export function findingLabel(f) {
     case "Activation": return `${regionName(f.regionKey || f.region)} · ${f.task_domain || "task"}`;
     case "Between-network": return `${f.network_a} ↔ ${f.network_b}${during}`;
     case "Within-network": return `Within ${f.network_a}${during}`;
-    case "Seed-based": return `${regionName(normRegion(f.seed)) || f.seed} → ${regionName(normRegion(f.target)) || f.target}${during}`;
+    case "Seed-based": return `${seedName(f.seed)} → ${regionName(normRegion(f.target)) || f.target}${during}`;
     case "Graph metrics": return `${f.region ? regionName(f.regionKey || f.region) : f.network_a ? f.network_a + " network" : "Whole brain"} · ${f.metric}${during}`;
     default: return (f.metric || f.analysis_level) + during;
   }
@@ -256,7 +258,7 @@ export function measureText(f) {
     case "Activation": return `activation in ${r}${f.hemisphere ? ` (${f.hemisphere})` : ""}${f.task_domain ? ` · ${f.task_domain}` : ""}`;
     case "Between-network": return `connectivity ${f.network_a} ↔ ${f.network_b}${during}`;
     case "Within-network": return `connectivity within ${f.network_a}${during}`;
-    case "Seed-based": return `connectivity ${regionName(normRegion(f.seed)) || f.seed} → ${regionName(normRegion(f.target)) || f.target}${during}`;
+    case "Seed-based": return `connectivity ${seedName(f.seed)} → ${regionName(normRegion(f.target)) || f.target}${during}`;
     default: return (f.metric ? f.metric.charAt(0).toLowerCase() + f.metric.slice(1) : f.analysis_level) + (f.region ? ` (${r})` : "") + during;
   }
 }
@@ -378,6 +380,54 @@ export function groupTree(groups, {label, value = [], counts = {}, note = "", op
   root.setValue = (values, {silent = false} = {}) => { sel.clear(); values.forEach(v => sel.add(v)); sync(); if (!silent) root.dispatchEvent(new Event("input", {bubbles: true})); };
   root.allValues = order;
   root.reset = opts => root.setValue(order, opts);
+  sync();
+  return root;
+}
+
+// Three-level filter pill: nodes = [{name, items: [leaf | {name, items: [leaf]}]}]; a node with one leaf is a plain checkbox.
+// Used for fMRI type › Task › task paradigm groups › paradigms (Sofia 2026-12-25). .value = ticked leaves.
+export function nestedTree(nodes, {label, counts = {}, note = "", names = {}, cls = ""} = {}) {
+  const leavesOf = n => typeof n === "string" ? [n] : n.items.flatMap(leavesOf);
+  const order = nodes.flatMap(leavesOf), sel = new Set(order);
+  let gid = 0; const groups = [];
+  const lab = v => esc(names[v] || v);
+  const caret = n => `<button type="button" class="sbr-tree-caret" aria-expanded="false" title="Show the ${n} options">${n}<span>▸</span></button>`;
+  const render = (n, depth) => {
+    if (typeof n === "string") return `<label><input type="checkbox" data-value="${esc(n)}"><span>${lab(n)}</span><span class="sbr-tree-n">${counts[n] ?? ""}</span></label>`;
+    const id = gid++; groups[id] = leavesOf(n);
+    if (n.items.length === 1 && typeof n.items[0] === "string")
+      return `<div class="sbr-tree-group"><div class="sbr-tree-grow"><label><input type="checkbox" data-group="${id}"><span>${esc(n.name)}</span></label><span class="sbr-tree-n">${counts[n.items[0]] ?? ""}</span></div></div>`;
+    return `<div class="sbr-tree-group"><div class="sbr-tree-grow"><label><input type="checkbox" data-group="${id}"><span>${esc(n.name)}</span></label>${caret(n.items.length)}</div>
+      <div class="sbr-tree-items" hidden>${n.items.map(c => render(c, depth + 1)).join("")}</div></div>`;
+  };
+  const root = el(`<div class="sbr-tree"><details class="sbr-fsec"><summary><span class="k">${esc(label)}</span><span class="v"></span><span class="c">▾</span></summary>
+    <div class="sbr-fsec-body"><div class="sbr-drop-btns"><button type="button" data-all="1">All</button><button type="button" data-all="0">None</button></div>
+    ${note ? `<div class="sbr-tree-note">${esc(note)}</div>` : ""}${nodes.map(n => render(n, 0)).join("")}</div></details></div>`);
+  if (cls) root.classList.add("sbr-" + cls);
+  const summary = root.querySelector("summary");
+  const sync = () => {
+    root.querySelectorAll("input[data-value]").forEach(i => { i.checked = sel.has(i.dataset.value); });
+    root.querySelectorAll("input[data-group]").forEach(b => { const g = groups[+b.dataset.group], k = g.filter(v => sel.has(v)).length; b.checked = k === g.length; b.indeterminate = k > 0 && k < g.length; });
+    root.value = order.filter(v => sel.has(v));
+    const n = root.value.length, top = nodes.filter(x => leavesOf(x).every(v => sel.has(v))).map(x => x.name);
+    summary.querySelector(".v").textContent = n === order.length ? "All" : n === 0 ? "None" : top.length && top.length === nodes.filter(x => leavesOf(x).some(v => sel.has(v))).length ? top.join(" + ") : `${n} of ${order.length}`;
+    root.classList.toggle("on", n !== order.length);
+  };
+  root.addEventListener("input", e => {
+    const t = e.target; if (t === root) return;
+    if (t.dataset.group != null) groups[+t.dataset.group].forEach(v => t.checked ? sel.add(v) : sel.delete(v));
+    else if (t.dataset.value != null) t.checked ? sel.add(t.dataset.value) : sel.delete(t.dataset.value);
+    sync();
+  });
+  root.addEventListener("click", e => {
+    const c = e.target.closest(".sbr-tree-caret");
+    if (c) { const items = c.closest(".sbr-tree-group").querySelector(":scope > .sbr-tree-items"); items.hidden = !items.hidden; c.setAttribute("aria-expanded", !items.hidden); return; }
+    const b = e.target.closest("button[data-all]"); if (!b) return;
+    sel.clear(); if (b.dataset.all === "1") order.forEach(v => sel.add(v)); sync(); root.dispatchEvent(new Event("input", {bubbles: true}));
+  });
+  root.setValue = (values, {silent = false} = {}) => { sel.clear(); values.forEach(v => sel.add(v)); sync(); if (!silent) root.dispatchEvent(new Event("input", {bubbles: true})); };
+  root.reset = opts => root.setValue(order, opts);
+  root.allValues = order;
   sync();
   return root;
 }
@@ -564,17 +614,32 @@ export function normRegion(r) {
   let k = r.toLowerCase().replace(/^(left|right|bilateral|lh|rh)[ _-]+/, "").replace(/^ctx-[lr]h-/, "").trim();
   return ALIASES[k] || k;
 }
-// Desikan-Killiany labels shown in plain words where the atlas abbreviates
-const PRETTY = {"bankssts": "Banks of the superior temporal sulcus", "pars opercularis": "Pars opercularis (inferior frontal gyrus)",
-  "pars triangularis": "Pars triangularis (inferior frontal gyrus)", "pars orbitalis": "Pars orbitalis (inferior frontal gyrus)",
-  "isthmus cingulate": "Isthmus of the cingulate", "pericalcarine": "Pericalcarine (primary visual cortex)", "accumbens": "Nucleus accumbens"};
+// Region names lead with the lobe or structure, so neighbouring regions sit together in A-Z lists:
+// "Parietal (inferior)", "Parietal (superior)" instead of "Inferior parietal" ... "Superior parietal" (Sofia 2026-12-25)
+const PRETTY = {
+  "superior frontal": "Frontal (superior)", "rostral middle frontal": "Frontal (rostral middle)", "caudal middle frontal": "Frontal (caudal middle)",
+  "pars opercularis": "Frontal, inferior (pars opercularis)", "pars triangularis": "Frontal, inferior (pars triangularis)", "pars orbitalis": "Frontal, inferior (pars orbitalis)",
+  "frontal pole": "Frontal (pole)", "medial frontal": "Frontal (medial)", "precentral": "Frontal (precentral, motor)", "paracentral": "Frontal (paracentral)",
+  "medial orbitofrontal": "Orbitofrontal (medial)", "lateral orbitofrontal": "Orbitofrontal (lateral)",
+  "rostral anterior cingulate": "Cingulate (rostral anterior)", "caudal anterior cingulate": "Cingulate (caudal anterior)", "posterior cingulate": "Cingulate (posterior)",
+  "isthmus cingulate": "Cingulate (isthmus)", "cingulate": "Cingulate (unspecified)",
+  "superior parietal": "Parietal (superior)", "inferior parietal": "Parietal (inferior)", "supramarginal": "Parietal (supramarginal)", "precuneus": "Parietal (precuneus)",
+  "postcentral": "Parietal (postcentral, somatosensory)",
+  "superior temporal": "Temporal (superior)", "middle temporal": "Temporal (middle)", "inferior temporal": "Temporal (inferior)", "bankssts": "Temporal (banks of the superior temporal sulcus)",
+  "transverse temporal": "Temporal (transverse, auditory)", "temporal pole": "Temporal (pole)", "fusiform": "Temporal (fusiform)", "parahippocampal": "Temporal (parahippocampal)", "entorhinal": "Temporal (entorhinal)",
+  "lateral occipital": "Occipital (lateral)", "lingual": "Occipital (lingual)", "cuneus": "Occipital (cuneus)", "pericalcarine": "Occipital (pericalcarine, primary visual)",
+  "accumbens": "Striatum (nucleus accumbens)", "caudate": "Striatum (caudate)", "putamen": "Striatum (putamen)", "pallidum": "Pallidum",
+  "ventral tegmental area": "Midbrain (ventral tegmental area)", "brainstem": "Brainstem", "ventral diencephalon": "Ventral diencephalon"};
 export const regionName = k => !k ? "" : PRETTY[k] || k.charAt(0).toUpperCase() + k.slice(1);
+// Seeds that are whole networks rather than regions get a plain-words label
+const SEED_LABEL = {"Salience network (ICA component)": "Salience network (whole network as seed, from ICA)"};
+export const seedName = s => SEED_LABEL[s] || regionName(normRegion(s)) || s;
 // Summary rows ("whole-brain (no clusters)", "other ... clusters") are findings but not regions
 export const isRegion = k => !!k && !/^(whole|other|summary)/i.test(k);
 
 // ---------- Network matrix (diagonal = within-network) ----------
 export function netMatrix(nets, cellStats, selected) {
-  const cs = 30, L = 128, T = 6, n = nets.length;
+  const cs = 30, L = 156, T = 6, n = nets.length;
   let s = "";
   nets.forEach((a, i) => {
     s += `<text x="${L - 8}" y="${T + i * cs + cs / 2 + 4}" text-anchor="end" class="sbr-mlab">${esc(a)}</text>`;

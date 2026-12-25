@@ -1,14 +1,14 @@
 /*-- scss:defaults --*/
-// Type follows prototype/screen-brain-atlas.html; palette: forest/sage green site accent (Sofia 2026-10-26)
+// Type follows prototype/screen-brain-atlas.html; palette: blue site accent taken from Sofia's slides (#78AAD6 / #3F7FB8 family; Sofia 2026-12-25, was forest green)
 $body-bg: #ffffff;
-$body-color: #17211b;
-$primary: #2f5d46;
-$secondary: #5b675f;
-$link-color: #2f5d46;
-$border-color: #d5ddd4;
+$body-color: #1b2028;
+$primary: #2c5f8e;
+$secondary: #667180;
+$link-color: #2c5f8e;
+$border-color: #d9e1ea;
 $navbar-bg: #ffffff;
-$navbar-fg: #17211b;
-$navbar-hl: #2f5d46;
+$navbar-fg: #1b2028;
+$navbar-hl: #2c5f8e;
 $footer-bg: #ffffff;
 
 $font-family-sans-serif: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -21,11 +21,12 @@ $border-radius: 10px;
 @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
-  --sbr-bg: #ffffff; --sbr-surface: #ffffff; --sbr-sunk: #e8ede6; --sbr-ink: #17211b; --sbr-muted: #5b675f; --sbr-line: #d5ddd4;
-  --sbr-accent: #2f5d46; --sbr-accent-soft: #e3eee6; --sbr-accent-ink: #ffffff; --sbr-sidebar: rgba(100, 108, 116, 0.07);
-  --sbr-sage: #e8f0e5; --sbr-sage-line: #cfdeca; --sbr-emph: #1f4a33;
+  --sbr-bg: #ffffff; --sbr-surface: #ffffff; --sbr-sunk: #edf2f7; --sbr-ink: #1b2028; --sbr-muted: #667180; --sbr-line: #d9e1ea;
+  --sbr-accent: #2c5f8e; --sbr-accent-soft: #e3eef8; --sbr-accent-ink: #ffffff; --sbr-sidebar: rgba(100, 108, 116, 0.07);
+  --sbr-sage: #e8f1fa; --sbr-sage-line: #c6dcf0; --sbr-emph: #1f4a75;
+  --sbr-node: #78aad6; --sbr-node-strong: #3f7fb8; --sbr-node-soft: #c6dcf0; --sbr-link: #a9b1ba;
   /* findings: terracotta orange = higher, slate blue = lower, dusty plum = mixed, sage grey = no association (Sofia 2026-10-26) */
-  --sbr-pos: #bf6a36; --sbr-neg: #457392; --sbr-null: #b5bbb2; --sbr-mixed: #7f6189;
-  --sbr-warn-bg: #fff3dc; --sbr-warn-ink: #6f4600; --sbr-ok: #2f8a5f;
-  --sbr-brain: #e4e8e3; --sbr-brain-wall: #c8cfc7;
+  --sbr-pos: #bf6a36; --sbr-neg: #457392; --sbr-null: #b8bec5; --sbr-mixed: #7f6189;
+  --sbr-warn-bg: #fff3dc; --sbr-warn-ink: #6f4600; --sbr-ok: #2f7fb8;
+  --sbr-brain: #e5e9ee; --sbr-brain-wall: #c9d1da;
 }

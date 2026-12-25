@@ -223,13 +223,13 @@ h1, h2, h3, .card-header { font-family: "Source Sans 3", "Source Sans Pro", sans
 .sbr-more { justify-self: start; font-size: .82rem; border: 1px solid var(--sbr-line); background: var(--sbr-surface); color: var(--sbr-accent); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
 .sbr-more:hover { border-color: var(--sbr-accent); }
 
-/* Filter panel: light sage instead of Bootstrap's dark translucent grey */
+/* Filter panel: light blue-grey instead of Bootstrap's dark translucent grey */
 .quarto-dashboard aside.sidebar { background: var(--sbr-sidebar) !important; color: var(--sbr-ink); border-right: 1px solid var(--sbr-line); }
 .quarto-dashboard aside.sidebar form, .quarto-dashboard aside.sidebar label { color: var(--sbr-ink); }
 .quarto-dashboard aside.sidebar input[type=checkbox], .quarto-dashboard aside.sidebar input[type=radio], .quarto-dashboard aside.sidebar input[type=range] { accent-color: var(--sbr-accent); }
 
 /* Look (Sofia 2026-10-26): white page, light transparent grey filter panel with green checks,
-   sage boxes for summaries and highlights, dark green for text that should draw attention */
+   light blue boxes for summaries and highlights, dark blue for text that should draw attention */
 .quarto-dashboard .card { border: 1px solid var(--sbr-line); box-shadow: none; }
 .quarto-dashboard .card-header { color: var(--sbr-emph); font-weight: 600; background: transparent; }
 .quarto-dashboard .card.sbr-sticky { border-color: var(--sbr-sage-line); }
@@ -327,16 +327,16 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 #quarto-dashboard-header .nav-link { font-weight: 700; }
 
 /* Paper tags: one colour per kind of information (see the key above each list) */
-.sbr-tag.t-cohort { background: #e3eee6; color: #1f4a33; }
+.sbr-tag.t-cohort { background: #e3eef8; color: #1f4a75; }
 .sbr-tag.t-design { background: #f3e9d2; color: #6e5217; }
-.sbr-tag.t-fmri { background: #e0e9ef; color: #2f5367; }
+.sbr-tag.t-fmri { background: #e2f1ef; color: #245a54; }
 .sbr-tag.t-meas { background: #ebe5ef; color: #57445f; }
 .sbr-tag.t-clin { background: #f5e2da; color: #84391e; }
 .sbr-tag.t-doi { background: transparent; border: 1px solid var(--sbr-line); color: var(--sbr-muted); }
 .sbr-tagkey { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; color: var(--sbr-muted); margin: 0 0 6px; }
-:root[data-bs-theme="dark"] .sbr-tag.t-cohort, .quarto-dark .sbr-tag.t-cohort { background: #1f3027; color: #a9d4b8; }
+:root[data-bs-theme="dark"] .sbr-tag.t-cohort, .quarto-dark .sbr-tag.t-cohort { background: #1a2a3d; color: #a9cdf0; }
 .quarto-dark .sbr-tag.t-design { background: #352c18; color: #e4cf9a; }
-.quarto-dark .sbr-tag.t-fmri { background: #1d2a33; color: #a6c4d6; }
+.quarto-dark .sbr-tag.t-fmri { background: #17302d; color: #9fd3cc; }
 .quarto-dark .sbr-tag.t-meas { background: #2b2430; color: #cdb8d6; }
 .quarto-dark .sbr-tag.t-clin { background: #36231c; color: #e9b29c; }
 
@@ -376,3 +376,22 @@ input[type=search]:focus, .sbr-search:focus, main form input[type=text]:focus { 
 .quarto-dashboard aside.sidebar .sbr-tree > details.sbr-fsec { margin: 0; }
 .sbr-tag.t-access { background: #fbe9d9; color: #8a4518; font-weight: 600; }
 .sbr-access-note { font-size: .78rem; color: #8a4518; margin: 3px 0; }
+
+/* Illustrations (Sofia's slide style, 2026-12-25) */
+.sbr-head { position: relative; }
+.sbr-head-illus { position: absolute; right: 22px; top: 18px; width: 250px; opacity: .95; pointer-events: none; }
+.sbr-head-illus svg { width: 100%; height: auto; display: block; }
+.sbr-head .sbr-label, .sbr-head .sbr-lede { max-width: calc(100% - 280px); }
+@media (max-width: 900px) { .sbr-head-illus { display: none; } .sbr-head .sbr-label, .sbr-head .sbr-lede { max-width: none; } }
+#title-block-header { position: relative; padding-right: 150px; }
+.sbr-illus-page { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 118px; }
+.sbr-illus-page svg { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) { .sbr-illus-page { display: none; } #title-block-header { padding-right: 0; } }
+/* Headings a touch lighter, as on the slides */
+.sbr-lede { font-weight: 300; }
+/* Larger, readable network matrix (13 networks since 2026-12-25) */
+.sbr-matrixwrap svg { max-width: 640px; }
+.sbr-mlab { font-size: 13px; }
+.sbr-ctext { font-size: 12px; }
+/* Bars always keep room to show (narrow two-column cards squeezed them to zero) */
+.sbr-bar-row { grid-template-columns: minmax(0, 1.5fr) minmax(48px, 1fr) 3em; }

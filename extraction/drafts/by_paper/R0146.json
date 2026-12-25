@@ -55,40 +55,40 @@
       "exposure_variable": "Passive media use (TV shows/movies + online videos), T1",
       "exposure_label": "More passive screen media (TV and videos)",
       "analysis_level": "Between-network",
-      "network_a": "Other (multiple cortical networks)",
+      "network_a": "Multiple networks",
       "network_b": "Subcortical / reward",
       "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
       "is_summary": "TRUE",
       "direction": "negative",
       "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
       "source_location": "Results 3.3; Figure 2",
-      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure. Network label was \"Other (multiple cortical networks)\"; renamed \"Multiple networks\" 2026-12-25 (several networks pooled by the paper)."
     },
     {
       "exposure_variable": "Social media composite (texting + video chat + social networking sites), T1",
       "exposure_label": "More social media and messaging",
       "analysis_level": "Between-network",
-      "network_a": "Other (multiple cortical networks)",
+      "network_a": "Multiple networks",
       "network_b": "Subcortical / reward",
       "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
       "is_summary": "TRUE",
       "direction": "negative",
       "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
       "source_location": "Results 3.3; Figure 2",
-      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure. Network label was \"Other (multiple cortical networks)\"; renamed \"Multiple networks\" 2026-12-25 (several networks pooled by the paper)."
     },
     {
       "exposure_variable": "Total screen time (incl. video games), T1",
       "exposure_label": "More total screen time",
       "analysis_level": "Between-network",
-      "network_a": "Other (multiple cortical networks)",
+      "network_a": "Multiple networks",
       "network_b": "Subcortical / reward",
       "metric": "Cortical network - subcortical RSFC at T2 (96 connections)",
       "is_summary": "TRUE",
       "direction": "negative",
       "effect_reported": "many connections reduced (standardised betas in Figure 2 heatmap)",
       "source_location": "Results 3.3; Figure 2",
-      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure."
+      "extractor_notes": "'Higher screen media use was associated with reduced RSFC in a great number of subcortical areas'; individual connections and betas only in the Figure 2 heatmap (FDR over 96). Effects for social media and video games significantly smaller than for total screen time. Needs coding from the figure. Network label was \"Other (multiple cortical networks)\"; renamed \"Multiple networks\" 2026-12-25 (several networks pooled by the paper)."
     }
   ]
 }

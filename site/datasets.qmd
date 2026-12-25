@@ -6,6 +6,18 @@ subtitle: "Cohorts and samples with fMRI and social media, AI or screen-use data
 
 ```{ojs}
 //| echo: false
+import {pageIllus} from "./js/illus.js"
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+pageIllus("datasets")
+```
+
+
+```{ojs}
+//| echo: false
 import {esc, fmtN, filterPanel} from "./js/atlas.js"
 datasets = FileAttachment("data/datasets.csv").csv()
 papers = FileAttachment("data/papers.csv").csv()

@@ -1,4 +1,6 @@
-# Screens & the Developing Brain — living evidence map
+# Digital Media & Functional Brain Development — living evidence map
+
+(Site title changed from "Screens & the Developing Brain" by Sofia, 2026-12-25; the folder and repo keep the old short name.)
 
 A public, continuously updated website mapping every fMRI study that links social media use or screen time to brain function in children, adolescents and young adults (0–30; scope widened from 0–18 on 2026-10-24). The site reports how many studies include participants under 18 and lets users filter by age. It is a resource, not a paper: no preregistration, but every method decision is documented on the site's "This review" page.
 
@@ -54,7 +56,7 @@ Every coded variable has an **"Other (specify)"** option. New values are added t
 - Exposure measure (hierarchical): Questionnaire → self-report, parent report · Passive sensing → data donation (record which apps), device logging · Experimental → in-scanner paradigm
 - Task domains: reward (MID), inhibitory control (SST), working memory (n-back), emotion processing, social feedback, social media "like" paradigm
 - Analysis levels: activation, between-network, within-network, seed-based, global/graph
-- Networks: Gordon-style (default mode, frontoparietal, cingulo-opercular, salience, dorsal attention, ventral attention, visual, sensorimotor, subcortical/reward)
+- Networks: Gordon (2016) networks (default mode, frontoparietal, cingulo-opercular, salience, dorsal attention, ventral attention, visual, sensorimotor, auditory, cingulo-parietal, retrosplenial temporal) + subcortical/reward; the matrix also shows Cerebellar and Multiple networks (Sofia 2026-12-25); anything else (e.g. language) is listed below the matrix. Region names are shown lobe-first ("Parietal (inferior)") so neighbours sort together.
 - Covariates: age, sex, SES, puberty, head motion, site/scanner, prior mental health, sleep (+ new as they appear)
 - Moderators: sex, age, SES, prior mental health, or none
 - Clinical condition (samples; coded in detail, filtered by group): Problematic digital use (problematic smartphone use, problematic social media use, short-video addiction) · Depression · Anxiety · ADHD · Autism · Other · None (community sample). Groups simplified by Sofia 2026-10-24.
@@ -78,9 +80,9 @@ Tabs, in groups:
 
 At a glance layout (Sofia 2026-10-26): charts on the left, a sticky "Selected papers" panel on the right that fills from any click (bars, gap-map cells, effect-size dots, years, cohorts).
 
-Global filter rail (grouped, expandable filters; Sofia 2026-10-26): fMRI type, task paradigm (grouped), media domain, age range, exposure (grouped), exposure assessment (renamed from "exposure measure"; grouped), study type, design, sample / cohort (grouped by country), diagnoses and symptoms (two separate grouped filters), associated factors (covariates and moderators merged; role = either / adjusted for / moderator), country (grouped by world region), include preprints. Every filter starts fully ticked so all findings show (Sofia 2026-10-26); filters where a paper can have no value carry an explicit "none" option (no task (resting state), none/community sample, no symptoms measured, none reported), and a paper passes if any of its values is ticked.
+Global filter rail (grouped, expandable filters; Sofia 2026-10-26; order mirrors At a glance, reset button, Sofia 2026-12-25): fMRI type with task paradigms nested under Task (Sofia 2026-12-25), publication year, media domain, age range, exposure (grouped), exposure assessment (renamed from "exposure measure"; grouped), study type, design, sample / cohort (grouped by country), diagnoses and symptoms (two separate grouped filters), associated factors (covariates and moderators merged; role = either / adjusted for / moderator), country (grouped by world region), include preprints. Every filter starts fully ticked so all findings show (Sofia 2026-10-26); filters where a paper can have no value carry an explicit "none" option (no task (resting state), none/community sample, no symptoms measured, none reported), and a paper passes if any of its values is ticked.
 
-Colours (Sofia 2026-10-26): findings orange = higher, blue = lower, purple = mixed, grey = no association; site accent forest/sage green on a white page; earthy orange #bf6a36, slate blue #457392, plum #7f6189; font Source Sans 3 (Source Sans Pro). Legends read "More use = …".
+Colours: findings orange = higher, blue = lower, purple = mixed, grey = no association (Sofia 2026-10-26); site accent **blue** on a white page (Sofia 2026-12-25, was forest green), taken from her slides (#78AAD6, #3F7FB8, light fills #E3EEF8 / #C6DCF0, grey links); minimal design with small flat illustrations in her slide style (`site/js/illus.js`); earthy orange #bf6a36, slate blue #457392, plum #7f6189; font Source Sans 3 (Source Sans Pro). Legends read "More use = …".
 
 Deferred: quality / risk-of-bias layer (decide later).
 

@@ -3,6 +3,18 @@ title: "Data & methods"
 subtitle: "How the map is built, what each variable means, and how to download the data."
 ---
 
+```{ojs}
+//| echo: false
+import {pageIllus} from "./js/illus.js"
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+pageIllus("methods")
+```
+
+
 ## Download the data
 
 Each data release is a numbered version. The three linked tables keep papers, samples and findings apart, so the same participants are never counted twice.

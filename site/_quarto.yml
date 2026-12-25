@@ -7,7 +7,7 @@ project:
     - assets/*.json
 
 website:
-  title: "Screens & the Developing Brain"
+  title: "Digital Media & Functional Brain Development"
   description: "A living evidence map of fMRI studies linking social media use and screen time to brain function in children and adolescents."
   page-navigation: false
   navbar:
@@ -27,7 +27,7 @@ website:
           - text: "Search & screening"
             href: search.qmd
   page-footer:
-    left: "Screens & the Developing Brain · living evidence map · University of Zurich"
+    left: "Digital Media & Functional Brain Development · living evidence map"
     right: "Data release {{< var release >}}"
 
 format:
