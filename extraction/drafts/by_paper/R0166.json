@@ -1,0 +1,145 @@
+{
+ "papers": {
+  "paper_id": "R0166",
+  "authors": "Zhang JL, Zhou N, Song KR, Zou BW, Xu LX, Fu Y, Geng XM, Wang ZL, Li X, Potenza MN, Nan Y, Zhang JT",
+  "year": 2022,
+  "title": "Neural activations to loss anticipation mediates the association between difficulties in emotion regulation and screen media activities among early adolescent youth: A moderating role for depression",
+  "doi": "10.1016/j.dcn.2022.101186",
+  "preprint": "false",
+  "sample_id": "R0166-BNU",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Reward (MID)",
+  "media_domains": "General screen time",
+  "exposure_construct": "Total screen time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "ABCD-STQ",
+  "platforms": "TikTok; WeChat; QQ; microblog",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Age; Sex; Task performance",
+  "moderators": "Prior mental health",
+  "mental_health_measures": "Depressive symptoms",
+  "source_location": "Methods and materials 2.1-2.8",
+  "extractor_notes": "Beijing Normal University youth brain development cohort; ABCD screen time survey adapted for China (six activities incl. video games; total score). Whole-brain regression of MID contrasts on SMA (voxel p < .001, cluster FWE p < .05). Mediation (emotion regulation difficulties -> AI / DLPFC -> SMA) and moderation by depressive symptoms (AI -> SMA stronger at high depression) are not exposure->brain associations; noted only. Total SMA includes video games. New vocab: covariate 'Task performance'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0166-BNU",
+   "cohort": "Beijing child brain development cohort",
+   "wave": "",
+   "country": "China",
+   "n": 79,
+   "age_min": 10.92,
+   "age_max": 15,
+   "age_mean": 13.11,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods 2.1",
+   "extractor_notes": "Full cohort name: Beijing Normal University child brain development and mental health cohort. 31 female.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Reward (MID)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Total weekly screen media activity (six activities incl. video games)",
+  "exposure_label": "More total screen time",
+  "corrected": "TRUE",
+  "correction_method": "voxel p < .001, cluster FWE p < .05"
+ },
+ "findings": [
+  {
+   "region": "pericalcarine",
+   "hemisphere": "left",
+   "task_contrast": "reward anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.526,
+   "effect_reported": "peak t = 5.28, k = 568",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: Calcarine cortex BA18; MNI -13,-79,10. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "lingual",
+   "hemisphere": "right",
+   "task_contrast": "reward anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.476,
+   "effect_reported": "peak t = 4.63, k = 138",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: Lingual gyrus BA18/19; MNI 16,-59,-5. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "whole-brain (no other clusters)",
+   "task_contrast": "reward anticipation > no incentive",
+   "direction": "ns",
+   "source_location": "Table 1",
+   "extractor_notes": "No negative associations."
+  },
+  {
+   "region": "caudal middle frontal",
+   "hemisphere": "right",
+   "task_contrast": "loss anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.516,
+   "effect_reported": "peak t = 5.15, k = 78",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: DLPFC BA8; MNI 44,12,50. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "insula",
+   "hemisphere": "left",
+   "task_contrast": "loss anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.488,
+   "effect_reported": "peak t = 4.78, k = 109",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: Anterior insula BA13; MNI -33,18,4. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "lingual",
+   "hemisphere": "right",
+   "task_contrast": "loss anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.476,
+   "effect_reported": "peak t = 4.63, k = 73",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: Lingual gyrus BA18/19; MNI 12,-53,-7. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "pericalcarine",
+   "hemisphere": "left",
+   "task_contrast": "loss anticipation > no incentive",
+   "direction": "positive",
+   "effect_r": 0.504,
+   "effect_reported": "peak t = 4.99, k = 259",
+   "source_location": "Results 3.2; Table 1; Figure 3",
+   "extractor_notes": "Paper label: Calcarine cortex BA18; MNI -13,-79,10. Whole-brain regression with total SMA (covariates age, gender, monetary awards, post-task ratings); peak statistic. Reported cluster-size thresholds (79 / 138 voxels) exceed some listed cluster sizes (e.g. DLPFC k = 78) - check."
+  },
+  {
+   "region": "whole-brain (no other clusters)",
+   "task_contrast": "loss anticipation > no incentive",
+   "direction": "ns",
+   "source_location": "Table 1",
+   "extractor_notes": "No negative associations."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "reward receipt > no reward",
+   "direction": "ns",
+   "source_location": "Results 3.2",
+   "extractor_notes": "No significant correlations with SMAs."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "loss receipt > loss avoidance",
+   "direction": "ns",
+   "source_location": "Results 3.2",
+   "extractor_notes": "No significant correlations with SMAs."
+  }
+ ]
+}

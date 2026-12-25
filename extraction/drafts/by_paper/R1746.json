@@ -1,0 +1,142 @@
+{
+ "papers": {
+  "paper_id": "R1746",
+  "authors": "Aida Abdul Rashid, Subapriya Suppiah, Nisha Syed Nasser, Hamed Sharifat, Mazlyfarina Mohamad, Jia Ling Loh, Buhari Ibrahim, Nur Shahidatul Nabila Ibrahim, Nur Hafizah Mohad Azmi, Ezamin Bin Abdul Rahim, Laila Mastura Ahmad Apandi, Suzana Ab Hamid, Ngee Thai Yap, Siew Mooi Ching, Fan Kee Hoo",
+  "year": 2021,
+  "title": "The neurobiology of smartphone addiction in emerging adults evaluated using brain morphometry and resting-state functional MRI",
+  "doi": "10.31117/neuroscirn.v4i4.107",
+  "preprint": "false",
+  "sample_id": "R1746-SPA; R1746-HC",
+  "design": "Case-control",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "SAS-M",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "ROI",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
+  "source_location": "Methods 2.6-2.7",
+  "extractor_notes": "Universiti Putra Malaysia emerging adults with smartphone addiction (SAS-M) vs controls. Seed-based rs-fMRI group comparison reported only uncorrected (p < .001) with unspecified seeds; within-group activation tables (Tables 3-4) are not exposure findings. VBM results not coded. Recruited from the same university database as R0210 (Nasser et al.) - possible overlap."
+ },
+ "samples": [
+  {
+   "sample_id": "R1746-SPA",
+   "cohort": "Malaysia smartphone addiction study",
+   "wave": "",
+   "country": "Malaysia",
+   "n": 20,
+   "age_min": 18,
+   "age_max": 25,
+   "age_mean": "",
+   "clinical_condition": "Problematic smartphone use",
+   "clinical_criteria": "SAS-M >= 98",
+   "source_location": "Methods; Results; Table 1",
+   "extractor_notes": "Full cohort name: Universiti Putra Malaysia smartphone addiction MRI study (Abdul Rashid).",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R1746-HC",
+   "cohort": "Malaysia smartphone addiction study",
+   "wave": "",
+   "country": "Malaysia",
+   "n": 20,
+   "age_min": 18,
+   "age_max": 25,
+   "age_mean": "",
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Results; Table 1",
+   "extractor_notes": "Full cohort name: Universiti Putra Malaysia smartphone addiction MRI study (Abdul Rashid).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Seed-based",
+  "seed": "unspecified a priori seeds",
+  "association_type": "Direct",
+  "exposure_variable": "Smartphone addiction (SAS-M, n = 20) vs controls (n = 20)",
+  "exposure_label": "Problematic smartphone use vs controls",
+  "corrected": "FALSE",
+  "correction_method": "p < .001 uncorrected"
+ },
+ "findings": [
+  {
+   "target": "fusiform",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: left fusiform gyrus. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "superior frontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: right superior frontal gyrus. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "precuneus",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: right precuneus. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "pericalcarine",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: right calcarine. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "superior frontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: right supplementary motor area. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "cerebellum",
+   "hemisphere": "bilateral",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: bilateral cerebellum. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "superior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: left superior parietal lobe. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "posterior cingulate",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "p < .001 uncorrected (FWE not reached)",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Target: left PCC. Seed regions 'based on a priori knowledge' are not specified in the text; coordinates not given for the group contrast."
+  },
+  {
+   "target": "whole-brain (no clusters)",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No regions for HC > SPA."
+  }
+ ]
+}

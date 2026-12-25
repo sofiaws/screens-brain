@@ -1,0 +1,211 @@
+{
+ "papers": {
+  "paper_id": "R0382",
+  "authors": "Ding WN, Sun JH, Sun YW, Chen X, Zhou Y, Zhuang ZG, Li L, Zhang Y, Xu JR, Du YS",
+  "year": 2014,
+  "title": "Trait impulsivity and impaired prefrontal impulse inhibition function in adolescents with internet gaming addiction revealed by a Go/No-Go fMRI study",
+  "doi": "10.1186/1744-9081-10-20",
+  "preprint": "false",
+  "sample_id": "R0382-SHANGHAI-IGA; R0382-SHANGHAI-HC",
+  "design": "Case-control",
+  "fmri_types": "Task",
+  "task_domains": "Inhibitory control (Go/No-Go)",
+  "media_domains": "Video games; Internet (general)",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "YDQ; CIAS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "Depressive symptoms; Anxiety symptoms",
+  "source_location": "Methods (Subjects; Go/No-Go task; fMRI analysis); Results",
+  "extractor_notes": "Whole-brain two-sample t-test for No-Go activation (AlphaSim p<.05: voxel p<.01, k>=40). No group-level covariates (motion at first level). SAS/SDS used as covariates in the post hoc CIAS correlations. Several Table 3 coordinates are implausible for their labels (see findings). LIKELY SAME IGA SAMPLE as R0402: identical SAS (45.12 ± 7.41) and SDS (50.76 ± 7.93) values for the IGA group; same group (Du / Xu, Shanghai). Task domain 'Inhibitory control (Go/No-Go)' is new vocab (vocab has SST)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0382-SHANGHAI-IGA",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 17,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 16.41,
+   "clinical_condition": "Internet gaming disorder",
+   "clinical_criteria": "Modified YDQ (Beard & Wolf criteria)",
+   "source_location": "Methods, Subjects; Table 1",
+   "extractor_notes": "14 M / 3 F. Age range not stated in the parts read; SD 3.20. Probable overlap with R0402 IGA group."
+  },
+  {
+   "sample_id": "R0382-SHANGHAI-HC",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 17,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 16.29,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "Healthy controls",
+   "source_location": "Table 1",
+   "extractor_notes": "14 M / 3 F."
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Inhibitory control (Go/No-Go)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "task_contrast": "No-Go trials (group difference in No-Go effect)",
+  "corrected": "TRUE",
+  "correction_method": "AlphaSim p<.05 (voxel p<.01, k>=40)"
+ },
+ "findings": [
+  {
+   "region": "superior frontal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.393,
+   "effect_reported": "peak T = 2.415, 42 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left superior medial frontal gyrus (BA8/6), peak MNI (0, 26, 43); atlas: 2.0 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "caudal anterior cingulate",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.476,
+   "effect_reported": "peak T = 3.06, 45 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: right anterior cingulate cortex (BA24), peak MNI (3, 26, 7); atlas: no grey matter within 6 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.422,
+   "effect_reported": "peak T = 2.634, 42 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: right superior/middle frontal gyrus, peak MNI (21, 11, 43); atlas: 5.7 mm; 'middle frontal' also possible. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.426,
+   "effect_reported": "peak T = 2.665, 88 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left inferior parietal lobule, peak MNI (-42, -64, 34); atlas: 1.7 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "precentral",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.479,
+   "effect_reported": "peak T = 3.088, 56 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left precentral gyrus, peak MNI (-54, 2, 16); atlas: 3.0 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "cuneus",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.447,
+   "effect_reported": "peak T = 2.828, 85 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left cuneus (BA18), peak MNI (-9, -91, 16); atlas: 0 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "positive",
+   "effect_r": 0.441,
+   "effect_reported": "peak T = 2.779, 59 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left precuneus (BA7), peak MNI (-3, -73, 34); atlas: 3.0 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "middle temporal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "negative",
+   "effect_r": -0.473,
+   "effect_reported": "peak T = -3.041, 63 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: right middle temporal gyrus, peak MNI (39, -22, -26); atlas: atlas: fusiform. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "inferior temporal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "negative",
+   "effect_r": -0.542,
+   "effect_reported": "peak T = -3.652, 56 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left inferior temporal gyrus, peak MNI (-42, -22, -23); atlas: 1.0 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "inferior temporal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "negative",
+   "effect_r": -0.441,
+   "effect_reported": "peak T = -2.776, 8 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: right inferior temporal gyrus, peak MNI (30, -43, -86); atlas: no grey matter within 6 mm (z = -86 implausible; y/z possibly swapped). Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "middle temporal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "negative",
+   "effect_r": -0.506,
+   "effect_reported": "peak T = -3.32, 89 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: left middle temporal gyrus, peak MNI (-60, -67, 13); atlas: no grey matter within 6 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=17)",
+   "direction": "negative",
+   "effect_r": -0.508,
+   "effect_reported": "peak T = -3.336, 148 voxels",
+   "source_location": "Table 3; Results, fMRI results; Figure 1",
+   "extractor_notes": "Paper label: right superior parietal lobule, peak MNI (24, -52, 49); atlas: 3.5 mm. Region coded from paper label. r from peak t, df=32 (peak statistic)."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "L",
+   "exposure_variable": "CIAS severity within IGA group (n=17), partial r controlling trait anxiety and depression",
+   "direction": "positive",
+   "effect_r": 0.752,
+   "effect_reported": "r = 0.752, p = 0.001 (also p<.01 controlling BIS-11)",
+   "p_value": 0.001,
+   "corrected": "FALSE",
+   "correction_method": "none (post hoc on group-difference clusters)",
+   "source_location": "Results, fMRI results para 2; Abstract",
+   "extractor_notes": "Left superior medial frontal gyrus cluster. BIS-11 also correlated (r = 0.63, p = 0.012) - impulsivity, not exposure; not coded."
+  },
+  {
+   "region": "other group-difference clusters (11)",
+   "exposure_variable": "CIAS severity within IGA group",
+   "direction": "ns",
+   "corrected": "FALSE",
+   "correction_method": "none",
+   "source_location": "Results, fMRI results para 2",
+   "extractor_notes": "Correlations were run for all clusters showing group differences; only the left superior medial frontal gyrus is reported as significant (implied null for the other 11)."
+  }
+ ]
+}

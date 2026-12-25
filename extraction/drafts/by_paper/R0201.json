@@ -1,0 +1,133 @@
+{
+ "papers": {
+  "paper_id": "R0201",
+  "authors": "Peters S, Van der Cruijsen R, van der Aar LPE, Spaans JP, Becht AI, Crone EA",
+  "year": 2021,
+  "title": "Social media use and the not-so-imaginary audience: Behavioral and neural mechanisms underlying the influence on self-concept",
+  "doi": "10.1016/j.dcn.2021.100921",
+  "preprint": "false",
+  "sample_id": "R0201-LEIDEN-SC",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Self-evaluation",
+  "media_domains": "Social media",
+  "exposure_construct": "Social media time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "R0201-SMU",
+  "platforms": "Facebook; Twitter; Instagram",
+  "study_type": "Real-world use",
+  "analysis_approach": "ROI",
+  "covariates": "Age",
+  "moderators": "Sex",
+  "mental_health_measures": "Internalizing; Externalizing",
+  "source_location": "Methods 2.1-2.4",
+  "extractor_notes": "Leiden Self-Concept study, T1 fMRI: self vs reflected-peer trait judgements (academic, physical, prosocial). Hours/day on social media regressed on a priori mPFC ROI (age first step) and whole-brain maps. Longitudinal SDQ follow-ups (T2, T3) are behavioural only; mPFC activity did not predict outcomes. New vocab: task_domain 'Self-evaluation'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0201-LEIDEN-SC",
+   "cohort": "Leiden Self-Concept study",
+   "wave": "T1",
+   "country": "Netherlands",
+   "n": 150,
+   "age_min": 11,
+   "age_max": 21,
+   "age_mean": 15.7,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods 2.1",
+   "extractor_notes": "80 girls; right-handed; IQ 80-137.5.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R0201-SMU",
+   "name": "Single item: hours per day on social media",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Social media time",
+   "respondent": "Child/adolescent",
+   "format": "'How many hours a day do you typically spend on social media (e.g. Facebook, Twitter, Instagram)?' 0-24 h",
+   "time_frame": "Typical day",
+   "platforms": "Facebook; Twitter; Instagram",
+   "source_location": "R0201 Methods 2.2.1",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Self-evaluation",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Social media hours per day (T1)",
+  "exposure_label": "More time on social media",
+  "hemisphere": "bilateral"
+ },
+ "findings": [
+  {
+   "region": "rostral anterior cingulate",
+   "task_contrast": "reflected-peer > self judgements",
+   "direction": "negative",
+   "effect_reported": "beta = -0.205 (age-adjusted hierarchical regression)",
+   "p_value": 0.017,
+   "corrected": "FALSE",
+   "correction_method": "none (a priori ROI)",
+   "source_location": "Results 3.3; Figures 5-6",
+   "extractor_notes": "Paper ROI: mPFC 8-mm sphere (MNI -6, 50, 4; Denny et al. 2012 meta-analysis). Heavier SMU: less mPFC activity for reflected-peer, more for self judgements. Tool label: rostral anterior cingulate (4 mm).",
+   "hemisphere": "left"
+  },
+  {
+   "region": "rostral anterior cingulate",
+   "task_contrast": "physical > academic & prosocial self-judgements",
+   "direction": "positive",
+   "effect_reported": "beta = 0.17 (age-adjusted hierarchical regression)",
+   "p_value": 0.045,
+   "corrected": "FALSE",
+   "correction_method": "none (a priori ROI)",
+   "source_location": "Results 3.3; Figures 5-6",
+   "extractor_notes": "Paper ROI: mPFC 8-mm sphere (MNI -6, 50, 4; Denny et al. 2012 meta-analysis). Exploratory; sex did not moderate. Tool label: rostral anterior cingulate (4 mm).",
+   "hemisphere": "left"
+  },
+  {
+   "region": "rostral anterior cingulate",
+   "task_contrast": "academic > physical & prosocial self-judgements",
+   "direction": "negative",
+   "effect_reported": "beta = -0.19 (age-adjusted hierarchical regression)",
+   "p_value": 0.024,
+   "corrected": "FALSE",
+   "correction_method": "none (a priori ROI)",
+   "source_location": "Results 3.3; Figures 5-6",
+   "extractor_notes": "Paper ROI: mPFC 8-mm sphere (MNI -6, 50, 4; Denny et al. 2012 meta-analysis). Exploratory. Tool label: rostral anterior cingulate (4 mm).",
+   "hemisphere": "left"
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "self > control",
+   "direction": "ns",
+   "source_location": "Results 3.3",
+   "corrected": "TRUE",
+   "correction_method": "FDR cluster-level, p < .001 initial",
+   "extractor_notes": "Whole-brain regression with SMU and age; no clusters survived."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "reflected-peer > control",
+   "direction": "ns",
+   "source_location": "Results 3.3",
+   "corrected": "TRUE",
+   "correction_method": "FDR cluster-level, p < .001 initial",
+   "extractor_notes": "Whole-brain regression with SMU and age; no clusters survived."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "reflected-peer > self",
+   "direction": "ns",
+   "source_location": "Results 3.3",
+   "corrected": "TRUE",
+   "correction_method": "FDR cluster-level, p < .001 initial",
+   "extractor_notes": "Whole-brain regression with SMU and age; no clusters survived."
+  }
+ ]
+}

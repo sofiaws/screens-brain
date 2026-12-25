@@ -1,0 +1,216 @@
+rec_id	proposal	category	reason
+R0300	include	A_realworld	Rest fMRI, children 8-12, parent-reported screen time vs VWFA connectivity
+R0218	include	A_realworld	Rest fMRI, children with/without reading difficulties, screen/reading time ratio vs EF network FC
+R0171	include	A_realworld	Rest fMRI, children 8-12, ScreenQ access/content/frequency vs network FC
+R0166	include	A_realworld	MID task fMRI, ages 11-15, screen media activities vs loss-anticipation activation
+R0169	include	A_realworld	ABCD baseline, SST + n-back fMRI, video gamers vs non-gamers
+R0008	include	A_realworld	Preprint (Research Square). ABCD baseline, gaming level vs n-back BOLD
+R0145	include	A_realworld	ABCD Y0-Y2, screen media activity profiles vs rs-FC
+R0146	include	A_realworld	ABCD, screen media types vs cortical-subcortical rs-FC (structural part out of scope)
+R0160	include	A_realworld	ABCD + HCP-D, screen media activity patterns vs rs-FC
+R0165	include	A_realworld	Longitudinal, ages ~12-15, social media checking vs Social Incentive Delay activation
+R0141	include	A_realworld	Longitudinal SID fMRI grades 6-9, addiction-like social media use 2y later
+R0105	include	A_realworld	ABCD Y2-Y4, MID activation vs video game addiction symptoms
+R0112	include	A_realworld	Rest fMRI, 69 children, smartphone overuse (continuous) vs salience network FC
+R0140	include	A_realworld	Rest fMRI, preschool children with ASD, high vs low screen time, network FC. Same sample as R0039
+R0039	include	A_realworld	Rest fMRI graph metrics, same ASD sample as R0140 (count cohort once)
+R0081	include	A_realworld	ABCD Y0-Y3, screen media activity vs rs-FC (plus structure, out of scope)
+R0003	include	A_realworld	ABCD to Y6, screen activities vs EN-back working memory neural signature
+R0012	include	A_realworld	fMRI peer-popularity task, ages ~13, neural sensitivity vs digital status-seeking on social media
+R0014	include	A_realworld	Task fMRI, primary school children, action/non-action gamers vs non-gamers, modular interaction
+R0032	include	A_realworld	ABCD rest + MID at Y0 predicting addictive screen use at Y2
+R0033	include	A_realworld	ABCD Y2-Y4, social media use vs MID activation (and sleep)
+R0036	include	A_realworld	ABCD, baseline rs-FC CPM predicting problematic social media use at Y4
+R0040	include	A_realworld	ABCD Y2, task + rest FC CPM predicting problematic gaming
+R0020	include	A_realworld	ABCD Y2-Y4, gaming disorder symptoms vs MID activation
+R0567	include	A_realworld	No abstract in records; title: reward circuit loss sensitivity in adolescents with video game vs social media addiction. Check full text
+R0325	maybe	A_realworld_age	n-back fMRI, ages 13-24, daily gaming. Check mean age / under-18 results
+R0025	maybe	A_realworld_age	Task fMRI, middle-school + university cohorts, problematic smartphone use. Check whether middle-school results are separate
+R0627	maybe	A_realworld	ABCD, screen time vs network organisation in ADHD. Repository item: check whether it is a peer-reviewed paper or a thesis/poster
+R0144	include	A_moderation	fMRI popularity task moderates daily social media time-affect link. Scope question: moderation-only designs [moderation designs in scope per Sofia 2026-10-24]
+R0116	include	A_moderation	fMRI rejected-peer task moderates social media experiences-depression link. Scope question: moderation-only designs [moderation designs in scope per Sofia 2026-10-24]
+R0150	include	A_moderation	Neural social reward sensitivity moderates passive social media use-loneliness link. Published version of R0685 [moderation designs in scope per Sofia 2026-10-24]
+R0685	exclude	duplicate	Preprint of R0150
+R0441	maybe	A_realworld	Adolescents view violent videos in scanner; check whether habitual violent media use is related to activation
+R0132	maybe	A_cohort_era	Story fMRI, 5-7 y, 1998 vs 2013 cohorts as proxy for media exposure; no individual exposure measure
+R0143	maybe	A_check_modality	Infant screen time and brain network topology (GUSTO). Check imaging modality (may be EEG/DTI)
+R0253	maybe	D_experimental	Preschool fMRI, animated vs illustrated vs audio stories (within-subject screen format). Not use measured; borderline
+R0273	maybe	D_experimental	Same design as R0253 (Hutton), network FC by story format
+R0569	include	D_experimental	Adolescents randomised to violent vs nonviolent game before go/no-go fMRI [study type: acute exposure experiment]
+R0232	include	D_experimental	Children, crossover: 3h screen time vs active play, then food go/no-go fMRI [study type: acute exposure experiment]
+R0584	maybe	D_experimental_age	In-scanner violent vs nonviolent gameplay in habitual violent/nonviolent gamers, 'late adolescents'. Check age
+R0568	maybe	D_experimental	No abstract. Short-term violent game exposure, frontolimbic circuitry, adolescents. Likely conference abstract of Hummer et al.
+R0333	include	B_paradigm	Instagram-like 'like' paradigm in adolescents (Sherman 2016)
+R0313	include	B_paradigm	Instagram 'like' paradigm, ages 13-21, high school reported separately (Sherman 2018)
+R0284	include	B_paradigm	Providing likes in Instagram-like task, adolescents and young adults (Sherman 2018 SCAN). Check age split
+R0173	include	B_paradigm	Facebook-like peer feedback task, ages 17-20, plus real-life social media habits (Wikman 2022). Check mean age
+R0620	exclude	duplicate	Preprint of R0173
+R0453	maybe	B_paradigm_age	'Being liked' photo feedback paradigm, ages 15-24 (Davey 2010). Not explicitly social media; check age
+R0589	maybe	B_paradigm	No abstract. Co-designing a social media fMRI task with youth; may be a methods paper without exposure association
+R0574	maybe	A_realworld	No abstract. Teens' online social network positions predict neural responses to social feedback. Check full text
+R0402	include	C_clinical	Adolescents with internet gaming addiction vs controls, rest PCC FC; hours of use correlations [clinical case-control: in scope per Sofia 2026-10-24]
+R0405	include	C_clinical	Adolescents with internet addiction vs controls, whole-brain rest FC (NBS) [clinical case-control: in scope per Sofia 2026-10-24]
+R0373	include	C_clinical	Adolescents with IAD vs controls, rest graph metrics [clinical case-control: in scope per Sofia 2026-10-24]
+R0379	include	C_clinical	Adolescent internet addicts vs controls, reward task fMRI; daily game use correlation [clinical case-control: in scope per Sofia 2026-10-24]
+R0382	include	C_clinical	Adolescents with IGA vs controls, go/no-go fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0384	include	C_clinical	Adolescents (~15 y) with IA vs controls, stop task DCM [clinical case-control: in scope per Sofia 2026-10-24]
+R0388	include	C_clinical	Adolescents with online gaming addiction vs controls, rest ALFF. Check age (Yuan group samples often ~19) [clinical case-control: in scope per Sofia 2026-10-24]
+R0414	include	C_clinical	Adolescents with online game addiction vs controls, cue fMRI, family therapy [clinical case-control: in scope per Sofia 2026-10-24]
+R0415	include	C_clinical	Adolescent internet addicts vs controls, ball-throwing task fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0346	include	C_clinical	Adolescents with IGD vs controls, BART fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0323	include	C_clinical	Adolescents with IGD vs controls, BART fMRI (same group as R0346) [clinical case-control: in scope per Sofia 2026-10-24]
+R0348	include	C_clinical	Adolescents with IGD vs controls, emotional Stroop fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0349	include	C_clinical	IA adolescents vs controls, rest VMHC (+DTI); duration of IA correlation [clinical case-control: in scope per Sofia 2026-10-24]
+R0353	include	C_clinical	IAD adolescents vs controls, rest striatal FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0360	include	C_clinical	IGD vs controls, rest VMHC. Check age [clinical case-control: in scope per Sofia 2026-10-24]
+R0366	include	C_clinical	Male adolescents with IGD vs controls, rest putamen FC; gaming time correlation [clinical case-control: in scope per Sofia 2026-10-24]
+R0350	include	C_clinical	Adolescents with IGD vs controls, rest PFC FC (+VBM) [clinical case-control: in scope per Sofia 2026-10-24]
+R0365	include	C_clinical	IGD 'late adolescence/early adulthood', rest network FC. Check age [clinical case-control: in scope per Sofia 2026-10-24]
+R0320	include	C_clinical	Adolescents with IA vs controls, rest ICA networks [clinical case-control: in scope per Sofia 2026-10-24]
+R0322	include	C_clinical	Male adolescents with IGD vs controls, rest FC density [clinical case-control: in scope per Sofia 2026-10-24]
+R0344	include	C_clinical	Adolescents with IGD (+MDD/ADHD) vs controls, rest FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0354	include	C_clinical	IGA adolescents vs controls, rest graph metrics [clinical case-control: in scope per Sofia 2026-10-24]
+R0340	include	C_clinical	Adolescents with compulsive gaming +/- depression, WCST fMRI. Check age [clinical case-control: in scope per Sofia 2026-10-24]
+R0351	include	C_clinical	Young adolescents with IGD vs controls, swear-word fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0277	include	C_clinical	Adolescents with excessive smartphone use vs controls, rest frontostriatal FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0286	include	C_clinical	Internet-game-addicted adolescent boys vs controls, self/game-character fMRI [clinical case-control: in scope per Sofia 2026-10-24]
+R0290	include	C_clinical	IGD adolescents vs controls, rest FC, equine-assisted therapy [clinical case-control: in scope per Sofia 2026-10-24]
+R0200	include	C_clinical	Adolescents with IGD vs recreational gamers, rest GCA/VMHC [clinical case-control: in scope per Sofia 2026-10-24]
+R0216	include	C_clinical	Male adolescents with IGD vs controls, rest network FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0225	include	C_clinical	Adolescents with IGD vs controls, rest reward-circuit FC, family relations [clinical case-control: in scope per Sofia 2026-10-24]
+R0229	include	C_clinical	Adolescents with IA vs controls, rest VS FC, acupuncture [clinical case-control: in scope per Sofia 2026-10-24]
+R0148	include	C_clinical	Adolescents with IA vs controls, rest FC, acupuncture (same group as R0229) [clinical case-control: in scope per Sofia 2026-10-24]
+R0235	include	C_clinical	Internet-addicted youth 15-20, suicide attempters vs not, rest fMRI. No non-addicted control; check [clinical case-control: in scope per Sofia 2026-10-24]
+R0238	include	C_clinical	IGD adolescents vs student pro-gamers, rest fMRI, 1-year follow-up [clinical case-control: in scope per Sofia 2026-10-24]
+R0180	include	C_clinical	Adolescents with problematic smartphone use vs controls, rest IFG FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0213	include	C_clinical	IGD vs controls, VTA/SN rest FC classifier, 'adolescents'. Check age [clinical case-control: in scope per Sofia 2026-10-24]
+R0170	include	C_clinical	Adolescents with problematic internet use vs controls, rest triple-network FC (Indonesia) [clinical case-control: in scope per Sofia 2026-10-24]
+R0156	include	C_clinical	Adolescents 13-18 with cyber addiction vs controls, rest seed FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0113	include	C_clinical	IGD adolescents vs controls, GMV-seeded Granger connectivity [clinical case-control: in scope per Sofia 2026-10-24]
+R0118	include	C_clinical	Adolescent IGD vs controls, rest ICA networks [clinical case-control: in scope per Sofia 2026-10-24]
+R0043	include	C_clinical	Adolescents 12-18 with excessive smartphone use vs controls, rest salience FC [clinical case-control: in scope per Sofia 2026-10-24]
+R0561	exclude	duplicate	Preprint of R0043
+R0564	exclude	conference_abstract	Conference abstract, same project as R0043
+R0587	exclude	conference_abstract	Conference abstract, same project as R0043
+R0045	include	C_clinical	Adolescents with IGD vs controls, rest dynamic FC of amygdala-hippocampus [clinical case-control: in scope per Sofia 2026-10-24]
+R0050	include	C_clinical	Adolescents 12-18 with IGD vs controls, rest spontaneous activity, family relations [clinical case-control: in scope per Sofia 2026-10-24]
+R0051	include	C_clinical	Youth with IGD +/- trauma vs controls, rest graph metrics [clinical case-control: in scope per Sofia 2026-10-24]
+R0060	include	C_clinical	Youth with IGD +/- trauma vs controls, rest ALFF (likely same sample as R0051) [clinical case-control: in scope per Sofia 2026-10-24]
+R0018	include	C_clinical	IGD adolescents vs controls, rest DMN effective connectivity [clinical case-control: in scope per Sofia 2026-10-24]
+R0004	include	C_clinical	IGD vs controls, ages 9-33, mostly adolescents, rest visual FC. Check mean age [clinical case-control: in scope per Sofia 2026-10-24]
+R0021	maybe	C_clinical_age	IGD patients vs controls, insular rest FC. Age not stated
+R0179	include	C_clinical	Adolescent IGD vs nicotine addiction vs controls, frontostriatal circuits [clinical case-control: in scope per Sofia 2026-10-24]
+R0227	maybe	C_clinical_age	Young patients with gaming disorder (Japan), whole-brain rest FC. Check age
+R0164	maybe	C_clinical_age	IGD ages 15-25 vs TUD vs controls, rest network homogeneity. Check mean age
+R0095	maybe	C_clinical_age	IGD / high / low engagement gamers, adolescents and young adults, rest network FC. Check mean age
+R0034	maybe	C_clinical_age	IGD risk subtyping from rest FC, 'youth'. Check age (likely college students)
+R0016	maybe	C_clinical_age	IGD patients vs controls, rest metrics ML classifier. Check age
+R0319	maybe	C_clinical_age	'Young' male IGD with/without childhood ADHD, rest DMN FC. Check age
+R0580	exclude	conference_abstract	Conference abstract of R0319
+R0280	maybe	C_clinical_age	IGD vs controls, self-concept fMRI. Check age
+R0341	maybe	C_clinical_age	'Young' IGD vs controls, rest frontostriatal FC. Check age
+R0364	maybe	C_clinical_age	Problem gamers vs casual gamers, go/no-go + Stroop fMRI. Check age
+R0443	maybe	C_clinical_age	Internet video game addiction, cue fMRI, bupropion. Check age
+R0625	maybe	C_clinical_age	IGD vs controls, Stroop fMRI, Malaysian 'youngsters'. Check age
+R0559	maybe	C_clinical_age	Conference paper, gaming video cue fMRI, Malaysian adolescents/young adults, no control group
+R0191	maybe	C_clinical_age	Internet addiction tendency, age-related variation in rest FC. Check whether under-18s included
+R0595	maybe	C_clinical	No abstract. Dynamic regional activity in adolescents with IGD. Check full text
+R0562	maybe	C_clinical_language	IA adolescents vs controls, rest ReHo. Chinese journal: check article language
+R0558	maybe	C_clinical_language	IA adolescents vs controls, rest ReHo, hours online correlation. Chinese journal: check article language
+R0392	exclude	modality	ASL perfusion, not BOLD fMRI (out of scope per Sofia 2026-10-24)
+R0610	exclude	conference_abstract	Conference abstract; full paper is R0348
+R0566	exclude	conference_abstract	Conference abstract (smartphone overuse, adolescents); look for full paper
+R0602	exclude	conference_abstract	Conference abstract; full paper is R0033
+R0127	maybe	other	Passive-sensing smartphone language (not use amount) and rest networks, depressed adolescents. Exposure is language content
+R0593	maybe	other	No abstract. Smartphone language and central executive network coherence in adolescents (same group as R0127)
+R0575	exclude	thesis	Dissertation (smartphone/social media and self-regulation, ages 10-21). Watch for the journal article
+R0663	exclude	thesis	Doctoral thesis (Moisala); articles covered separately
+R0578	exclude	modality	EEG thesis
+R0274	exclude	exposure	Facebook friendship network structure, not media use
+R0672	exclude	exposure	Logged friendship network density, not media use
+R0605	exclude	exposure	Offline social network structure
+R0614	exclude	exposure	Offline social network position
+R0623	exclude	exposure	Offline social network position and popularity
+R0679	exclude	exposure	Peer popularity, no screen exposure
+R0692	exclude	exposure	Peer popularity, no screen exposure
+R0617	exclude	exposure	Social Network Aggression Task, no screen exposure
+R0598	exclude	exposure	Social rejection task + EMA; no screen exposure
+R0847	exclude	exposure	Simulated chat peer-interaction paradigm, not a social media paradigm or use measure
+R0408	exclude	exposure	TV clip used as naturalistic stimulus; no exposure association
+R0401	exclude	exposure	Food vs non-food commercials (advertising content); no screen-use measure
+R0329	exclude	exposure	Food commercials and food choice; no screen-use measure
+R0355	exclude	exposure	Food commercials and adiposity; no screen-use measure
+R0269	exclude	exposure	Video game used as training vehicle (two games compared); no screen exposure contrast
+R0240	exclude	exposure	Mindfulness video game vs control game; no screen exposure contrast
+R0181	exclude	exposure	Delay discounting prediction; screen time not linked to fMRI
+R0197	exclude	exposure	Neurodevelopmental profiles; no screen exposure
+R0048	exclude	exposure	Depressed adolescents with NSSI; no screen exposure
+R0241	exclude	modality	EEG
+R0042	exclude	modality	EEG
+R0005	exclude	modality	EEG
+R0591	exclude	modality	EEG
+R0109	exclude	modality	MEG
+R0019	exclude	modality	fNIRS
+R0122	exclude	modality	EEG-fNIRS, adults
+R0199	exclude	modality	Structural (VBM, TBSS), college students
+R0128	exclude	modality	Structural (cortex, striatum, cerebellum volumes)
+R0031	exclude	modality	Structural (putamen volume)
+R0442	exclude	age	College students
+R0178	exclude	age	University students, mean age 19
+R0114	exclude	age	University students
+R0103	exclude	age	College students
+R0073	exclude	age	Young adults, mean 18.8
+R0055	exclude	age	University students, mean 18.75
+R0210	exclude	age	Young adults (problematic Instagram use)
+R0234	exclude	age	Young adults with IGD
+R0303	exclude	age	Young adults with IGD
+R0258	exclude	age	Adults (childhood Pokemon experience)
+R0261	exclude	age	Young adults (media multitasking)
+R0069	exclude	age	Young adult gamers
+R0137	exclude	age	Young adult gamers
+R0037	exclude	age	Adults 18-30
+R0046	exclude	age	Adults 18-29
+R0490	exclude	age	Adults 18-26
+R0438	exclude	age	Adults 18-23
+R0420	exclude	age	Undergraduates
+R0393	exclude	age	Adults (IAD, Dong group)
+R0387	exclude	age	Adults ~21
+R0374	exclude	age	Adults ~22
+R0362	exclude	age	Young adults
+R0334	exclude	age	Young adults
+R0358	exclude	age	College students
+R0293	exclude	age	Adults (IGD vs RGU, Dong group)
+R0245	exclude	age	University students
+R0282	exclude	age	Young adult males
+R0214	exclude	age	Adults (IGD vs RGU, Dong group)
+R0222	exclude	age	Adults 18-29
+R0233	exclude	age	Adults (smartphone addiction)
+R0193	exclude	age	Adults (IGD, Dong group)
+R0198	exclude	age	Adults ~21
+R0212	exclude	age	Adults (IGD vs RGU)
+R0115	exclude	age	Adults
+R0126	exclude	age	Adults
+R0133	exclude	age	Adults (acute violent gaming)
+R0134	exclude	age	Adults (mindfulness for IGD)
+R0136	exclude	age	Adults (IGD vs TUD)
+R0058	exclude	age	College students
+R0071	exclude	age	Young women (NSSI, Instagram comments). Check age if wanted
+R0082	exclude	age	Adults (IGD vs RGU)
+R0090	exclude	age	Adults (IGD vs RGU)
+R0091	exclude	age	Young adults
+R0092	exclude	age	Adults
+R0101	exclude	age	Young adults
+R0111	exclude	age	Young adults
+R0129	exclude	age	Adults
+R0010	exclude	age	University students
+R0011	exclude	age	Adults (pooled IGD trials)
+R0015	exclude	age	Adult males
+R0030	exclude	age	College students
+R0066	exclude	age	Adults (IGD vs RGU)
+R0338	exclude	age	Adult action video game experts
+R0292	exclude	age	Adult action video gamers
+R0363	exclude	age	Adults (IGD vs AUD)
+R0337	exclude	review	Systematic review (adults)
+R0056	exclude	review	Meta-analysis + adult sample
+R0768	exclude	review	Commentary/review
+R0601	exclude	review	Yearbook summary

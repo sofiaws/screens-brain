@@ -1,0 +1,9 @@
+stage,n,note
+records_identified_pubmed,1238,Search 2026-10-24 (ages 0-30; AI terms added)
+records_identified_openalex,1444,Search 2026-10-24 (ages 0-30; AI terms added)
+records_after_dedup,2375,All unique records across searches 2026-10-23 and 2026-10-24
+records_screened,1855,Title/abstract screened by Sofia; 520 records from the AI terms awaiting screening
+records_excluded_title_abstract,1566,
+full_texts_assessed,,Pending
+full_texts_excluded,,Pending
+papers_included,0,287 included at title/abstract stage; none extracted or verified yet

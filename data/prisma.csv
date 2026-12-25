@@ -1,0 +1,12 @@
+stage,n,note
+records_identified_pubmed,1238,"Search 2026-10-24 (ages 0-30, AI terms added)"
+records_identified_openalex,1444,"Search 2026-10-24 (ages 0-30, AI terms added)"
+records_after_dedup,2385,"2,375 from the searches of 2026-10-23 and 2026-10-24, plus 10 found by author and search-term checks"
+records_screened,2383,"Every decision made by the review lead (AI-term records by an agreed rule); 2 records await a decision"
+records_excluded_title_abstract,2082,"Off-topic, no fMRI, wrong age, or AI used only to analyse data"
+records_set_aside,220,"Video games / gaming disorder (192) and internet addiction (28): outside the current focus"
+full_texts_sought,81,
+full_texts_not_retrieved,1,"5 more are awaiting download"
+full_texts_assessed,75,
+full_texts_excluded,2,"fNIRS instead of fMRI (1); no AI vs non-AI comparison (1)"
+papers_included,73,"Extracted by Claude; automated checks, not human-verified"

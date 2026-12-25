@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<title>Screens &amp; the Developing Brain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: filter rail on the left, tabbed evidence views on the right; stacks to one column on phones.
+   Colour: cool clinical neutrals, a plum accent for UI, and the fMRI hot/cold convention (orange = positive, blue = negative) reserved for findings. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --sunk:#e9edf2; --ink:#16202a; --muted:#5a6673; --line:#d6dce3;
+  --accent:#6b2d5c; --accent-soft:#f3e8ef; --accent-ink:#ffffff;
+  --pos:#c9372c; --neg:#2a72b6; --null:#a8b0ba; --mixed:#8a63b8;
+  --warn-bg:#fff3dc; --warn-ink:#6f4600; --ok:#2f8a5f;
+  --f-display:"Literata", Georgia, "Times New Roman", serif;
+  --f-body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1318; --surface:#151c23; --sunk:#1c252e; --ink:#e4e9ee; --muted:#96a2ae; --line:#2a3541;
+  --accent:#e08bc4; --accent-soft:#33202d; --accent-ink:#1a0e16;
+  --pos:#f0685b; --neg:#5ea5e6; --null:#5c6773; --mixed:#b08fe0;
+  --warn-bg:#382a10; --warn-ink:#f2cd88; --ok:#5cc497; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1318; --surface:#151c23; --sunk:#1c252e; --ink:#e4e9ee; --muted:#96a2ae; --line:#2a3541;
+  --accent:#e08bc4; --accent-soft:#33202d; --accent-ink:#1a0e16;
+  --pos:#f0685b; --neg:#5ea5e6; --null:#5c6773; --mixed:#b08fe0;
+  --warn-bg:#382a10; --warn-ink:#f2cd88; --ok:#5cc497; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:650;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,3.4vw,2.35rem);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:1.25rem;line-height:1.25}
+h3{font-size:1rem;font-family:var(--f-body);font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.proto{background:var(--warn-bg);color:var(--warn-ink);font-size:.85rem;padding:8px 12px;border-radius:0 0 8px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.proto strong{font-weight:600}
+header.top{display:grid;gap:10px;padding-block:28px 18px}
+.lede{max-width:68ch;color:var(--muted);font-size:1rem}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted)}
+.status b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2f9e6b;margin-right:6px;vertical-align:1px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block:6px 22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}
+.stat .v{font-family:var(--f-display);font-size:1.7rem;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .s{font-size:.78rem;color:var(--muted)}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* Filters */
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:12px;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 12px)}
+@media (max-width:900px){.filters{position:static}}
+.filters>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.filters>summary::-webkit-details-marker{display:none}
+.filters>summary .chev{transition:transform .2s;color:var(--muted)}
+.filters[open]>summary .chev{transform:rotate(180deg)}
+.fbody{padding:0 14px 14px;display:grid;gap:14px;max-height:calc(100vh - 120px);overflow:auto}
+@media (max-width:900px){.fbody{max-height:none}}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}
+legend{padding:0;margin-bottom:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;cursor:pointer;line-height:1.3;padding:2px 0}
+.chk input{margin:2px 0 0;accent-color:var(--accent)}
+.chk .c{margin-left:auto;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+.agerow{display:flex;gap:8px;align-items:center;font-size:.88rem}
+select{font:inherit;font-size:.88rem;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.85rem;justify-self:start}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.tgroup{display:grid;gap:2px;padding-inline:8px;border-left:1px solid var(--line);flex:none}
+.tgroup:first-child{border-left:0;padding-left:0}
+.tglabel{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-left:14px}
+.tgbtns{display:flex;gap:2px}
+.tab{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.panel{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.rank{align-content:start}
+.newtag{font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border-radius:3px;background:var(--warn-bg);color:var(--warn-ink);margin-left:4px;vertical-align:1px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:1100px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sunk)}
+.seg button{border:0;background:none;padding:5px 11px;font-size:.82rem;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* Bars */
+.bars{display:grid;gap:6px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:.85rem}
+.bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:12px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar-val{text-align:right;font-family:var(--f-mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+.note{font-size:.8rem;color:var(--muted)}
+
+/* Gap map */
+.scroll{overflow-x:auto}
+table.gap{border-collapse:collapse;width:100%;min-width:520px;font-size:.82rem}
+table.gap th{font-weight:600;text-align:left;padding:6px;color:var(--muted);font-size:.75rem}
+table.gap td{border-top:1px solid var(--line);padding:4px 6px;text-align:center;height:40px}
+table.gap td:first-child{text-align:left;font-weight:500}
+.bub{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:.72rem;font-weight:500;border:1px solid var(--accent)}
+.gapzero{color:var(--line);font-family:var(--f-mono)}
+
+/* Flow */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem}
+.flow .step{background:var(--sunk);border-radius:6px;padding:6px 10px;display:grid}
+.flow .step b{font-family:var(--f-mono);font-size:.95rem}
+.flow .arr{color:var(--muted)}
+
+/* Legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sw.pos{background:var(--pos)}.sw.neg{background:var(--neg)}.sw.null{background:var(--null)}.sw.mixed{background:var(--mixed)}
+
+/* Brain */
+.brains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.brains{grid-template-columns:minmax(0,1fr)}}
+.brain svg{width:100%;height:auto;display:block}
+.brain .cap{font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between}
+svg .outline{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+svg .fold{fill:none;stroke:var(--line);stroke-width:1.4}
+svg .node{cursor:pointer;stroke:var(--surface);stroke-width:1.5}
+svg .node.deep{stroke-dasharray:3 2;stroke:var(--ink);stroke-opacity:.5}
+svg .node.none{fill:var(--surface);stroke:var(--muted);stroke-dasharray:2 2}
+svg .node.sel{stroke:var(--ink);stroke-width:3;stroke-dasharray:none;stroke-opacity:1}
+svg .nlab{font:500 10.5px var(--f-body);fill:var(--ink);pointer-events:none}
+.f-pos{fill:var(--pos)}.f-neg{fill:var(--neg)}.f-null{fill:var(--null)}.f-mixed{fill:var(--mixed)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:.8rem;cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Ranking */
+.rank{display:grid;gap:2px}
+.rank button{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;gap:8px;align-items:center;background:none;border:0;border-radius:6px;padding:5px 6px;text-align:left;cursor:pointer;font-size:.84rem}
+.rank button:hover{background:var(--sunk)}
+.rank button[aria-pressed="true"]{background:var(--accent-soft)}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .ct{text-align:right;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.stackwrap{height:12px}
+.stack{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--sunk)}
+.stack i{display:block;height:100%}
+.stack .pos{background:var(--pos)}.stack .neg{background:var(--neg)}.stack .null{background:var(--null)}
+.subhead{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 6px 2px}
+
+/* Matrix */
+.matrix svg{width:100%;max-width:680px;height:auto;display:block}
+svg .cell{cursor:pointer;stroke:var(--surface);stroke-width:2}
+svg .cell.empty{fill:var(--sunk);cursor:default}
+svg .cell.diag{stroke:var(--ink);stroke-width:2}
+svg .cell.sel{stroke:var(--accent);stroke-width:3}
+svg .ctext{font:500 11px var(--f-mono);fill:var(--ink);pointer-events:none;text-anchor:middle}
+svg .mlab{font:500 11px var(--f-body);fill:var(--ink)}
+svg .mlab.m{fill:var(--muted);font-size:10px}
+
+/* Detail cards */
+.detail{display:grid;gap:10px}
+.detail-head{display:grid;gap:2px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--surface)}
+.pcard .t{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.74rem;padding:2px 7px;border-radius:4px;background:var(--sunk);color:var(--muted)}
+.tag.ac{background:var(--accent-soft);color:var(--accent)}
+.tag.pre{background:var(--warn-bg);color:var(--warn-ink)}
+.frow{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.85rem;border-top:1px dashed var(--line);padding-top:6px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:.75rem;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.pos{background:color-mix(in srgb, var(--pos) 18%, transparent);color:var(--pos)}
+.pill.neg{background:color-mix(in srgb, var(--neg) 18%, transparent);color:var(--neg)}
+.pill.null{background:var(--sunk);color:var(--muted)}
+.corr{font-size:.72rem;color:var(--muted)}
+
+/* Table */
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+input[type=search]{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:min(320px,100%)}
+table.ft{border-collapse:collapse;width:100%;min-width:900px;font-size:.82rem}
+table.ft th{text-align:left;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.ft th[aria-sort]::after{content:" ↕";opacity:.4}
+table.ft th[aria-sort="ascending"]::after{content:" ↑";opacity:1}
+table.ft th[aria-sort="descending"]::after{content:" ↓";opacity:1}
+table.ft td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ft td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+
+/* Data tab */
+.codebook{display:grid;gap:14px}
+.codebook dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 12px;margin:0;font-size:.84rem}
+.codebook dt{font-family:var(--f-mono);font-size:.78rem;color:var(--accent)}
+.codebook dd{margin:0;color:var(--muted)}
+@media (max-width:640px){.codebook dl{grid-template-columns:minmax(0,1fr)} .codebook dd{margin-bottom:6px}}
+pre.csv{background:var(--sunk);border-radius:8px;padding:12px;font-family:var(--f-mono);font-size:.72rem;overflow:auto;max-height:260px;margin:0;white-space:pre}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:.88rem}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* Clickable bars + paper list */
+button.bar-row{background:none;border:0;border-radius:6px;padding:3px 4px;margin:0 -4px;cursor:pointer;text-align:left;width:calc(100% + 8px)}
+button.bar-row:hover{background:var(--sunk)}
+button.bar-row[aria-pressed="true"]{background:var(--accent-soft)}
+button.bar-row[aria-pressed="true"] .bar-label{font-weight:600;color:var(--accent)}
+.plist{display:grid;gap:0;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.prow .t{font-weight:600}
+.prow .r{font-size:.8rem;color:var(--muted);text-align:right;font-family:var(--f-mono)}
+@media (max-width:640px){.prow{grid-template-columns:minmax(0,1fr)} .prow .r{text-align:left}}
+button.bar-row.grp .bar-label{font-weight:600}
+button.bar-row.sub .bar-label{padding-left:14px;color:var(--muted)}
+button.bar-row.sub .bar-fill{opacity:.6}
+.chk.sub{padding-left:22px}
+.chk.grp span:nth-child(2){font-weight:600}
+/* Legend sentence */
+.legend .lead{color:var(--ink);font-weight:600}
+/* Connectivity side list spacing */
+#connRank .subhead{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+#connRank .subhead:first-child{margin-top:0;padding-top:0;border-top:0}
+.seedname{padding:8px 6px 2px;font-weight:600;font-size:.84rem}
+#seedRank,#globRank{margin-top:6px}
+/* Evidence summary */
+table.ev{border-collapse:collapse;width:100%;min-width:720px;font-size:.84rem}
+table.ev th{text-align:left;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.ev td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.ev td.n{font-family:var(--f-mono);text-align:center;font-variant-numeric:tabular-nums}
+table.ev tr.go{cursor:pointer}
+table.ev tr.go:hover td{background:var(--sunk)}
+.dirbar{display:flex;height:10px;border-radius:3px;overflow:hidden;min-width:90px;background:var(--sunk)}
+.dirbar i{display:block;height:100%}
+.dirbar .pos{background:var(--pos)}.dirbar .neg{background:var(--neg)}.dirbar .mixed{background:var(--mixed)}.dirbar .null{background:var(--null)}
+.verdict{font-size:.76rem;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+.verdict.pos{background:color-mix(in srgb, var(--pos) 16%, transparent);color:var(--pos)}
+.verdict.neg{background:color-mix(in srgb, var(--neg) 16%, transparent);color:var(--neg)}
+.verdict.mixed{background:color-mix(in srgb, var(--mixed) 16%, transparent);color:var(--mixed)}
+.verdict.null{background:var(--sunk);color:var(--muted)}
+.verdict.few{background:none;color:var(--muted);border:1px dashed var(--line)}
+/* Datasets */
+.dsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.dsgrid{grid-template-columns:minmax(0,1fr)}}
+.ds{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.ds h3{font-family:var(--f-display);font-size:1.1rem;font-weight:650}
+.ds dl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:.85rem}
+.ds dt{color:var(--muted);font-size:.78rem;font-weight:600}
+.ds dd{margin:0}
+.access{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.access.open{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.access.app{background:var(--accent-soft);color:var(--accent)}
+.access.pi{background:var(--warn-bg);color:var(--warn-ink)}
+.ds details summary{cursor:pointer;font-size:.85rem;color:var(--accent);font-weight:600}
+.ds details ul{margin:6px 0 0;padding-left:18px;font-size:.84rem}
+.unused{font-size:.76rem;color:var(--ok);font-weight:600}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:.9rem;border:1px dashed var(--line);border-radius:10px}
+footer{margin-top:36px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><strong>Prototype with fictional data.</strong> Every paper, author and finding on this page is invented to test the layout. Cohort names are used only as filter examples.</div>
+
+  <header class="top">
+    <span class="label">Living systematic map · fMRI · ages 0–18</span>
+    <h1>Screens &amp; the Developing Brain</h1>
+    <p class="lede">Every task-based and resting-state fMRI study linking social media use or screen time to brain function in children and adolescents. Filter the evidence, see where findings cluster, and download the coded data.</p>
+    <div class="status">
+      <span><span class="dot"></span>Last search <b>20 Oct 2026</b></span>
+      <span>Next search <b>27 Oct 2026</b> (weekly)</span>
+      <span>This week <b>7</b> records screened, <b>3</b> awaiting coding</span>
+      <span>Data release <b>v0.4</b></span>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary for current filters"></section>
+
+  <div class="layout">
+    <details class="filters" id="filters">
+      <summary><span>Filters <span class="muted" id="fcount"></span></span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="fbody"></div>
+    </details>
+
+    <main>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <div class="tgroup"><span class="tglabel" aria-hidden="true">&nbsp;</span><div class="tgbtns">
+          <button class="tab" role="tab" data-tab="overview">At a glance</button>
+        </div></div>
+        <div class="tgroup"><span class="tglabel">Findings</span><div class="tgbtns">
+          <button class="tab" role="tab" data-tab="activation">Activation</button>
+          <button class="tab" role="tab" data-tab="connectivity">Connectivity</button>
+          <button class="tab" role="tab" data-tab="findings">All findings</button>
+        </div></div>
+        <div class="tgroup"><span class="tglabel">Resources</span><div class="tgbtns">
+          <button class="tab" role="tab" data-tab="datasets">Datasets</button>
+          <button class="tab" role="tab" data-tab="measures">Measures</button>
+        </div></div>
+        <div class="tgroup"><span class="tglabel">This review</span><div class="tgbtns">
+          <button class="tab" role="tab" data-tab="data">Data &amp; methods</button>
+        </div></div>
+      </nav>
+
+      <!-- OVERVIEW -->
+      <section class="panel" data-panel="overview">
+        <div class="card">
+          <div class="card-head">
+            <h2>What has been studied</h2>
+            <div class="seg" id="unitSeg" role="group" aria-label="Count by">
+              <button data-unit="papers">Papers</button><button data-unit="samples">Independent cohorts</button>
+            </div>
+          </div>
+          <p class="note" id="unitNote"></p>
+          <div class="grid2" id="ovRow1"></div>
+          <div class="grid2" id="ovRowAge" style="border-top:1px solid var(--line);padding-top:14px"></div>
+          <div class="grid2" id="ovRow2" style="border-top:1px solid var(--line);padding-top:14px"></div>
+          <div class="grid2" id="ovRow3" style="border-top:1px solid var(--line);padding-top:14px"></div>
+          <div id="ovList"></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><h2>Publications per year</h2><span class="note">papers</span></div>
+            <div id="yearChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Who contributes the evidence</h2><span class="note" id="cohortUnit"></span></div>
+            <div class="bars" id="cohortBars"></div>
+            <p class="note" id="cohortNote"></p>
+            <div id="cohortList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Evidence gap map</h2><span class="note">papers with at least one finding in each cell</span></div>
+          <div class="scroll"><table class="gap" id="gapMap"></table></div>
+          <p class="note">Empty cells are gaps: combinations of exposure and analysis no study has examined yet.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Effect size by sample size</h2><span class="legend"><span class="lead">More use =</span><span><span class="sw pos"></span>higher</span><span><span class="sw neg"></span>lower</span><span><span class="sw null"></span>no association</span></span></div>
+          <div id="scatter"></div>
+          <p class="note">Each dot is one tested association. Large cohorts report small effects; large effects come almost only from small samples.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Search and screening</h2><span class="note">cumulative, PRISMA</span></div>
+          <div class="flow">
+            <div class="step"><span class="muted">Records identified</span><b>1,284</b></div><span class="arr">→</span>
+            <div class="step"><span class="muted">After de-duplication</span><b>903</b></div><span class="arr">→</span>
+            <div class="step"><span class="muted">Full texts assessed</span><b>112</b></div><span class="arr">→</span>
+            <div class="step"><span class="muted">Included</span><b id="flowIncl">26</b></div><span class="arr">+</span>
+            <div class="step"><span class="muted">Awaiting coding</span><b>3</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVATION -->
+      <section class="panel" data-panel="activation" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Task activation by region</h2>
+            <div class="legend"><span class="lead">More use =</span><span><span class="sw pos"></span>higher activation</span><span><span class="sw neg"></span>lower activation</span><span><span class="sw mixed"></span>mixed</span><span><span class="sw null"></span>no association</span></div>
+          </div>
+          <div class="chips" id="taskChips" role="group" aria-label="Task domain"></div>
+          <div class="brains" id="brains"></div>
+          <p class="note">Circle size shows how often a region was tested; colour strength shows the share of tests that were significant. Dashed circles are subcortical or deep regions. Frequently tested regions were often chosen a priori, so size reflects research attention as much as evidence.</p>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><h2>Regions ranked</h2><span class="note">associations found / tests</span></div>
+            <div class="rank" id="regionRank"></div>
+          </div>
+          <div class="card"><div class="detail" id="actDetail"></div></div>
+        </div>
+      </section>
+
+      <!-- CONNECTIVITY -->
+      <section class="panel" data-panel="connectivity" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Functional connectivity</h2>
+            <div class="seg" id="ctxSeg" role="group" aria-label="Context">
+              <button data-ctx="rest">Rest</button><button data-ctx="task">Task</button><button data-ctx="both">Both</button>
+            </div>
+          </div>
+          <div class="legend"><span class="lead">More use =</span><span><span class="sw pos"></span>stronger connectivity</span><span><span class="sw neg"></span>weaker connectivity</span><span><span class="sw mixed"></span>mixed</span><span><span class="sw null"></span>no association</span></div>
+          <div class="matrix">
+            <h3 style="margin-bottom:6px">Between and within networks</h3>
+            <div id="matrix"></div>
+            <p class="note">Off-diagonal cells are between-network pairs. Outlined diagonal cells are within-network connectivity. Numbers are tests per cell.</p>
+          </div>
+          <div class="grid2" style="align-items:start;border-top:1px solid var(--line);padding-top:14px">
+            <div><h3>Seed-based connectivity</h3><div class="rank" id="seedRank"></div></div>
+            <div><h3>Global / graph metrics</h3><div class="rank" id="globRank"></div></div>
+          </div>
+        </div>
+        <div class="card"><div class="detail" id="conDetail"></div></div>
+      </section>
+
+      <!-- FINDINGS -->
+      <section class="panel" data-panel="findings" hidden>
+        <div class="card">
+          <div class="tbar">
+            <h2>All coded findings</h2>
+            <input type="search" id="q" placeholder="Search author, region, network, cohort…" aria-label="Search findings">
+          </div>
+          <p class="note" id="fnote"></p>
+          <div class="scroll"><table class="ft" id="ftable"></table></div>
+        </div>
+      </section>
+
+      <!-- DATASETS -->
+      <section class="panel" data-panel="datasets" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Datasets with fMRI and social media data</h2><span class="note" id="dsCount"></span></div>
+          <p class="muted">Cohorts and studies under 18 that collected both fMRI and a measure of social media or screen use, including ones nobody has analysed for this question yet.</p>
+          <div class="chips" id="dsChips" role="group" aria-label="Access"></div>
+          <p class="note">Draft entries. ABCD, IMAGEN and Generation R are described in general terms from public documentation and need checking against each consortium's current data release. The other entries are fictional.</p>
+        </div>
+        <div class="dsgrid" id="dsGrid"></div>
+      </section>
+
+      <!-- MEASURES -->
+      <section class="panel" data-panel="measures" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Measures library</h2><span class="note" id="msCount"></span></div>
+          <p class="muted">The exact instruments behind each exposure construct, so you can see what "social media time" or "problematic use" means in each study before comparing them.</p>
+          <div class="chips" id="msChips" role="group" aria-label="Measure type"></div>
+          <p class="note">Draft entries. Published scales (BSMAS, SAS-SV, IAT) and the ABCD survey are summarised in general terms and need checking against their sources; other entries are fictional.</p>
+        </div>
+        <div class="dsgrid" id="msGrid"></div>
+      </section>
+
+      <!-- DATA -->
+      <section class="panel" data-panel="data" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Download the data</h2><span class="note">current filters applied</span></div>
+          <p class="muted">On the live site this exports the three linked tables as CSV or Excel, with a versioned DOI for each release. In this prototype you can copy the findings table.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="copyCsv">Copy findings CSV</button>
+            <button class="btn ghost" disabled title="Available on the live site">Download .xlsx (all tables)</button>
+          </div>
+          <span class="note" id="copyMsg" aria-live="polite"></span>
+          <pre class="csv" id="csvPreview"></pre>
+        </div>
+        <div class="card">
+          <h2>Open coding vocabulary</h2>
+          <p class="muted">Every coded variable has an <b>Other (specify)</b> option. When a study reports something outside the current list (a new country, measure, covariate or cohort), coders enter it as Other with a description. The review team then adds it to the vocabulary in the next release, and it appears in the filters, charts and download automatically, marked <span class="newtag">new</span> for that release.</p>
+          <div id="vocabNew"></div>
+        </div>
+        <div class="card codebook">
+          <h2>Codebook</h2>
+          <p class="muted">Three linked tables keep papers, samples and findings apart, so the same participants are never counted twice.</p>
+          <div><h3>papers</h3><dl>
+            <dt>paper_id</dt><dd>Stable identifier</dd>
+            <dt>authors, year, doi</dt><dd>Citation; preprints flagged and updated on publication</dd>
+            <dt>sample_id</dt><dd>Links to the samples table</dd>
+            <dt>design</dt><dd>Cross-sectional, longitudinal, experimental</dd>
+            <dt>exposure_construct</dt><dd>Total screen time, social media time, problematic use, checking, active vs passive use, social feedback</dd>
+            <dt>exposure_measure_type</dt><dd>Questionnaire, passive sensing, or experimental</dd>
+            <dt>exposure_measure</dt><dd>Questionnaire: self-report, parent report. Passive sensing: data donation, device logging. Experimental: in-scanner paradigm</dd>
+            <dt>instrument_id</dt><dd>Links to the measures table</dd>
+            <dt>platforms</dt><dd>Apps covered, for data donation and device logging</dd>
+            <dt>covariates</dt><dd>Variables adjusted for: age, sex, SES, puberty, head motion, site/scanner, prior mental health, sleep</dd>
+            <dt>moderators</dt><dd>Variables tested as moderators (e.g. sex, age, SES), or none</dd>
+            <dt>study_type</dt><dd>Real-world use measured, or social media paradigm in the scanner</dd>
+            <dt>analysis_approach</dt><dd>Whole-brain, atlas-wide, or a priori ROI</dd>
+          </dl></div>
+          <div><h3>samples</h3><dl>
+            <dt>sample_id, cohort, wave</dt><dd>e.g. ABCD baseline, ABCD Y2; local samples get their own id</dd>
+            <dt>country, n, age_min, age_max</dt><dd>Sample description</dd>
+          </dl></div>
+          <div><h3>measures</h3><dl>
+            <dt>instrument_id, name</dt><dd>Questionnaire, logging method or paradigm</dd>
+            <dt>measure_type, measure</dt><dd>Same hierarchy as the papers table</dd>
+            <dt>constructs, respondent</dt><dd>What it captures and who reports it</dd>
+            <dt>format, time_frame</dt><dd>Items and response scale; period the report covers</dd>
+          </dl></div>
+          <div><h3>findings</h3><dl>
+            <dt>finding_id, paper_id</dt><dd>One row per tested association, including non-significant ones</dd>
+            <dt>fmri_context</dt><dd>Task or rest</dd>
+            <dt>task_domain</dt><dd>Reward, inhibitory control, working memory, emotion, social feedback, social media paradigm</dd>
+            <dt>analysis_level</dt><dd>Activation, between-network, within-network, seed-based, global</dd>
+            <dt>region / seed / target / network_a / network_b / metric</dt><dd>Location of the finding (atlas labels)</dd>
+            <dt>direction, effect_r, corrected</dt><dd>Positive / negative / n.s., standardised effect size, multiple-comparison correction</dd>
+          </dl></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Prototype v0.1 · fictional data · built to test structure, filters and views before coding real studies.</span>
+    <span>Methods, quality appraisal and protocol registration to be added.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+/* ---------- Vocabularies ---------- */
+const TASKS={mid:'Reward (MID)',sst:'Inhibitory control (SST)',nback:'Working memory (n-back)',emo:'Emotion processing',soc:'Social feedback',like:'Social media "like" paradigm'};
+const EXP={st:'Total screen time',smt:'Social media time',pu:'Problematic use',chk:'Checking behaviour',ap:'Active vs passive use',fb:'Social feedback (likes)'};
+const MEAS={sr:'Self-report',pr:'Parent report',dd:'Data donation',ps:'Device logging',isp:'In-scanner paradigm'};
+const MGROUPS=[['Questionnaire',['sr','pr']],['Passive sensing',['dd','ps']],['Experimental',['isp']]];
+const MGROUP_OF=Object.fromEntries(MGROUPS.flatMap(([g,ks])=>ks.map(k=>[k,g])));
+const COVS=['Age','Sex','SES','Puberty','Head motion','Site / scanner','Prior mental health','Sleep'];
+const MODS=['Sex','Age','SES','Prior mental health'];
+const DES={cs:'Cross-sectional',lo:'Longitudinal',ex:'Experimental'};
+const STYPE={rw:'Real-world use',isp:'In-scanner paradigm'};
+const COH=['ABCD','IMAGEN','Generation R','Other'];
+const NETS=[['DMN','Default mode'],['FPN','Frontoparietal'],['CON','Cingulo-opercular'],['SAL','Salience'],['DAN','Dorsal attention'],['VAN','Ventral attention'],['VIS','Visual'],['SMN','Sensorimotor'],['SUB','Subcortical / reward']];
+const NETNAME=Object.fromEntries(NETS);
+const REGIONS={
+  dlpfc:{name:'Dorsolateral PFC',s:'dlPFC',v:'lat',x:126,y:90},
+  ifg:{name:'Inferior frontal gyrus',s:'IFG',v:'lat',x:98,y:150},
+  ins:{name:'Anterior insula',s:'aIns',v:'lat',x:180,y:156,deep:true},
+  tpj:{name:'Temporoparietal junction',s:'TPJ',v:'lat',x:296,y:116},
+  sts:{name:'Superior temporal sulcus',s:'STS',v:'lat',x:232,y:196},
+  occ:{name:'Lateral occipital cortex',s:'LOC',v:'lat',x:338,y:150},
+  mpfc:{name:'Dorsomedial PFC',s:'dmPFC',v:'med',x:112,y:90},
+  vmpfc:{name:'Ventromedial PFC',s:'vmPFC',v:'med',x:82,y:166},
+  ofc:{name:'Orbitofrontal cortex',s:'OFC',v:'med',x:114,y:203},
+  acc:{name:'Anterior cingulate',s:'ACC',v:'med',x:154,y:126},
+  pcc:{name:'Posterior cingulate',s:'PCC',v:'med',x:250,y:118},
+  prec:{name:'Precuneus',s:'Prec',v:'med',x:302,y:90},
+  vstr:{name:'Ventral striatum',s:'vStr',v:'med',x:162,y:170,deep:true},
+  amy:{name:'Amygdala',s:'Amy',v:'med',x:194,y:202,deep:true},
+  hip:{name:'Hippocampus',s:'Hip',v:'med',x:232,y:190,deep:true},
+  fus:{name:'Fusiform gyrus',s:'Fus',v:'med',x:246,y:224}
+};
+const TASK_REGIONS={mid:['vstr','ofc','vmpfc','acc','ins','amy'],sst:['dlpfc','ifg','acc','ins'],nback:['dlpfc','ifg','prec','pcc'],emo:['amy','ins','fus','vmpfc','acc','hip'],soc:['vstr','vmpfc','mpfc','tpj','amy','ins','prec'],like:['vstr','vmpfc','mpfc','tpj','amy','occ','prec']};
+const SEED_TARGETS=['vmPFC','dlPFC','Anterior insula','ACC','Amygdala','Ventral striatum','Precuneus','TPJ','Default mode network','Frontoparietal network','Salience network'];
+const SEEDNAME={vstr:'Ventral striatum',amy:'Amygdala',vmpfc:'vmPFC',ins:'Anterior insula'};
+const GLOBALS=['Modularity','Global efficiency','System segregation','Mean participation coefficient'];
+
+/* ---------- Fictional papers ---------- */
+// id, authors, year, cohort, sample, N, ageMin, ageMax, design, fmri types, tasks, exposure, measure, study type, country, preprint, options
+const RAW=[
+ ['okafor19','Okafor, Lindgren & Patel',2019,'ABCD','ABCD baseline',4524,9,10,'cs',['rest'],[],'st','pr','rw','USA',false,{approach:'Atlas-wide'}],
+ ['brennan20','Brennan & Liu',2020,'ABCD','ABCD baseline',6102,9,10,'cs',['task'],['mid','sst'],'st','sr','rw','USA',false,{approach:'Atlas-wide'}],
+ ['haugen21','Haugen et al.',2021,'ABCD','ABCD baseline',9811,9,10,'cs',['rest'],[],'smt','sr','rw','USA',false,{approach:'Atlas-wide'}],
+ ['marquez22','Márquez et al.',2022,'ABCD','ABCD baseline → Y2',5230,9,12,'lo',['rest'],[],'st','sr','rw','USA',false,{approach:'Atlas-wide'}],
+ ['tanaka23','Tanaka & Whitmore',2023,'ABCD','ABCD Y2',4870,11,12,'cs',['task'],['mid','nback'],'smt','sr','rw','USA',false,{approach:'ROI'}],
+ ['delacroix23','Delacroix et al.',2023,'ABCD','ABCD baseline → Y4',3912,9,14,'lo',['rest'],[],'chk','sr','rw','USA',false,{approach:'Atlas-wide',seed:['vstr','amy']}],
+ ['silva24','Silva, Okonkwo & Berg',2024,'ABCD','ABCD Y4',4108,13,14,'cs',['task'],['emo'],'pu','sr','rw','USA',false,{approach:'Atlas-wide',ppi:true}],
+ ['novak25','Novak et al.',2025,'ABCD','ABCD baseline → Y4',6230,9,14,'lo',['rest'],[],'st','sr','rw','USA',false,{approach:'Atlas-wide',global:true}],
+ ['ibrahim25','Ibrahim et al.',2025,'ABCD','ABCD Y2',1840,11,12,'cs',['rest'],[],'smt','ps','rw','USA',true,{approach:'Atlas-wide'}],
+ ['whitfield18','Whitfield et al.',2018,'Other','Local sample',32,13,18,'ex',['task'],['like'],'fb','isp','isp','USA',false,{approach:'ROI'}],
+ ['sato20','Sato, Kim & Ogawa',2020,'Other','Local sample',61,12,17,'ex',['task'],['soc'],'fb','isp','isp','Japan',false,{approach:'Whole-brain'}],
+ ['kowalczyk21','Kowalczyk et al.',2021,'Other','Local sample',48,14,18,'cs',['task'],['mid'],'pu','sr','rw','Poland',false,{approach:'Whole-brain'}],
+ ['lee19','Lee, Park & Yoon',2019,'Other','Local sample',72,13,17,'cs',['rest'],[],'pu','sr','rw','South Korea',false,{approach:'ROI',seed:['vstr','ins','amy']}],
+ ['zhang22','Zhang et al.',2022,'Other','Local sample',118,12,16,'cs',['rest'],[],'pu','sr','rw','China',false,{approach:'ROI',seed:['amy','vmpfc']}],
+ ['andersen22','Andersen & de Vries',2022,'Other','Local sample',103,10,14,'lo',['task'],['soc'],'chk','sr','rw','Netherlands',false,{approach:'Whole-brain'}],
+ ['moreau23','Moreau et al.',2023,'IMAGEN','IMAGEN baseline',1352,14,15,'cs',['task'],['mid'],'st','sr','rw','Multi-country (EU)',false,{approach:'Whole-brain'}],
+ ['fitzgerald24','Fitzgerald et al.',2024,'IMAGEN','IMAGEN baseline → FU1',982,14,17,'lo',['rest'],[],'smt','sr','rw','Multi-country (EU)',false,{approach:'Atlas-wide',global:true}],
+ ['vandijk21','van Dijk et al.',2021,'Generation R','Generation R age 10',2810,9,11,'cs',['rest'],[],'st','pr','rw','Netherlands',false,{approach:'Atlas-wide'}],
+ ['bakker24','Bakker et al.',2024,'Generation R','Generation R age 10 → 14',2104,9,15,'lo',['rest'],[],'smt','sr','rw','Netherlands',false,{approach:'Atlas-wide'}],
+ ['rocha25','Rocha, Ferreira & Lima',2025,'Other','Local sample',86,11,16,'cs',['rest'],[],'smt','dd','rw','Brazil',false,{approach:'ROI',seed:['vmpfc']}],
+ ['huber26','Huber et al.',2026,'Other','Local sample',94,12,17,'lo',['task'],['soc'],'smt','dd','rw','Switzerland',true,{approach:'Whole-brain',ppi:true}],
+ ['nguyen23','Nguyen & Hartley',2023,'Other','Local sample',140,13,16,'cs',['task'],['emo'],'ap','sr','rw','Australia',false,{approach:'Whole-brain'}],
+ ['garcia24','García et al.',2024,'Other','Local sample',57,15,18,'ex',['task'],['like'],'fb','isp','isp','Spain',false,{approach:'ROI',ppi:true}],
+ ['chen26','Chen et al.',2026,'Other','Local sample',210,12,15,'lo',['rest'],[],'pu','sr','rw','China',false,{approach:'Atlas-wide',global:true,seed:['vstr']}],
+ ['kaplan22','Kaplan et al.',2022,'Other','Local sample',38,4,6,'cs',['rest'],[],'st','pr','rw','USA',false,{approach:'Atlas-wide'}],
+ ['wright26','Wright et al.',2026,'ABCD','ABCD Y4',5016,13,14,'cs',['rest','task'],['mid'],'pu','sr','rw','USA',true,{approach:'Atlas-wide',taskfc:true}],
+ // Coded this release with values outside the existing vocabulary (entered as "Other: specify", then added)
+ ['ortiz26','Ortiz & Vallejo',2026,'Other','Local sample',73,13,17,'lo',['rest'],[],'smt','Experience sampling (EMA)','rw','Chile',true,{approach:'Atlas-wide',mgroup:'Experience sampling',extraCov:['Physical activity'],release:'v0.4'}]
+];
+const PAPERS=RAW.map(r=>({id:r[0],authors:r[1],year:r[2],cohort:r[3],sample:r[4],N:r[5],a0:r[6],a1:r[7],design:r[8],types:r[9],tasks:r[10],exp:r[11],meas:r[12],stype:r[13],country:r[14],preprint:r[15],o:r[16]}));
+// Independent cohort key: every wave of ABCD (or IMAGEN, Generation R) shares one key; each local sample is its own cohort.
+PAPERS.forEach(p=>{p.ckey=p.cohort==='Other'?p.id:p.cohort; p.skey=p.ckey;});
+// Open vocabularies: any coded value not yet in a list is added automatically, so filters and charts pick it up.
+PAPERS.forEach(p=>{
+  if(!EXP[p.exp])EXP[p.exp]=p.exp;
+  if(!MEAS[p.meas]){MEAS[p.meas]=p.meas;const g=p.o.mgroup||'Other';let G=MGROUPS.find(x=>x[0]===g);if(!G){G=[g,[]];MGROUPS.push(G);}G[1].push(p.meas);MGROUP_OF[p.meas]=g;}
+  if(!COH.includes(p.cohort))COH.splice(COH.length-1,0,p.cohort);
+});
+
+/* ---------- Measures library (draft) ---------- */
+const INSTR={
+ abcd_yst:{name:'ABCD Youth Screen Time Survey',meas:'sr',constructs:['st','smt','chk'],resp:'Child',format:'Hours per day on typical weekday and weekend day, by activity (TV/video, games, texting, social media, video chat)',frame:'Typical week',real:true},
+ abcd_pst:{name:'ABCD Parent Screen Time Survey',meas:'pr',constructs:['st'],resp:'Parent',format:'Parent estimate of child hours per day by activity, weekday and weekend',frame:'Typical week',real:true},
+ bsmas:{name:'Bergen Social Media Addiction Scale (BSMAS)',meas:'sr',constructs:['pu'],resp:'Adolescent',format:'6 items on addiction components (salience, mood modification, tolerance, withdrawal, conflict, relapse), 5-point scale',frame:'Past year',real:true},
+ sasv:{name:'Smartphone Addiction Scale – Short Version (SAS-SV)',meas:'sr',constructs:['pu'],resp:'Adolescent',format:'10 items, 6-point agreement scale',frame:'Current',real:true},
+ iat:{name:'Internet Addiction Test (IAT)',meas:'sr',constructs:['pu'],resp:'Adolescent',format:'20 items, frequency scale',frame:'Current',real:true},
+ media_items:{name:'Study-specific media use items (fictional)',meas:'sr',constructs:['st','smt'],resp:'Adolescent',format:'2–4 items on daily hours online and on social media; categorical response bands',frame:'Typical day'},
+ check_items:{name:'Phone-checking frequency items (fictional)',meas:'sr',constructs:['chk'],resp:'Adolescent',format:'3 items on how often social media is checked per day, 7-point scale',frame:'Past month'},
+ ap_items:{name:'Active–passive use items (fictional)',meas:'sr',constructs:['ap'],resp:'Adolescent',format:'8 items: posting and messaging (active) vs scrolling and viewing (passive), 5-point frequency scale',frame:'Past 2 weeks'},
+ parent_media:{name:'Parent media-use questionnaire (fictional)',meas:'pr',constructs:['st'],resp:'Parent',format:'Hours per day of TV, tablet, phone and computer use',frame:'Typical week'},
+ ddp:{name:'Platform data download packages (fictional study)',meas:'dd',constructs:['smt'],resp:'Adolescent donates data',format:'Timestamped activity extracted from each platform’s data export; daily minutes and session counts derived',frame:'Past 3 months',apps:['Instagram','TikTok','YouTube']},
+ st_export:{name:'Phone screen-time exports (fictional study)',meas:'dd',constructs:['smt','chk'],resp:'Adolescent donates data',format:'Screenshots or exports of iOS Screen Time / Android Digital Wellbeing; per-app minutes and pickups',frame:'Past week',apps:['All apps (per-app breakdown)']},
+ sensing:{name:'Smartphone sensing app (fictional)',meas:'ps',constructs:['smt','chk'],resp:'Device',format:'Background logging of foreground app and screen unlocks; aggregated per day',frame:'2–4 weeks around scan',apps:['Instagram','Snapchat','TikTok','WhatsApp']},
+ like_task:{name:'Social media "like" paradigm (fictional)',meas:'isp',constructs:['fb'],resp:'In scanner',format:'Participants view own and others’ photos in a mock feed with high vs low numbers of likes',frame:'Scan session'},
+ chatroom:{name:'Online chatroom feedback task (fictional)',meas:'isp',constructs:['fb'],resp:'In scanner',format:'Peers ostensibly accept or reject the participant after viewing their profile',frame:'Scan session'}
+};
+const P_INST={okafor19:'abcd_pst',brennan20:'abcd_yst',haugen21:'abcd_yst',marquez22:'abcd_yst',tanaka23:'abcd_yst',delacroix23:'abcd_yst',silva24:'bsmas',novak25:'abcd_yst',ibrahim25:'sensing',whitfield18:'like_task',sato20:'chatroom',kowalczyk21:'sasv',lee19:'iat',zhang22:'sasv',andersen22:'check_items',moreau23:'media_items',fitzgerald24:'media_items',vandijk21:'parent_media',bakker24:'media_items',rocha25:'ddp',huber26:'st_export',nguyen23:'ap_items',garcia24:'like_task',chen26:'sasv',kaplan22:'parent_media',wright26:'bsmas'};
+PAPERS.forEach(p=>{
+  p.inst=P_INST[p.id]; p.mgroup=MGROUP_OF[p.meas];
+  const R=rng(hash(p.id+'cov')),big=p.N>=1000,c=[];
+  const pr=big?{Age:1,Sex:1,SES:.95,Puberty:.6,'Head motion':1,'Site / scanner':.9,'Prior mental health':.4,Sleep:.3}:{Age:1,Sex:.8,SES:.4,Puberty:.3,'Head motion':.75,'Site / scanner':0,'Prior mental health':.3,Sleep:.15};
+  COVS.forEach(k=>{if(R()<pr[k])c.push(k);}); p.cov=c;
+  const m=[];MODS.forEach((k,i)=>{if(R()<[.45,.25,.15,.15][i])m.push(k);}); p.mod=m;
+  (p.o.extraCov||[]).forEach(k=>{p.cov.push(k);if(!COVS.includes(k))COVS.push(k);});
+  (p.o.extraMod||[]).forEach(k=>{p.mod.push(k);if(!MODS.includes(k))MODS.push(k);});
+});
+// Values that first appear in this release (all papers carrying them were added in v0.4)
+const NEWV={};
+[['country',p=>p.country,v=>v],['meas',p=>p.meas,v=>MEAS[v]],['mgroup',p=>p.mgroup,v=>v],['cov',p=>p.cov,v=>v],['exp',p=>p.exp,v=>EXP[v]],['cohort',p=>p.cohort,v=>v]].forEach(([k,fn,lab])=>{
+  NEWV[k]=new Set();new Set(PAPERS.flatMap(p=>[].concat(fn(p)))).forEach(v=>{const ps=PAPERS.filter(p=>[].concat(fn(p)).includes(v));if(ps.every(p=>p.o.release==='v0.4'))NEWV[k].add(v);});});
+const NEWLABELS=new Set([...NEWV.country,...NEWV.mgroup,...NEWV.cov,...NEWV.cohort,...[...NEWV.meas].map(v=>MEAS[v]),...[...NEWV.exp].map(v=>EXP[v])]);
+const newTag=on=>on?'<span class="newtag">new</span>':'';
+INSTR.ema_app={name:'Smartphone experience-sampling prompts (fictional)',meas:'Experience sampling (EMA)',constructs:['smt','chk'],resp:'Adolescent',format:'5 prompts a day for 14 days asking about social media use in the past hour',frame:'2 weeks around scan'};
+PAPERS.find(p=>p.id==='ortiz26').inst='ema_app';
+function ptitle(p){
+  if(p.tasks.includes('like'))return`Neural responses to social media "likes" in ${p.a0}–${p.a1}-year-olds`;
+  const what=p.types.length>1?'task and resting-state brain function':p.types[0]==='task'?`${TASKS[p.tasks[0]].replace(/ \(.*\)/,'').toLowerCase()} activation`:'resting-state connectivity';
+  return`${EXP[p.exp]} and ${what} in ${p.a0}–${p.a1}-year-olds`;}
+
+/* ---------- Datasets (draft) ---------- */
+const ACCESS={open:'Open download',app:'Application required',pi:'Contact investigators'};
+const DATASETS=[
+ {name:'ABCD Study',country:'USA (21 sites)',sample:'≈11,900 children',ages:'9–10 at baseline; imaging every 2 years',sm:'Youth- and parent-reported screen time by activity, including social media; problematic use items in later waves',fmri:'Resting-state; reward (MID), inhibitory control (SST), emotional n-back',access:'app',how:'Data use certification through the NIH data repository, signed by your institution.',cohort:'ABCD'},
+ {name:'IMAGEN',country:'UK, Ireland, France, Germany',sample:'≈2,000 adolescents',ages:'14 at baseline; follow-ups at 16, 19, 22',sm:'Self-reported internet, gaming and media use',fmri:'Reward (MID), stop-signal, faces task; resting-state at follow-ups',access:'app',how:'Project proposal reviewed by the consortium.',cohort:'IMAGEN'},
+ {name:'Generation R',country:'Netherlands (Rotterdam)',sample:'MRI subsample ≈3,000',ages:'Scans around ages 10 and 14',sm:'Parent-reported screen time; self-reported social media use at later waves',fmri:'Resting-state',access:'pi',how:'Proposal to the study management team, usually in collaboration with study investigators.',cohort:'Generation R'},
+ {name:'Zurich Youth Media & Brain (fictional)',country:'Switzerland',sample:'94 adolescents',ages:'12–17; two waves one year apart',sm:'Data donation of exported screen-time and app-usage logs',fmri:'Social feedback task; resting-state',access:'pi',how:'Email the principal investigator; data sharing agreement required.',papers:['huber26']},
+ {name:'Like-Task Open Data (fictional)',country:'Spain',sample:'57 adolescents',ages:'15–18; single session',sm:'In-scanner social media "like" paradigm; self-reported daily use',fmri:'Like paradigm with task-based connectivity (gPPI)',access:'open',how:'Raw and preprocessed data openly available on OpenNeuro.',papers:['garcia24']},
+ {name:'Kids & Screens Rio (fictional)',country:'Brazil',sample:'86 adolescents',ages:'11–16; single session',sm:'Data donation of platform activity histories',fmri:'Resting-state',access:'pi',how:'Contact the investigators; ethics approval limits sharing to collaborators.',papers:['rocha25']},
+ {name:'SoMe-Brain Longitudinal (fictional)',country:'Germany',sample:'312 adolescents',ages:'11–16; three yearly waves',sm:'Passive smartphone sensing: app use time and checking frequency',fmri:'Resting-state; reward task',access:'app',how:'Application to the data access committee.',papers:[]}
+];
+DATASETS.forEach(d=>{d.plist=d.cohort?PAPERS.filter(p=>p.cohort===d.cohort):PAPERS.filter(p=>d.papers.includes(p.id));});
+
+/* ---------- Deterministic mock findings ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffle(arr,R){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const FINDINGS=[];
+(function gen(){
+  let fid=0;
+  PAPERS.forEach(p=>{
+    const R=rng(hash(p.id)); const big=p.N>=1000;
+    const add=o=>{
+      const sig=R()<(big?0.24:0.55)*(o.boost||1); let r,dir;
+      if(sig){const mag=big?0.018+R()*0.045:0.17+R()*0.3;const pos=R()<(o.posBias??0.58);r=pos?mag:-mag;dir=pos?'pos':'neg';}
+      else{r=(R()-0.5)*(big?0.03:0.2);dir='null';}
+      delete o.boost; delete o.posBias;
+      FINDINGS.push(Object.assign({id:'F'+String(++fid).padStart(4,'0'),paper:p,dir,r:+r.toFixed(3),corrected:R()<(big?0.9:0.45)},o));
+    };
+    const pairs=(k,ctx)=>{const s=new Set();while(s.size<k){let i=Math.floor(R()*9),j=Math.floor(R()*9);if(i===j)continue;if(i<j)[i,j]=[j,i];s.add(i+'-'+j);}
+      s.forEach(k=>{const[i,j]=k.split('-').map(Number);add({kind:'between',context:ctx,ai:i,bi:j,posBias:0.45});});};
+    p.tasks.forEach(t=>{let regs=TASK_REGIONS[t].slice(); if(p.o.approach==='ROI') regs=shuffle(regs,R).slice(0,3);
+      regs.forEach(rg=>add({kind:'act',context:'task',task:t,region:rg,posBias:(t==='like'||t==='soc')?0.78:0.55,boost:(t==='like'&&rg==='vstr')?1.6:1}));});
+    if(p.types.includes('rest')){
+      pairs(3+Math.floor(R()*5),'rest');
+      shuffle([0,1,2,3,4,5,6,7,8],R).slice(0,1+Math.floor(R()*3)).forEach(i=>add({kind:'within',context:'rest',ai:i,bi:i,posBias:0.4}));
+      (p.o.seed||[]).forEach(s=>shuffle(SEED_TARGETS.filter(t=>t!==SEEDNAME[s]),R).slice(0,3).forEach(t=>add({kind:'seed',context:'rest',seed:s,target:t,posBias:0.6})));
+      if(p.o.global) shuffle(GLOBALS,R).slice(0,2).forEach(m=>add({kind:'global',context:'rest',metric:m,posBias:0.4}));
+    }
+    if(p.o.ppi){const s=p.tasks.includes('emo')?'amy':'vstr';shuffle(SEED_TARGETS.filter(t=>t!==SEEDNAME[s]),R).slice(0,3).forEach(t=>add({kind:'seed',context:'task',task:p.tasks[0],seed:s,target:t,posBias:0.65}));}
+    if(p.o.taskfc){pairs(3,'task');FINDINGS.filter(f=>f.paper===p&&f.kind==='between'&&f.context==='task').forEach(f=>f.task=p.tasks[0]);add({kind:'within',context:'task',task:p.tasks[0],ai:8,bi:8,posBias:0.6});}
+  });
+})();
+
+/* ---------- State ---------- */
+const ALL={exp:Object.keys(EXP),meas:Object.keys(MEAS),design:Object.keys(DES),stype:Object.keys(STYPE),cohort:COH,types:['task','rest']};
+const S={types:new Set(ALL.types),exp:new Set(ALL.exp),meas:new Set(ALL.meas),design:new Set(ALL.design),stype:new Set(ALL.stype),cohort:new Set(ALL.cohort),
+  ageMin:0,ageMax:18,country:'all',preprints:true,unit:'papers',tab:'overview',task:'all',ctx:'both',actSel:null,conSel:null,q:'',sort:{k:'paper',d:1},ovSel:null,dsAccess:'all',msGroup:'all',cov:new Set(),mod:new Set()};
+
+const paperPass=p=>p.types.some(t=>S.types.has(t))&&[...S.cov].every(c=>p.cov.includes(c))&&(!S.mod.size||p.mod.some(m=>S.mod.has(m)))&&p.a1>=S.ageMin&&p.a0<=S.ageMax&&S.exp.has(p.exp)&&S.meas.has(p.meas)&&S.design.has(p.design)&&S.stype.has(p.stype)&&S.cohort.has(p.cohort)&&(S.country==='all'||p.country===S.country)&&(S.preprints||!p.preprint);
+const fPapers=()=>PAPERS.filter(paperPass);
+const fFindings=()=>FINDINGS.filter(f=>paperPass(f.paper)&&S.types.has(f.context));
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtN=n=>n.toLocaleString('en-US');
+const fmtR=r=>(r<0?'−':'+')+Math.abs(r).toFixed(2).replace(/^0/,'');
+function units(ps){const m=new Map();ps.forEach(p=>m.set(p.ckey,Math.max(m.get(p.ckey)||0,p.N)));return{papers:ps.length,samples:new Set(ps.map(p=>p.skey)).size,participants:[...m.values()].reduce((a,b)=>a+b,0)};}
+function group(ps,fn){const g=new Map();ps.forEach(p=>[].concat(fn(p)).forEach(k=>{if(!g.has(k))g.set(k,[]);g.get(k).push(p);}));return g;}
+function stats(list){const s={tested:list.length,pos:0,neg:0,null:0,papers:new Set()};list.forEach(f=>{s[f.dir]++;s.papers.add(f.paper.id);});return s;}
+function tone(s){if(!s.tested)return{cls:'none',op:1};const sig=s.pos+s.neg;if(!sig)return{cls:'null',op:.6};return{cls:s.pos>s.neg?'pos':s.neg>s.pos?'neg':'mixed',op:.35+.65*sig/s.tested};}
+function stackHTML(s,max){const w=max?100*s.tested/max:0;const pc=v=>s.tested?100*v/s.tested:0;
+  return `<span class="stackwrap"><span class="stack" style="width:${w}%"><i class="pos" style="width:${pc(s.pos)}%"></i><i class="neg" style="width:${pc(s.neg)}%"></i><i class="null" style="width:${pc(s.null)}%"></i></span></span>`;}
+function barsHTML(entries,max){return entries.map(e=>`<div class="bar-row"><span class="bar-label" title="${esc(e.label)}">${esc(e.label)}</span><span class="bar-track"><span class="bar-fill" style="width:${max?100*e.value/max:0}%"></span></span><span class="bar-val">${fmtN(e.value)}</span></div>`).join('');}
+function label(f){
+  const ctx=f.context==='task'&&f.kind!=='act'&&f.task?` · during ${TASKS[f.task]}`:'';
+  switch(f.kind){
+    case'act':return`${REGIONS[f.region].name} · ${TASKS[f.task]}`;
+    case'between':return`${NETNAME[NETS[f.ai][0]]} ↔ ${NETNAME[NETS[f.bi][0]]}`+ctx;
+    case'within':return`Within ${NETNAME[NETS[f.ai][0]]}`+ctx;
+    case'seed':return`${SEEDNAME[f.seed]} → ${f.target}`+ctx;
+    case'global':return f.metric;}}
+const LEVEL={act:'Activation',between:'Between-network',within:'Within-network',seed:'Seed-based',global:'Global / graph'};
+const pill=f=>`<span class="pill ${f.dir}">${f.dir==='pos'?'↑':f.dir==='neg'?'↓':'n.s.'} r = ${fmtR(f.r)}</span>`;
+
+function detailHTML(title,sub,list){
+  if(!list.length)return`<div class="empty">No findings match the current filters here.</div>`;
+  const s=stats(list); const byP=group(list,f=>f.paper.id); const ps=[...byP.keys()].map(id=>PAPERS.find(p=>p.id===id));
+  const u=units(ps);
+  let h=`<div class="detail-head"><span class="label">Selected</span><h2>${esc(title)}</h2><p class="note">${sub?esc(sub)+' · ':''}${s.tested} tests from ${u.papers} paper${u.papers>1?'s':''} (${u.samples} independent cohort${u.samples>1?'s':''}) · ${s.pos} higher, ${s.neg} lower, ${s.null} no association</p></div>`;
+  ps.sort((a,b)=>b.year-a.year).forEach(p=>{
+    h+=`<article class="pcard"><div class="t">${esc(p.authors)} (${p.year})</div><div class="tags">
+      <span class="tag ac">${esc(p.sample)}</span><span class="tag">N = ${fmtN(p.N)}</span><span class="tag">ages ${p.a0}–${p.a1}</span><span class="tag">${DES[p.design]}</span>
+      <span class="tag">${EXP[p.exp]}</span><span class="tag">${p.mgroup} › ${MEAS[p.meas]}</span><span class="tag">${esc(INSTR[p.inst].name)}</span><span class="tag">${esc(p.country)}</span><span class="tag">${esc(p.o.approach)}</span>${p.preprint?'<span class="tag pre">Preprint</span>':''}</div>
+      <div class="note">Adjusted for: ${p.cov.join(', ')||'none'} · Moderators tested: ${p.mod.join(', ')||'none'}</div>`;
+    byP.get(p.id).forEach(f=>{h+=`<div class="frow"><span>${esc(label(f))}</span><span>${pill(f)} <span class="corr">${f.corrected?'corrected':'uncorrected'}</span></span></div>`;});
+    h+=`</article>`;});
+  return h;}
+
+/* ---------- Filters UI ---------- */
+function buildFilters(){
+  const cnt=(key,val)=>PAPERS.filter(p=>Array.isArray(p[key])?p[key].includes(val):p[key]===val).length;
+  const box=(key,k,v,cls='')=>`<label class="chk ${cls}"><input type="checkbox" id="f-${key}-${k.replace(/[^\w]/g,'')}" data-g="${key}" value="${esc(k)}" ${S[key].has(k)?'checked':''}><span>${esc(v)}${newTag(NEWV[key]&&NEWV[key].has(k))}</span><span class="c">${cnt(key,k)}</span></label>`;
+  const grp=(key,title,dict,hint)=>`<fieldset><legend class="label">${title}</legend>${hint?`<span class="note">${hint}</span>`:''}${Object.entries(dict).map(([k,v])=>box(key,k,v)).join('')}</fieldset>`;
+  const measFs=`<fieldset><legend class="label">Exposure measure</legend>${MGROUPS.map(([g,ks])=>`<label class="chk grp"><input type="checkbox" id="f-mg-${g.replace(/\W/g,'')}" data-mgroup="${g}"><span>${g}${newTag(NEWV.mgroup.has(g))}</span><span class="c">${PAPERS.filter(p=>p.mgroup===g).length}</span></label>`+ks.map(k=>box('meas',k,MEAS[k],'sub')).join('')).join('')}</fieldset>`;
+  const countries=[...new Set(PAPERS.map(p=>p.country))].sort();
+  const ages=Array.from({length:19},(_,i)=>i);
+  $('#fbody').innerHTML=
+    grp('types','fMRI type',{task:'Task fMRI',rest:'Resting-state fMRI'})+
+    `<fieldset><legend class="label">Age range (years)</legend><div class="agerow"><select id="ageMin" aria-label="Minimum age">${ages.map(a=>`<option ${a===S.ageMin?'selected':''}>${a}</option>`).join('')}</select><span>to</span><select id="ageMax" aria-label="Maximum age">${ages.map(a=>`<option ${a===S.ageMax?'selected':''}>${a}</option>`).join('')}</select></div></fieldset>`+
+    grp('exp','Exposure',EXP)+measFs+grp('stype','Study type',STYPE)+
+    grp('cohort','Cohort',Object.fromEntries(COH.map(c=>[c,c==='Other'?'Other / local samples':c])))+grp('design','Design',DES)+
+    grp('cov','Adjusted for',Object.fromEntries(COVS.map(c=>[c,c])),'Shows papers that adjusted for all ticked variables.')+
+    grp('mod','Tested as moderator',Object.fromEntries(MODS.map(c=>[c,c])),'Shows papers that tested any ticked moderator.')+
+    `<fieldset><legend class="label">Country</legend><select id="country"><option value="all">All countries</option>${countries.map(c=>`<option value="${esc(c)}" ${c===S.country?'selected':''}>${esc(c)}${NEWV.country.has(c)?' (new)':''}</option>`).join('')}</select></fieldset>`+
+    `<label class="chk"><input type="checkbox" id="preprints" ${S.preprints?'checked':''}><span>Include preprints</span></label>`+
+    `<button class="linkbtn" id="reset">Reset all filters</button>`;
+  syncGroups();
+}
+function syncGroups(){MGROUPS.forEach(([g,ks])=>{const el=document.querySelector(`[data-mgroup="${g}"]`);if(!el)return;const n=ks.filter(k=>S.meas.has(k)).length;el.checked=n===ks.length;el.indeterminate=n>0&&n<ks.length;});}
+function activeCount(){let n=0;['types','exp','meas','design','stype','cohort'].forEach(k=>{if(S[k].size!==ALL[k].length)n++;});if(S.cov.size)n++;if(S.mod.size)n++;if(S.ageMin>0||S.ageMax<18)n++;if(S.country!=='all')n++;if(!S.preprints)n++;return n;}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.g){const set=S[t.dataset.g];t.checked?set.add(t.value):set.delete(t.value);if(t.dataset.g==='meas')syncGroups();}
+  else if(t.dataset.mgroup){const ks=MGROUPS.find(g=>g[0]===t.dataset.mgroup)[1];ks.forEach(k=>{t.checked?S.meas.add(k):S.meas.delete(k);const c=document.getElementById('f-meas-'+k.replace(/[^\w]/g,''));if(c)c.checked=t.checked;});syncGroups();}
+  else if(t.id==='ageMin'){S.ageMin=+t.value;if(S.ageMin>S.ageMax){S.ageMax=S.ageMin;$('#ageMax').value=S.ageMax;}}
+  else if(t.id==='ageMax'){S.ageMax=+t.value;if(S.ageMax<S.ageMin){S.ageMin=S.ageMax;$('#ageMin').value=S.ageMin;}}
+  else if(t.id==='country')S.country=t.value;
+  else if(t.id==='preprints')S.preprints=t.checked;
+  else return;
+  render();});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-region],[data-cell],[data-sort],[data-jump]'); if(!t)return;
+  if(t.id==='reset'){['types','exp','meas','design','stype','cohort'].forEach(k=>S[k]=new Set(ALL[k]));S.cov=new Set();S.mod=new Set();S.ageMin=0;S.ageMax=18;S.country='all';S.preprints=true;buildFilters();render();}
+  else if(t.dataset.tab)setTab(t.dataset.tab);
+  else if(t.dataset.dim){const k=t.dataset.dim+'|'+t.dataset.key;S.ovSel=S.ovSel===k?null:k;renderOverview();}
+  else if(t.dataset.closelist!=null){S.ovSel=null;renderOverview();}
+  else if(t.dataset.access){S.dsAccess=t.dataset.access;renderDatasets();}
+  else if(t.dataset.msgroup){S.msGroup=t.dataset.msgroup;renderMeasures();}
+  else if(t.dataset.jump){const[kind,key]=t.dataset.jump.split(':');if(kind==='act'){S.task='all';S.actSel=key;setTab('activation');}else{S.ctx='both';S.conSel=key;setTab('connectivity');}window.scrollTo({top:0});}
+  else if(t.dataset.unit){S.unit=t.dataset.unit;renderOverview();}
+  else if(t.dataset.task){S.task=t.dataset.task;S.actSel=null;renderActivation();}
+  else if(t.dataset.ctx){S.ctx=t.dataset.ctx;S.conSel=null;renderConnectivity();}
+  else if(t.dataset.region){S.actSel=t.dataset.region;renderActivation();}
+  else if(t.dataset.cell){S.conSel=t.dataset.cell;renderConnectivity();}
+  else if(t.dataset.sort){const k=t.dataset.sort;S.sort={k,d:S.sort.k===k?-S.sort.d:1};renderFindings();}
+  else if(t.id==='copyCsv')copyCsv();
+});
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&(t.dataset&&(t.dataset.region||t.dataset.cell||t.dataset.jump))&&t.tagName!=='BUTTON'){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+$('#q').addEventListener('input',e=>{S.q=e.target.value.toLowerCase();renderFindings();});
+
+/* ---------- Tabs ---------- */
+const TABS=['overview','activation','connectivity','findings','datasets','measures','data'];
+function setTab(t){if(!TABS.includes(t))t='overview';S.tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t);
+  try{history.replaceState(null,'','#'+t);}catch(_){}
+  renderTab();}
+
+/* ---------- Render: stats ---------- */
+function renderStats(){
+  const ps=fPapers(),u=units(ps),lo=ps.filter(p=>p.design==='lo').length,newest=ps.filter(p=>p.year===2026).length;
+  const abcd=ps.filter(p=>p.cohort==='ABCD').length;
+  const tiles=[[u.papers,'Papers',`${ps.filter(p=>p.preprint).length} preprints`],[u.samples,'Independent cohorts',abcd?`all ${abcd} ABCD papers count as 1`:'each cohort counted once'],[lo,'Longitudinal',ps.length?`${Math.round(100*lo/ps.length)}% of papers`:'–'],[new Set(ps.map(p=>p.country)).size,'Countries','where samples were recruited'],[newest,'Added in 2026','incl. this week’s release']];
+  $('#stats').innerHTML=tiles.map(t=>`<div class="stat"><span class="label">${t[1]}</span><span class="v">${t[0]}</span><span class="s">${t[2]}</span></div>`).join('');
+  const n=activeCount();$('#fcount').textContent=n?`(${n} active)`:'';
+}
+
+/* ---------- Overview helpers ---------- */
+const BANDS=[['0–5',0,5],['6–9',6,9],['10–12',10,12],['13–15',13,15],['16–18',16,18]];
+const DIMS={
+  type:['fMRI type',p=>p.types.map(t=>t==='task'?'Task':'Resting-state')],
+  design:['Design',p=>DES[p.design],Object.values(DES)],
+  age:['Age band',p=>BANDS.filter(b=>p.a1>=b[1]&&p.a0<=b[2]).map(b=>b[0]),BANDS.map(b=>b[0])],
+  exp:['Exposure',p=>EXP[p.exp]],
+  meas:['Exposure measure',p=>MEAS[p.meas]],
+  measgrp:['Exposure measure',p=>p.mgroup],
+  country:['Country',p=>p.country],
+  cov:['Adjusted for',p=>p.cov,COVS],
+  mod:['Moderators tested',p=>p.mod.length?p.mod:['None tested'],[...MODS,'None tested']],
+  cohort:['Cohort',p=>p.cohort==='Other'?'Local samples':p.cohort]
+};
+function clickBars(dim,entries,max){return entries.map(e=>{const on=S.ovSel===dim+'|'+e.label;return`<button class="bar-row ${e.cls||''}" data-dim="${dim}" data-key="${esc(e.label)}" aria-pressed="${on}" title="Show papers: ${esc(e.label)}"><span class="bar-label">${esc(e.label)}${newTag(NEWLABELS.has(e.label))}</span><span class="bar-track"><span class="bar-fill" style="width:${max?100*e.value/max:0}%"></span></span><span class="bar-val">${fmtN(e.value)}</span></button>`;}).join('');}
+
+/* What the studies report: one direction per paper per location, then tally */
+function renderEvidence(){
+  const fs=fFindings();const locs=new Map();
+  fs.forEach(f=>{let key,name,an;
+    if(f.kind==='act'){key='act:'+f.region;name=REGIONS[f.region].name;an='Activation';}
+    else if(f.kind==='seed'){key='con:s'+f.seed+'|'+f.target;name=`${SEEDNAME[f.seed]} → ${f.target}`;an='Seed connectivity';}
+    else if(f.kind==='global'){key='con:g'+f.metric;name=f.metric;an='Global connectivity';}
+    else{key='con:m'+f.ai+'-'+f.bi;name=f.kind==='within'?`Within ${NETS[f.ai][1]}`:`${NETS[f.ai][1]} ↔ ${NETS[f.bi][1]}`;an=f.kind==='within'?'Within-network':'Between-network';}
+    if(!locs.has(key))locs.set(key,{key,name,an,byP:new Map()});
+    const L=locs.get(key);if(!L.byP.has(f.paper))L.byP.set(f.paper,[]);L.byP.get(f.paper).push(f);});
+  const rows=[...locs.values()].map(L=>{const t={pos:0,neg:0,mixed:0,null:0};
+    L.byP.forEach(list=>{const p=list.some(f=>f.dir==='pos'),n=list.some(f=>f.dir==='neg');t[p&&n?'mixed':p?'pos':n?'neg':'null']++;});
+    const papers=L.byP.size,cohorts=new Set([...L.byP.keys()].map(p=>p.ckey)).size;let v,vc;
+    if(papers<3||cohorts<2){v='Too few studies';vc='few';}
+    else if(t.pos/papers>=.6&&t.neg===0){v='Mostly higher';vc='pos';}
+    else if(t.neg/papers>=.6&&t.pos===0){v='Mostly lower';vc='neg';}
+    else if(t.null/papers>=.6){v='Mostly no association';vc='null';}
+    else{v='Inconsistent';vc='mixed';}
+    return Object.assign(L,{t,papers,cohorts,v,vc});});
+  rows.sort((a,b)=>(a.vc==='few')-(b.vc==='few')||b.papers-a.papers||a.name.localeCompare(b.name));
+  if(!rows.length){$('#evTable').innerHTML='<tbody><tr><td class="empty">No findings for these filters.</td></tr></tbody>';return;}
+  $('#evTable').innerHTML=`<thead><tr><th>Brain location</th><th>Analysis</th><th style="text-align:center">Papers</th><th style="text-align:center">Cohorts</th><th>Direction across papers</th><th style="text-align:center">Higher</th><th style="text-align:center">Lower</th><th style="text-align:center">Mixed</th><th style="text-align:center">None</th><th>Summary</th></tr></thead><tbody>`+
+    rows.map(r=>{const pc=k=>100*r.t[k]/r.papers;return`<tr class="go" data-jump="${esc(r.key)}" tabindex="0" title="Open in ${r.key.startsWith('act')?'Activation':'Connectivity'}"><td><b style="font-weight:600">${esc(r.name)}</b></td><td class="muted">${r.an}</td><td class="n">${r.papers}</td><td class="n">${r.cohorts}</td><td><span class="dirbar"><i class="pos" style="width:${pc('pos')}%"></i><i class="neg" style="width:${pc('neg')}%"></i><i class="mixed" style="width:${pc('mixed')}%"></i><i class="null" style="width:${pc('null')}%"></i></span></td><td class="n">${r.t.pos||'·'}</td><td class="n">${r.t.neg||'·'}</td><td class="n">${r.t.mixed||'·'}</td><td class="n">${r.t.null||'·'}</td><td><span class="verdict ${r.vc}">${r.v}</span></td></tr>`;}).join('')+`</tbody>`;
+}
+
+/* ---------- Render: datasets ---------- */
+function renderDatasets(){
+  const counts={all:DATASETS.length};Object.keys(ACCESS).forEach(k=>counts[k]=DATASETS.filter(d=>d.access===k).length);
+  $('#dsChips').innerHTML=[['all','All access types'],...Object.entries(ACCESS)].map(([k,v])=>`<button class="chipbtn" data-access="${k}" aria-pressed="${S.dsAccess===k}">${v} (${counts[k]})</button>`).join('');
+  const list=DATASETS.filter(d=>S.dsAccess==='all'||d.access===S.dsAccess);
+  $('#dsCount').textContent=`${list.length} datasets`;
+  $('#dsGrid').innerHTML=list.map(d=>`<article class="ds">
+    <div class="card-head"><h3>${esc(d.name)}</h3><span class="access ${d.access}">${ACCESS[d.access]}</span></div>
+    <dl><dt>Country</dt><dd>${esc(d.country)}</dd><dt>Sample</dt><dd>${esc(d.sample)}</dd><dt>Ages &amp; waves</dt><dd>${esc(d.ages)}</dd>
+    <dt>Social media / screen use</dt><dd>${esc(d.sm)}</dd><dt>fMRI</dt><dd>${esc(d.fmri)}</dd><dt>How to access</dt><dd>${esc(d.how)}</dd></dl>
+    ${d.plist.length?`<details><summary>${d.plist.length} paper${d.plist.length>1?'s':''} on this question use this dataset</summary><ul>${d.plist.slice().sort((a,b)=>b.year-a.year).map(p=>`<li>${esc(p.authors)} (${p.year}), ${esc(p.sample)}${p.preprint?' · preprint':''}</li>`).join('')}</ul></details>`:`<span class="unused">No papers on this question yet: an open opportunity.</span>`}
+  </article>`).join('');
+}
+
+/* ---------- Render: measures ---------- */
+function renderMeasures(){
+  const all=Object.entries(INSTR).map(([id,m])=>Object.assign({id,group:MGROUP_OF[m.meas],plist:PAPERS.filter(p=>p.inst===id)},m));
+  const cnt=g=>all.filter(m=>g==='all'||m.group===g).length;
+  $('#msChips').innerHTML=[['all','All measures'],...MGROUPS.map(([g])=>[g,g])].map(([k,v])=>`<button class="chipbtn" data-msgroup="${k}" aria-pressed="${S.msGroup===k}">${v} (${cnt(k)})</button>`).join('');
+  const list=all.filter(m=>S.msGroup==='all'||m.group===S.msGroup).sort((a,b)=>b.plist.length-a.plist.length||a.name.localeCompare(b.name));
+  $('#msCount').textContent=`${list.length} measures`;
+  $('#msGrid').innerHTML=list.map(m=>{const coh=new Set(m.plist.map(p=>p.ckey)).size;return`<article class="ds">
+    <div class="card-head"><h3>${esc(m.name)}</h3><span class="access app">${m.group} › ${MEAS[m.meas]}</span></div>
+    <div class="tags">${m.constructs.map(c=>`<span class="tag">${EXP[c]}</span>`).join('')}</div>
+    <dl><dt>Reported by</dt><dd>${esc(m.resp)}</dd><dt>Format</dt><dd>${esc(m.format)}</dd><dt>Time frame</dt><dd>${esc(m.frame)}</dd>${m.apps?`<dt>Platforms</dt><dd>${m.apps.map(esc).join(', ')}</dd>`:''}</dl>
+    ${m.plist.length?`<details><summary>Used in ${m.plist.length} paper${m.plist.length>1?'s':''} (${coh} cohort${coh>1?'s':''})</summary><ul>${m.plist.slice().sort((a,b)=>b.year-a.year).map(p=>`<li>${esc(p.authors)} (${p.year}), ${esc(p.sample)}</li>`).join('')}</ul></details>`:'<span class="note">Not yet used in an included paper.</span>'}
+  </article>`;}).join('');
+}
+
+/* ---------- Render: overview ---------- */
+function renderOverview(){
+  document.querySelectorAll('#unitSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===S.unit));
+  const ps=fPapers(), U=S.unit;
+  $('#unitNote').textContent={papers:'Counting papers. Click any bar to list its papers.',samples:'Counting independent cohorts: all papers from one cohort (e.g. every ABCD wave) count once, each local sample counts once. This shows how many separate groups of children stand behind each category. Click any bar to list its papers.'}[U];
+  const block=(dim)=>{const[title,fn,order]=DIMS[dim];let e=[...group(ps,fn)].map(([k,v])=>({label:k,value:units(v)[U]}));
+    if(order)e.sort((a,b)=>order.indexOf(a.label)-order.indexOf(b.label));else e.sort((a,b)=>b.value-a.value);
+    const max=Math.max(1,...e.map(x=>x.value));return`<div class="bars"><h3>${title}</h3>${e.length?clickBars(dim,e,max):'<p class="note">No studies.</p>'}</div>`;};
+  $('#ovRow1').innerHTML=['type','design'].map(block).join('');
+  $('#ovRowAge').innerHTML=['age','country'].map(block).join('');
+  // grouped exposure-measure bars: group rows, with their measures indented underneath
+  const mEntries=[];MGROUPS.forEach(([g,ks])=>{const gp=ps.filter(p=>p.mgroup===g);if(!gp.length)return;mEntries.push({label:g,value:units(gp)[U],cls:'grp',dim:'measgrp'});
+    ks.forEach(k=>{const kp=ps.filter(p=>p.meas===k);if(kp.length)mEntries.push({label:MEAS[k],value:units(kp)[U],cls:'sub',dim:'meas'});});});
+  const mMax=Math.max(1,...mEntries.map(e=>e.value));
+  const measHTML=`<div class="bars"><h3>Exposure measure</h3>${mEntries.length?mEntries.map(e=>clickBars(e.dim,[e],mMax)).join(''):'<p class="note">No studies.</p>'}</div>`;
+  $('#ovRow2').innerHTML=block('exp')+measHTML;
+  $('#ovRow3').innerHTML=['cov','mod'].map(block).join('');
+  const cg=group(ps,DIMS.cohort[1]);const ce=[...cg].map(([k,v])=>({label:k,value:units(v)[U]})).sort((a,b)=>b.value-a.value);
+  $('#cohortBars').innerHTML=clickBars('cohort',ce,Math.max(1,...ce.map(x=>x.value)));
+  $('#cohortUnit').textContent=U==='papers'?'papers':'independent cohorts';
+  const ab=ps.filter(p=>p.cohort==='ABCD');
+  $('#cohortNote').textContent=ps.length&&ab.length?`ABCD supplies ${Math.round(100*ab.length/ps.length)}% of papers, but all of them come from one cohort of children.`:'';
+  // paper lists
+  const listFor=dim=>{if(!S.ovSel)return'';const[d,key]=S.ovSel.split('|');if(d!==dim)return'';
+    const sel=ps.filter(p=>[].concat(DIMS[d][1](p)).includes(key)).sort((a,b)=>b.year-a.year);const u=units(sel);
+    return`<div class="card-head" style="margin-top:14px"><h3>${esc(DIMS[d][0])}: ${esc(key)} · ${u.papers} papers from ${u.samples} independent cohort${u.samples===1?'':'s'}</h3><button class="linkbtn" data-closelist>Close list</button></div><div class="plist">${sel.map(p=>`<div class="prow"><div><div class="t">${esc(p.authors)} (${p.year})</div><div class="muted" style="font-size:.88rem">${esc(ptitle(p))}</div><div class="tags" style="margin-top:6px"><span class="tag ac">${esc(p.sample)}</span><span class="tag">${DES[p.design]}</span><span class="tag">${p.types.map(t=>t==='task'?'Task fMRI':'Resting-state').join(' + ')}</span><span class="tag">${p.mgroup} › ${MEAS[p.meas]}</span><span class="tag">${esc(INSTR[p.inst].name)}</span>${p.preprint?'<span class="tag pre">Preprint</span>':''}</div><div class="note" style="margin-top:4px">Adjusted for: ${p.cov.join(', ')||'none'} · Moderators: ${p.mod.join(', ')||'none'}</div></div><div class="r">N = ${fmtN(p.N)}<br>ages ${p.a0}–${p.a1}<br>${esc(p.country)}</div></div>`).join('')}</div>`;};
+  const dimNow=S.ovSel?S.ovSel.split('|')[0]:null;
+  $('#ovList').innerHTML=dimNow&&dimNow!=='cohort'?listFor(dimNow):'';
+  $('#cohortList').innerHTML=dimNow==='cohort'?listFor('cohort'):'';
+  // years
+  const years=[];for(let y=2018;y<=2026;y++)years.push(y);
+  const yc=years.map(y=>ps.filter(p=>p.year===y).length),ym=Math.max(1,...yc);
+  const W=520,H=190,L=28,B=24,bw=(W-L-8)/years.length;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Papers per year">`;
+  for(let t=0;t<=ym;t+=Math.max(1,Math.ceil(ym/4))){const y=H-B-(H-B-12)*t/ym;svg+=`<line x1="${L}" x2="${W-4}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" style="font:10px var(--f-mono);fill:var(--muted)">${t}</text>`;}
+  years.forEach((y,i)=>{const h=(H-B-12)*yc[i]/ym,x=L+i*bw+bw*.18;svg+=`<rect x="${x}" y="${H-B-h}" width="${bw*.64}" height="${h}" rx="2" fill="var(--accent)"><title>${y}: ${yc[i]}</title></rect><text x="${x+bw*.32}" y="${H-8}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--muted)">${String(y).slice(2)}</text>`;});
+  $('#yearChart').innerHTML=svg+`</svg>`;
+  // gap map
+  const fs=fFindings();const levels=Object.keys(LEVEL);
+  let gm=`<thead><tr><th>Exposure</th>${levels.map(l=>`<th style="text-align:center">${LEVEL[l]}</th>`).join('')}</tr></thead><tbody>`;
+  const cellMax=Math.max(1,...Object.keys(EXP).flatMap(e=>levels.map(l=>new Set(fs.filter(f=>f.paper.exp===e&&f.kind===l).map(f=>f.paper.id)).size)));
+  Object.entries(EXP).forEach(([e,name])=>{gm+=`<tr><td>${name}</td>`;levels.forEach(l=>{const n=new Set(fs.filter(f=>f.paper.exp===e&&f.kind===l).map(f=>f.paper.id)).size;const d=14+20*Math.sqrt(n/cellMax);gm+=`<td>${n?`<span class="bub" style="width:${d}px;height:${d}px">${n}</span>`:'<span class="gapzero">·</span>'}</td>`;});gm+=`</tr>`;});
+  $('#gapMap').innerHTML=gm+`</tbody>`;
+  // scatter
+  const SW=560,SH=280,sl=44,sr=12,st=12,sb=36,lx=Math.log10(20),hx=Math.log10(15000);
+  const X=n=>sl+(SW-sl-sr)*(Math.log10(n)-lx)/(hx-lx),Y=r=>st+(SH-st-sb)*(0.55-r)/1.1;
+  let sc=`<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="Effect size by sample size">`;
+  [-0.4,-0.2,0,0.2,0.4].forEach(r=>{sc+=`<line x1="${sl}" x2="${SW-sr}" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--line)" ${r===0?'stroke-width="1.5" stroke="var(--muted)"':''}/><text x="${sl-6}" y="${Y(r)+4}" text-anchor="end" style="font:10px var(--f-mono);fill:var(--muted)">${r===0?'0':fmtR(r)}</text>`;});
+  [30,100,300,1000,3000,10000].forEach(n=>{sc+=`<line x1="${X(n)}" x2="${X(n)}" y1="${st}" y2="${SH-sb}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(n)}" y="${SH-sb+16}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--muted)">${n>=1000?n/1000+'k':n}</text>`;});
+  sc+=`<text x="${(SW+sl)/2}" y="${SH-4}" text-anchor="middle" style="font:11px var(--f-body);fill:var(--muted)">Sample size (log scale)</text><text transform="translate(12 ${(SH-sb+st)/2}) rotate(-90)" text-anchor="middle" style="font:11px var(--f-body);fill:var(--muted)">Effect size r</text>`;
+  fs.forEach(f=>{const j=((hash(f.id)%100)/100-.5)*.06;sc+=`<circle cx="${X(f.paper.N*Math.pow(10,j)).toFixed(1)}" cy="${Y(f.r).toFixed(1)}" r="3.4" class="f-${f.dir}" fill-opacity="${f.dir==='null'?.55:.85}"><title>${esc(f.paper.authors)} ${f.paper.year} · ${esc(label(f))} · r = ${fmtR(f.r)}</title></circle>`;});
+  $('#scatter').innerHTML=sc+`</svg>`;
+  $('#flowIncl').textContent=PAPERS.length;
+}
+
+/* ---------- Render: activation ---------- */
+const OUTLINE='M58 168 C44 118 86 56 160 44 C232 32 318 50 352 106 C372 140 366 182 338 200 C318 212 296 206 278 214 C262 236 222 246 198 232 C166 240 126 232 100 214 C78 202 62 188 58 168 Z';
+function renderActivation(){
+  const used=[...new Set(fFindings().filter(f=>f.kind==='act').map(f=>f.task))];
+  $('#taskChips').innerHTML=[['all','All tasks'],...Object.entries(TASKS).filter(([k])=>used.includes(k))].map(([k,v])=>`<button class="chipbtn" data-task="${k}" aria-pressed="${S.task===k}">${esc(v)}</button>`).join('');
+  if(S.task!=='all'&&!used.includes(S.task))S.task='all';
+  const fs=fFindings().filter(f=>f.kind==='act'&&(S.task==='all'||f.task===S.task));
+  const byR={};Object.keys(REGIONS).forEach(k=>byR[k]=stats(fs.filter(f=>f.region===k)));
+  const max=Math.max(1,...Object.values(byR).map(s=>s.tested));
+  if(!S.actSel||!byR[S.actSel]?.tested){const top=Object.entries(byR).sort((a,b)=>b[1].tested-a[1].tested)[0];S.actSel=top&&top[1].tested?top[0]:null;}
+  const view=(v,cap)=>{let s=`<div class="brain"><svg viewBox="0 0 400 290" role="group" aria-label="${cap}">`;
+    if(true)s+=`<ellipse cx="312" cy="226" rx="38" ry="20" class="outline"/><path d="M262 222 L282 222 L278 282 L266 282 Z" class="outline"/>`;
+    s+=`<path d="${OUTLINE}" class="outline"/>`;
+    s+=v==='lat'?`<path d="M150 200 C190 170 250 168 300 176" class="fold"/><path d="M200 48 C196 90 188 130 182 150" class="fold"/>`:`<path d="M126 132 C166 98 252 98 284 130" class="fold"/><path d="M140 142 C176 116 244 116 270 138" class="fold"/>`;
+    Object.entries(REGIONS).filter(([,r])=>r.v===v).forEach(([k,r])=>{const st=byR[k],t=tone(st),rad=st.tested?7+13*Math.sqrt(st.tested/max):5;
+      s+=`<g data-region="${k}" role="button" tabindex="0" aria-label="${r.name}: ${st.pos+st.neg} significant of ${st.tested} tests"><circle cx="${r.x}" cy="${r.y}" r="${rad.toFixed(1)}" class="node ${t.cls==='none'?'none':'f-'+t.cls} ${r.deep?'deep':''} ${S.actSel===k?'sel':''}" fill-opacity="${t.op.toFixed(2)}"><title>${r.name}: ${st.pos} positive, ${st.neg} negative, ${st.null} n.s.</title></circle><text x="${(r.x+rad+3).toFixed(1)}" y="${r.y+4}" class="nlab">${r.s}</text></g>`;});
+    return s+`</svg><div class="cap"><span>${cap}</span><span>← anterior</span></div></div>`;};
+  $('#brains').innerHTML=view('lat','Lateral surface')+view('med','Medial surface & subcortical');
+  const ranked=Object.entries(byR).filter(([,s])=>s.tested).sort((a,b)=>b[1].tested-a[1].tested);
+  $('#regionRank').innerHTML=ranked.length?ranked.map(([k,s])=>`<button data-region="${k}" aria-pressed="${S.actSel===k}"><span class="nm" title="${REGIONS[k].name}">${REGIONS[k].name}</span>${stackHTML(s,max)}<span class="ct">${s.pos+s.neg}/${s.tested}</span></button>`).join(''):'<div class="empty">No activation findings for these filters.</div>';
+  $('#actDetail').innerHTML=S.actSel?detailHTML(REGIONS[S.actSel].name,S.task==='all'?'All tasks':TASKS[S.task],fs.filter(f=>f.region===S.actSel)):'<div class="empty">No activation findings for these filters. Task fMRI may be filtered out.</div>';
+}
+
+/* ---------- Render: connectivity ---------- */
+function renderConnectivity(){
+  document.querySelectorAll('#ctxSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctx===S.ctx));
+  const fs=fFindings().filter(f=>f.kind!=='act'&&(S.ctx==='both'||f.context===S.ctx));
+  const net=fs.filter(f=>f.kind==='between'||f.kind==='within');
+  const cells={};net.forEach(f=>{const k='m'+f.ai+'-'+f.bi;(cells[k]=cells[k]||[]).push(f);});
+  const seeds={};fs.filter(f=>f.kind==='seed').forEach(f=>{const k='s'+f.seed+'|'+f.target;(seeds[k]=seeds[k]||[]).push(f);});
+  const glob={};fs.filter(f=>f.kind==='global').forEach(f=>{const k='g'+f.metric;(glob[k]=glob[k]||[]).push(f);});
+  const all=Object.assign({},cells,seeds,glob);
+  if(!S.conSel||!all[S.conSel]){const top=Object.entries(cells).sort((a,b)=>b[1].length-a[1].length)[0]||Object.entries(all)[0];S.conSel=top?top[0]:null;}
+  // matrix
+  const cs=40,lw=150,n=NETS.length,W=lw+n*cs+6,H=n*cs+30;
+  let m=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Network connectivity matrix">`;
+  NETS.forEach(([a,name],i)=>{m+=`<text x="${lw-8}" y="${i*cs+cs/2+4}" text-anchor="end" class="mlab">${name}</text><text x="${lw+i*cs+cs/2}" y="${n*cs+18}" text-anchor="middle" class="mlab m">${a}</text>`;
+    for(let j=0;j<=i;j++){const k='m'+i+'-'+j,l=cells[k]||[],s=stats(l),t=tone(s),x=lw+j*cs,y=i*cs;
+      const cls=s.tested?`cell f-${t.cls}`:'cell empty';
+      m+=`<g ${s.tested?`data-cell="${k}" role="button" tabindex="0" aria-label="${i===j?'Within '+name:name+' and '+NETS[j][1]}: ${s.tested} tests"`:''}><rect x="${x+1}" y="${y+1}" width="${cs-2}" height="${cs-2}" rx="4" class="${cls} ${i===j?'diag':''} ${S.conSel===k?'sel':''}" ${s.tested?`fill-opacity="${t.op.toFixed(2)}"`:''}><title>${i===j?'Within '+name:name+' ↔ '+NETS[j][1]}: ${s.pos} positive, ${s.neg} negative, ${s.null} n.s.</title></rect>${s.tested?`<text x="${x+cs/2}" y="${y+cs/2+4}" class="ctext">${s.tested}</text>`:''}</g>`;}});
+  $('#matrix').innerHTML=m+`</svg>`;
+  // side lists
+  const listMax=Math.max(1,...Object.values(seeds).map(l=>l.length),...Object.values(glob).map(l=>l.length));
+  const row=(k,name,l)=>{const s=stats(l);return`<button data-cell="${k}" aria-pressed="${S.conSel===k}"><span class="nm" title="${esc(name)}">${esc(name)}</span>${stackHTML(s,listMax)}<span class="ct">${s.pos+s.neg}/${s.tested}</span></button>`;};
+  const none='<p class="note" style="padding:6px">None for these filters.</p>';
+  let seedHTML='';const sk=Object.keys(seeds).sort();
+  if(sk.length){let last='';sk.forEach(k=>{const[sd,tg]=k.slice(1).split('|');if(sd!==last){seedHTML+=`<p class="seedname"${last?' style="margin-top:12px"':''}>${SEEDNAME[sd]} seed</p>`;last=sd;}seedHTML+=row(k,'→ '+tg,seeds[k]);});}
+  $('#seedRank').innerHTML=seedHTML||none;
+  const gk=Object.keys(glob).sort();
+  $('#globRank').innerHTML=gk.length?gk.map(k=>row(k,k.slice(1),glob[k])).join(''):none;
+  // detail
+  let title='',sub=S.ctx==='both'?'Rest and task':S.ctx==='rest'?'Resting-state':'Task-based connectivity';
+  if(S.conSel){const k=S.conSel;if(k[0]==='m'){const[i,j]=k.slice(1).split('-').map(Number);title=i===j?`Within ${NETS[i][1]}`:`${NETS[i][1]} ↔ ${NETS[j][1]}`;}
+    else if(k[0]==='s'){const[sd,tg]=k.slice(1).split('|');title=`${SEEDNAME[sd]} → ${tg}`;}else title=k.slice(1);}
+  $('#conDetail').innerHTML=S.conSel?detailHTML(title,sub,all[S.conSel]):'<div class="empty">No connectivity findings for these filters.</div>';
+}
+
+/* ---------- Render: findings table ---------- */
+const COLS=[['paper','Paper'],['sample','Sample'],['N','N'],['ages','Ages'],['context','fMRI'],['level','Analysis'],['loc','Location'],['exp','Exposure'],['dir','Direction'],['r','r'],['corr','Corrected']];
+function rowObj(f){const p=f.paper;return{paper:`${p.authors} (${p.year})`,sample:p.sample,N:p.N,ages:`${p.a0}–${p.a1}`,context:f.context==='task'?'Task':'Rest',level:LEVEL[f.kind],loc:label(f),exp:EXP[p.exp],dir:f.dir,r:f.r,corr:f.corrected?'Yes':'No',pre:p.preprint};}
+function renderFindings(){
+  let rows=fFindings().map(f=>({f,o:rowObj(f)}));
+  if(S.q)rows=rows.filter(({o})=>Object.values(o).join(' ').toLowerCase().includes(S.q));
+  const{k,d}=S.sort;rows.sort((a,b)=>{const x=a.o[k],y=b.o[k];return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*d;});
+  $('#fnote').textContent=`${rows.length} findings · click a column to sort`;
+  $('#ftable').innerHTML=`<thead><tr>${COLS.map(([c,n])=>`<th data-sort="${c}" aria-sort="${S.sort.k===c?(S.sort.d>0?'ascending':'descending'):'none'}" tabindex="0">${n}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,400).map(({f,o})=>`<tr><td>${esc(o.paper)}${o.pre?' <span class="tag pre">Preprint</span>':''}</td><td>${esc(o.sample)}</td><td class="n">${fmtN(o.N)}</td><td class="n">${o.ages}</td><td>${o.context}</td><td>${o.level}</td><td>${esc(o.loc)}</td><td>${o.exp}</td><td>${pill(f)}</td><td class="n">${fmtR(o.r)}</td><td>${o.corr}</td></tr>`).join('')}</tbody>`;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.sort){e.target.click();}});
+
+/* ---------- Data tab ---------- */
+function csv(){
+  const head=['finding_id','paper_id','authors','year','sample','cohort','country','n','age_min','age_max','design','exposure_construct','exposure_measure_type','exposure_measure','instrument','platforms','study_type','covariates','moderators','preprint','analysis_approach','fmri_context','task_domain','analysis_level','region','seed','target','network_a','network_b','metric','direction','effect_r','corrected'];
+  const q=v=>{const s=v==null?'':String(v);return/[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;};
+  const lines=[head.join(',')];
+  fFindings().forEach(f=>{const p=f.paper;lines.push([f.id,p.id,p.authors,p.year,p.sample,p.cohort,p.country,p.N,p.a0,p.a1,DES[p.design],EXP[p.exp],p.mgroup,MEAS[p.meas],INSTR[p.inst].name,(INSTR[p.inst].apps||[]).join('; '),STYPE[p.stype],p.cov.join('; '),p.mod.join('; ')||'none',p.preprint,p.o.approach,f.context,f.task?TASKS[f.task]:'',LEVEL[f.kind],f.region?REGIONS[f.region].name:'',f.seed?SEEDNAME[f.seed]:'',f.target||'',f.ai!=null?NETS[f.ai][1]:'',f.bi!=null?NETS[f.bi][1]:'',f.metric||'',f.dir==='pos'?'positive':f.dir==='neg'?'negative':'ns',f.r,f.corrected].map(q).join(','));});
+  return lines.join('\n');}
+function renderData(){
+  const parts=[['Country',[...NEWV.country]],['Exposure measure group',[...NEWV.mgroup]],['Exposure measure',[...NEWV.meas].map(v=>MEAS[v])],['Exposure',[...NEWV.exp].map(v=>EXP[v])],['Covariate',[...NEWV.cov]],['Cohort',[...NEWV.cohort]]].filter(x=>x[1].length);
+  $('#vocabNew').innerHTML=parts.length?`<h3>Added in release v0.4</h3><dl class="codebook" style="display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:.85rem">${parts.map(([k,v])=>`<dt class="muted">${k}</dt><dd style="margin:0">${v.map(esc).join(', ')}</dd>`).join('')}</dl><p class="note" style="margin-top:6px">Source: Ortiz &amp; Vallejo (2026), coded this week.</p>`:'';
+  const c=csv().split('\n');$('#csvPreview').textContent=c.slice(0,14).join('\n')+(c.length>14?`\n… ${c.length-14} more rows`:'');}
+function copyCsv(){const text=csv();const msg=$('#copyMsg');
+  try{navigator.clipboard.writeText(text).then(()=>{msg.textContent=`Copied ${text.split('\n').length-1} rows. Paste into Excel or a .csv file.`;},()=>fallback());}catch(_){fallback();}
+  function fallback(){const pre=$('#csvPreview');pre.textContent=text;const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Copying is blocked here. The full CSV is selected above; press Ctrl/Cmd+C.';}}
+
+/* ---------- Main ---------- */
+function renderTab(){({overview:renderOverview,activation:renderActivation,connectivity:renderConnectivity,findings:renderFindings,datasets:renderDatasets,measures:renderMeasures,data:renderData})[S.tab]();}
+function render(){renderStats();renderTab();}
+buildFilters();
+if(window.innerWidth>900)$('#filters').open=true;
+setTab((location.hash||'').slice(1));
+renderStats();
+})();
+</script>
+
+</body></html>

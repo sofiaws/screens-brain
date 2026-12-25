@@ -1,0 +1,131 @@
+---
+title: "Data & methods"
+subtitle: "How the map is built, what each variable means, and how to download the data."
+---
+
+## Download the data
+
+Each data release is a numbered version. The three linked tables keep papers, samples and findings apart, so the same participants are never counted twice.
+
+```{ojs}
+//| echo: false
+files = [
+  ["papers.csv", FileAttachment("data/papers.csv")], ["samples.csv", FileAttachment("data/samples.csv")],
+  ["findings.csv", FileAttachment("data/findings.csv")], ["measures.csv", FileAttachment("data/measures.csv")],
+  ["datasets.csv", FileAttachment("data/datasets.csv")], ["vocab.csv", FileAttachment("data/vocab.csv")]
+]
+counts = Promise.all(files.map(async ([n, f]) => [n, (await f.csv()).length]))
+html`<ul>${counts.map(([n, c]) => html`<li><a href="data/${n}" download>${n}</a> <span class="sbr-muted">(${c} rows)</span></li>`)}</ul>`
+```
+
+An Excel workbook with all tables and a versioned DOI per release will be added with the first data release.
+
+## Scope
+
+In short: English-language papers and preprints that relate social media use, engagement with AI, smartphone use, general screen time / TV, short video or cyberbullying to task or resting-state fMRI in people aged 0–30. Video games, internet gaming disorder and internet addiction are not included. The full inclusion criteria, search strings and screening counts are on [Search & screening](search.qmd).
+
+## Counting rules
+
+- **Papers vs independent cohorts.** Every view can count papers or independent cohorts. All papers from one cohort (any wave, e.g. ABCD baseline and ABCD year 2) count as one cohort; each local sample is its own cohort. Participant totals use the largest N reported per cohort.
+- **Every tested association is coded**, including non-significant ones. Activation views show how often each region was *tested*, not only how often it was significant, so ROI choices and null results stay visible.
+- **Direction convention:** positive = more use goes with higher activation or stronger connectivity. Colours: orange = higher, blue = lower, purple = mixed, grey = no association.
+
+## Open coding vocabulary
+
+Every coded variable has an **Other (specify)** option. When a study reports something outside the current list (a new country, measure, covariate or cohort), coders enter it as Other with a description. The new value is added to the vocabulary at the next release and appears in the filters, charts and downloads automatically. Long lists are grouped (the `group` column below), so the filters show a short list of groups that open into the individual values.
+
+```{ojs}
+//| echo: false
+vocab = FileAttachment("data/vocab.csv").csv()
+Inputs.table(vocab, {rows: 12, layout: "auto"})
+```
+
+## Codebook {.codebook}
+
+**papers** — one row per paper
+
+paper_id
+: Stable identifier
+
+authors, year, title, doi
+: Citation; preprints flagged and updated on publication
+
+sample_id
+: Links to the samples table
+
+design
+: Cross-sectional, longitudinal, experimental, case-control
+
+media_domains
+: Social media, smartphone, internet (general), TV / video, general screen time, AI / chatbots (several allowed)
+
+fmri_types, task_domains
+: Task and/or rest; task paradigms, grouped as reward & decision-making, cognitive control & memory, social feedback & evaluation, media & cue viewing, emotion & language, AI & virtual agents
+
+exposure_construct
+: What was measured, grouped as time & amount of use, problematic & habitual use, online social experiences, content viewed, AI interaction
+
+exposure_measure_type, exposure_measure
+: Exposure assessment: Questionnaire (self-report, parent report) · Passive sensing (data donation, device logging) · Experimental (in-scanner paradigm)
+
+instrument_id, platforms
+: Links to the measures table; apps covered (data donation, device logging)
+
+study_type
+: Real-world use measured, or social media paradigm in the scanner
+
+analysis_approach
+: Whole-brain, atlas-wide, or a priori ROI
+
+covariates, moderators
+: Variables adjusted for; variables tested as moderators. On the site both are filtered together as *associated factors*, grouped as demographics, socioeconomic & family, mental health & neurodevelopment, cognition & personality, social context, health & lifestyle, scan & study design
+
+mental_health_measures
+: Dimensional mental-health symptoms analysed together with the fMRI data (e.g. depressive symptoms, anxiety symptoms, smartphone / social media addiction symptoms)
+
+release_added, verified_by
+: Release in which the paper entered the map; who verified the extraction
+
+**samples** — `sample_id, cohort, wave, country, n, age_min, age_max, age_mean, age_sd, clinical_condition, clinical_criteria`. `clinical_condition` names any diagnosed group in the sample (e.g. problematic smartphone use, autism, depression), or *None (community sample)*; `clinical_criteria` records how it was defined (e.g. DSM-5 ≥ 5/9 criteria). Each paper is flagged as *including under-18s* (age_min < 18) and as a *youth sample* (mean age < 18); both counts are shown on the Explore page and the age filter covers 0–30. The *age band* chart uses the reported age range; many papers give only mean ± SD, and these are placed in the band that holds the mean age. Waves of one cohort share the cohort name.
+
+**findings** — one row per tested association
+
+fmri_context, task_domain, analysis_level
+: Task or rest; task domain; activation, between-network, within-network, seed-based, graph metrics (network topology, whole brain or one region), predictive model (machine learning on connectivity)
+
+region / seed / target / network_a / network_b / metric
+: Location of the finding (Desikan-Killiany and aseg labels for regions; Gordon-style networks)
+
+association_type, moderated_outcome
+: Direct association, or moderation (the fMRI measure moderates the link between exposure and an outcome, named in moderated_outcome). Reporting of moderation findings is still being finalised.
+
+direction, effect_r, corrected
+: Positive / negative / n.s.; standardised effect size (r); multiple-comparison correction
+
+source_location
+: Page, table or figure the value was taken from
+
+**measures** — `instrument_id, name, measure_type, measure, constructs, respondent, format, time_frame, platforms`
+
+**datasets** — `name, country, sample, ages_waves, social_media_measures, fmri, access_type, how_to_access`
+
+## How the data were extracted
+
+All values are extracted by an AI assistant (Claude) following the codebook below, with the page, table or figure recorded for every value. **Extractions are not individually checked by a person.** Instead, each release passes automated consistency checks (every value has a source; effect sizes lie between −1 and 1 and agree with the coded direction; samples fall within the 0–30 age rule; vocabulary is controlled). Every row in the download says so in `verified_by`. If you spot an error, please report it so it can be corrected in the next release.
+
+## Workflow
+
+1. **Search** — PubMed and OpenAlex via their APIs, re-run every two weeks (see [Search & screening](search.qmd)).
+2. **Screening** — candidates are proposed with a short reason; the review lead makes every include/exclude decision.
+3. **Extraction** — values are extracted into the codebook by an AI assistant, with the page/table/figure for each one, and checked automatically before release (see above).
+4. **Release** — each data update is a numbered release with a changelog.
+
+A quality / risk-of-bias layer is planned.
+
+## Changelog
+
+```{ojs}
+//| echo: false
+releases = FileAttachment("data/releases.csv").csv()
+html`<dl>${releases.slice().reverse().map(r => html`<dt>${r.version} · ${r.date}</dt><dd>${r.notes}</dd>`)}</dl>`
+```

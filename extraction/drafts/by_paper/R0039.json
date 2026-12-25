@@ -1,0 +1,227 @@
+{
+ "papers": {
+  "paper_id": "R0039",
+  "authors": "Xue Y, Zhang Y, Bai M, Dong H, Feng J, Jia FY",
+  "year": 2026,
+  "title": "The hidden costs of screen time: altered brain network efficiency in children with autism spectrum disorder",
+  "doi": "10.1186/s12888-026-07841-4",
+  "preprint": "false",
+  "sample_id": "R0039-JILIN-ASD",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "General screen time",
+  "exposure_construct": "Total screen time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Parent report",
+  "instrument_id": "",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Age; Sex; Head motion",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Methods",
+  "extractor_notes": "Clinical sample: preschool children newly diagnosed with autism; rest scans under chloral hydrate sedation (sleep). Screen time recorded by evaluators (presumably parent interview); median split at the sample mean (100 min/day). Graph theory on Dosenbach 160-node networks (AUC over sparsity)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0039-JILIN-ASD",
+   "cohort": "Jilin autism cohort",
+   "wave": "",
+   "country": "China",
+   "n": 164,
+   "age_min": 2,
+   "age_max": 5.5,
+   "age_mean": 3.18,
+   "clinical_condition": "Autism",
+   "clinical_criteria": "First-time ASD diagnosis, 24-72 months",
+   "source_location": "Methods, Participants; Table 1",
+   "extractor_notes": "Full cohort name: First Hospital of Jilin University autism screen-time cohort. Ages 24-66 months (mean 38.18 months); 68% male. Possible overlap with R0140 (same hospital, same group).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Graph metrics",
+  "association_type": "Direct",
+  "region": "",
+  "corrected": "TRUE",
+  "correction_method": "FDR / Bonferroni (nodal)"
+ },
+ "findings": [
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Clustering coefficient (Cp)",
+   "direction": "ns",
+   "source_location": "Results, small-world parameters; Figure 2",
+   "extractor_notes": "AUC over sparsity 0.05-0.45; Dosenbach 160 nodes."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Shortest path length (Lp)",
+   "direction": "ns",
+   "source_location": "Results, small-world parameters; Figure 2",
+   "extractor_notes": "AUC over sparsity 0.05-0.45; Dosenbach 160 nodes."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Normalised clustering (gamma)",
+   "direction": "ns",
+   "source_location": "Results, small-world parameters; Figure 2",
+   "extractor_notes": "AUC over sparsity 0.05-0.45; Dosenbach 160 nodes."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Normalised path length (lambda)",
+   "direction": "ns",
+   "source_location": "Results, small-world parameters; Figure 2",
+   "extractor_notes": "AUC over sparsity 0.05-0.45; Dosenbach 160 nodes."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Small-worldness (sigma)",
+   "direction": "ns",
+   "source_location": "Results, small-world parameters; Figure 2",
+   "extractor_notes": "AUC over sparsity 0.05-0.45; Dosenbach 160 nodes."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Global efficiency (Eglob)",
+   "direction": "negative",
+   "effect_r": -0.163,
+   "effect_reported": "t = 2.107, p < .05",
+   "p_value": 0.05,
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "AUC; lower in the high-screen-time group. Covariates age, sex, mean FD."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "metric": "Local efficiency (Eloc)",
+   "direction": "negative",
+   "effect_r": -0.154,
+   "effect_reported": "t = 1.9839, p < .05",
+   "p_value": 0.05,
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "AUC; lower in the high-screen-time group. Covariates age, sex, mean FD."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "precentral",
+   "hemisphere": "right",
+   "metric": "Nodal efficiency",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: right precentral gyrus (sensorimotor network); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "superior parietal",
+   "hemisphere": "right",
+   "metric": "Nodal efficiency",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: right parietal lobe (sensorimotor network); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "superior temporal",
+   "hemisphere": "left",
+   "metric": "Nodal efficiency",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: left superior temporal gyrus (cingulo-opercular network); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "thalamus",
+   "hemisphere": "right",
+   "metric": "Nodal degree",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: right thalamus (cingulo-opercular); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "superior temporal",
+   "hemisphere": "left",
+   "metric": "Nodal degree",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: left STG; mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "lateral occipital",
+   "hemisphere": "",
+   "metric": "Nodal degree",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: occipital cortex (cingulo-opercular); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "pars opercularis",
+   "hemisphere": "left",
+   "metric": "Nodal betweenness",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: left ventral frontal cortex (cingulo-opercular); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "posterior cingulate",
+   "hemisphere": "left",
+   "metric": "Nodal betweenness",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: left posterior cingulate (DMN); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "High (> 100 min/day, n = 56) vs low (<= 100 min/day, n = 108) screen time",
+   "exposure_label": "High vs low daily screen time",
+   "region": "medial orbitofrontal",
+   "hemisphere": "right",
+   "metric": "Nodal betweenness",
+   "direction": "negative",
+   "effect_reported": "LDE > HDE, Bonferroni-corrected (values in figures)",
+   "source_location": "Results, Nodal parameters; Figures 3-5",
+   "extractor_notes": "Dosenbach node: right vmPFC (DMN); mapped to DK by name."
+  },
+  {
+   "exposure_variable": "Average daily screen time (continuous)",
+   "exposure_label": "More daily screen time",
+   "metric": "Global efficiency (Eglob)",
+   "direction": "negative",
+   "effect_r": -0.17,
+   "effect_reported": "r = -0.17, p = .025",
+   "p_value": 0.025,
+   "source_location": "Results, Correlation analysis; Figure 7",
+   "extractor_notes": "All 164 children; FDR-corrected per Methods."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "papers": {
+  "paper_id": "R2214",
+  "authors": "Ge J, Han S",
+  "year": 2008,
+  "title": "Distinct neurocognitive strategies for comprehensions of human and artificial intelligence",
+  "doi": "10.1371/journal.pone.0002797",
+  "preprint": "false",
+  "sample_id": "R2214-HI; R2214-AI",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "AI / virtual agent interaction",
+  "media_domains": "AI / chatbots",
+  "exposure_construct": "AI / chatbot use",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "",
+  "platforms": "Computer program (described)",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "ROI",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Materials and Methods, fMRI study",
+  "extractor_notes": "Between-subjects: participants inferred the perceptions / reasoning of human agents (hats on people) or of a computer with a camera (hats on rods) in a hat-colour reasoning puzzle. Not real AI engagement - reasoning about an artificial agent (included by the review lead as an AI 'belief' paradigm). Whole-brain within-group maps (cluster-corrected) plus ROI group comparisons (uncorrected two-sample t). Coordinates in Talairach. Separate behavioural study (n = 32) not coded."
+ },
+ "samples": [
+  {
+   "sample_id": "R2214-HI",
+   "cohort": "Peking human vs AI study",
+   "wave": "",
+   "country": "China",
+   "n": 14,
+   "age_min": 18,
+   "age_max": 28,
+   "age_mean": 23.36,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and Methods",
+   "extractor_notes": "Full cohort name: Peking University human vs artificial intelligence fMRI study (Ge & Han). 6 male; human-agent group.",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R2214-AI",
+   "cohort": "Peking human vs AI study",
+   "wave": "",
+   "country": "China",
+   "n": 14,
+   "age_min": 19,
+   "age_max": 26,
+   "age_mean": 24.12,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and Methods",
+   "extractor_notes": "Full cohort name: Peking University human vs artificial intelligence fMRI study (Ge & Han). 6 male; computer-agent group.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "AI / virtual agent interaction",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Computer (AI) agent group vs human agent group",
+  "exposure_label": "Reasoning about an AI (computer) vs a human agent",
+  "corrected": "FALSE",
+  "correction_method": "none (ROI two-sample t)"
+ },
+ "findings": [
+  {
+   "region": "precuneus",
+   "hemisphere": "right",
+   "task_contrast": "perspective taking > perception (PT vs PC)",
+   "direction": "negative",
+   "effect_r": -0.409,
+   "effect_reported": "two-sample t = 2.285 (sign recoded AI minus human)",
+   "p_value": 0.03,
+   "source_location": "Results; Figures 1-2",
+   "extractor_notes": "Paper ROI: precuneus ROI, Talairach 8,-65,51 (6-mm sphere at HI PT > PC peak). Between-subjects (14 per group); paper reports human minus AI, recoded so positive = higher with AI."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "bilateral",
+   "task_contrast": "deductive reasoning > perception (DR vs PC)",
+   "direction": "ns",
+   "effect_r": -0.001,
+   "effect_reported": "two-sample t = 0.007 (sign recoded AI minus human)",
+   "p_value": 0.994,
+   "source_location": "Results; Figures 1-2",
+   "extractor_notes": "Paper ROI: intraparietal sulcus ROI (DR > PC peak). Between-subjects (14 per group); paper reports human minus AI, recoded so positive = higher with AI."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "right",
+   "task_contrast": "mental inference > deductive reasoning (MI vs DR)",
+   "direction": "negative",
+   "effect_r": -0.438,
+   "effect_reported": "two-sample t = 2.486 (sign recoded AI minus human)",
+   "p_value": 0.02,
+   "source_location": "Results; Figures 1-2",
+   "extractor_notes": "Paper ROI: precuneus ROI. Between-subjects (14 per group); paper reports human minus AI, recoded so positive = higher with AI."
+  },
+  {
+   "region": "medial orbitofrontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "mental inference > deductive reasoning (MI vs DR)",
+   "direction": "positive",
+   "effect_r": 0.494,
+   "effect_reported": "two-sample t = 2.897 (sign recoded AI minus human)",
+   "p_value": 0.008,
+   "source_location": "Results; Figures 1-2",
+   "extractor_notes": "Paper ROI: vMPFC ROI, Talairach 0,49,7 (BA10, from prior self-referential studies). Between-subjects (14 per group); paper reports human minus AI, recoded so positive = higher with AI."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "right",
+   "task_contrast": "mental inference > deductive reasoning (MI vs DR)",
+   "direction": "ns",
+   "effect_r": 0.042,
+   "effect_reported": "two-sample t = 0.213 (sign recoded AI minus human)",
+   "p_value": 0.834,
+   "source_location": "Results; Figures 1-2",
+   "extractor_notes": "Paper ROI: right intraparietal sulcus ROI. Between-subjects (14 per group); paper reports human minus AI, recoded so positive = higher with AI."
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "medial orbitofrontal",
+   "target": "precuneus",
+   "hemisphere": "",
+   "metric": "PPI (MI vs DR)",
+   "task_contrast": "mental inference > deductive reasoning",
+   "direction": "negative",
+   "effect_r": -0.546,
+   "effect_reported": "two-sample t = 3.322, p = .006 (human > AI)",
+   "p_value": 0.006,
+   "source_location": "Results; Figure 3",
+   "extractor_notes": "vMPFC seed; enhanced precuneus coupling during MI vs DR with human agents (cluster-corrected) but not computers; recoded AI vs human."
+  }
+ ]
+}

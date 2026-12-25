@@ -1,0 +1,4 @@
+- source: project
+  posit-connect-cloud:
+    - id: 01a177ff-108e-7036-25fc-926482f80788
+      url: https://connect.posit.cloud/sofiascatolin/content/01a177ff-108e-7036-25fc-926482f80788

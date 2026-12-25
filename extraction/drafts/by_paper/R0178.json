@@ -1,0 +1,141 @@
+{
+ "papers": {
+  "paper_id": "R0178",
+  "authors": "Zou L, Wu X, Tao S, Yang Y, Zhang Q, Hong X, Xie Y, Li T, Zheng S, Tao F",
+  "year": 2022,
+  "title": "Functional connectivity between the parahippocampal gyrus and the middle temporal gyrus moderates the relationship between problematic mobile phone use and depressive symptoms: Evidence from a longitudinal study",
+  "doi": "10.1556/2006.2021.00090",
+  "preprint": "false",
+  "sample_id": "R0178-AHMU",
+  "design": "Longitudinal",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "SQAPMPU",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Age; Sex; SES; Number of siblings",
+  "moderators": "",
+  "mental_health_measures": "Depressive symptoms; Smartphone / social media addiction symptoms",
+  "source_location": "Methods",
+  "extractor_notes": "Anhui Medical University freshmen cohort (Hefei). Whole-brain ROI-to-ROI iFC (Brainnetome 246) PMPU vs non-PMPU groups (75th percentile split); global signal regressed. FC edges then tested as moderators of PMPU -> depression (baseline and 1 year). Possibly same cohort as other Anhui papers (e.g. R1469 Wang 2026)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0178-AHMU",
+   "cohort": "Anhui freshmen cohort",
+   "wave": "",
+   "country": "China",
+   "n": 238,
+   "age_min": 17,
+   "age_max": 22,
+   "age_mean": 19.05,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants; Table 1",
+   "extractor_notes": "Full cohort name: Anhui Medical University college freshmen cohort (Hefei). 183 female; 76 PMPU, 162 non-PMPU.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "SQAPMPU",
+   "name": "Self-rating Questionnaire for Adolescent Problematic Mobile Phone Use (Tao et al. 2013)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "13 items, 5-point; withdrawal, craving, physical/mental health",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0178 Measures",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Seed-based",
+  "association_type": "Direct",
+  "metric": "ROI-to-ROI iFC (Brainnetome 246)",
+  "corrected": "TRUE",
+  "correction_method": "FDR"
+ },
+ "findings": [
+  {
+   "exposure_variable": "Problematic mobile phone use (SQAPMPU >= 28, n = 76) vs non-problematic (n = 162)",
+   "exposure_label": "Problematic mobile phone use vs controls",
+   "seed": "pars triangularis",
+   "target": "lateral occipital",
+   "hemisphere": "",
+   "direction": "positive",
+   "effect_reported": "increased iFC, p-FDR < .05 (values in Figure 3)",
+   "source_location": "Results, whole brain analysis; Figure 3",
+   "extractor_notes": "Brainnetome edge: left inferior frontal gyrus - left occipital gyrus. ROI-to-ROI over all 246 x 246 edges, FDR. Exact subregions only in Figure 3."
+  },
+  {
+   "exposure_variable": "Problematic mobile phone use (SQAPMPU >= 28, n = 76) vs non-problematic (n = 162)",
+   "exposure_label": "Problematic mobile phone use vs controls",
+   "seed": "lateral orbitofrontal",
+   "target": "lateral occipital",
+   "hemisphere": "",
+   "direction": "positive",
+   "effect_reported": "increased iFC, p-FDR < .05 (values in Figure 3)",
+   "source_location": "Results, whole brain analysis; Figure 3",
+   "extractor_notes": "Brainnetome edge: right orbital gyrus - left occipital gyrus. ROI-to-ROI over all 246 x 246 edges, FDR. Exact subregions only in Figure 3."
+  },
+  {
+   "exposure_variable": "Problematic mobile phone use (SQAPMPU >= 28, n = 76) vs non-problematic (n = 162)",
+   "exposure_label": "Problematic mobile phone use vs controls",
+   "seed": "parahippocampal",
+   "target": "middle temporal",
+   "hemisphere": "",
+   "direction": "positive",
+   "effect_reported": "increased iFC, p-FDR < .05 (values in Figure 3)",
+   "source_location": "Results, whole brain analysis; Figure 3",
+   "extractor_notes": "Brainnetome edge: left parahippocampal gyrus - right middle temporal gyrus. ROI-to-ROI over all 246 x 246 edges, FDR. Exact subregions only in Figure 3."
+  },
+  {
+   "exposure_variable": "Problematic mobile phone use (SQAPMPU >= 28, n = 76) vs non-problematic (n = 162)",
+   "exposure_label": "Problematic mobile phone use vs controls",
+   "seed": "Brainnetome 246 ROIs",
+   "target": "whole-brain (no other edges)",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No decreased iFC in PMPU; all other edges n.s."
+  },
+  {
+   "exposure_variable": "PMPU x PhG-MTG iFC predicting depressive symptoms at baseline",
+   "exposure_label": "More problematic mobile phone use",
+   "association_type": "Moderation",
+   "moderated_outcome": "Depressive symptoms (DASS-21), baseline",
+   "seed": "parahippocampal",
+   "target": "middle temporal",
+   "direction": "positive",
+   "effect_reported": "interaction beta = 0.554 (adjusted model), p = 0.003",
+   "p_value": 0.003,
+   "corrected": "FALSE",
+   "correction_method": "none",
+   "source_location": "Results, Moderation; Table 3; Figure 4",
+   "extractor_notes": "Stronger PMPU-depression link at higher left PhG - right MTG connectivity. IFG-OcG and OrG-OcG moderations n.s."
+  },
+  {
+   "exposure_variable": "PMPU x PhG-MTG iFC predicting depressive symptoms 1 year later",
+   "exposure_label": "More problematic mobile phone use",
+   "association_type": "Moderation",
+   "moderated_outcome": "Depressive symptoms (DASS-21), 1 year later",
+   "seed": "parahippocampal",
+   "target": "middle temporal",
+   "direction": "positive",
+   "effect_reported": "interaction beta = 0.463 (adjusted model), p = 0.016",
+   "p_value": 0.016,
+   "corrected": "FALSE",
+   "correction_method": "none",
+   "source_location": "Results, Moderation; Table 3; Figure 4",
+   "extractor_notes": "Stronger PMPU-depression link at higher left PhG - right MTG connectivity. IFG-OcG and OrG-OcG moderations n.s."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "papers": {
+  "paper_id": "R0036",
+  "authors": "Park JJ, Lacadie CM, Zhao Y, Potenza MN",
+  "year": 2026,
+  "title": "Connectome-based prediction of problematic use of social media in adolescents: Findings from the ABCD study",
+  "doi": "10.1016/j.neuroimage.2026.121829",
+  "preprint": "false",
+  "sample_id": "R0036-ABCD-Y0-Y4",
+  "design": "Longitudinal",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Social media",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "ABCD-SMAQ",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Age; Sex; Race / ethnicity; SES; Head motion",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Methods 2.1-2.5; Abstract",
+  "extractor_notes": "Baseline rs-fMRI (age 9-10; Shen 268-node atlas, single lowest-motion run) predicting problematic social media use (SMAQ) at 4-year follow-up with CPM, 10-fold CV x100, permutation test. Only the combined positive+negative network prediction is reported; separate positive / negative network performance not given in the text (one finding per network rule could not be fully applied). Network composition (Fig 3) described in notes. Covariates also include parental marital status and education (coded under SES)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0036-ABCD-Y0-Y4",
+   "cohort": "ABCD",
+   "wave": "Baseline (fMRI) and 4-year follow-up (SMAQ)",
+   "country": "USA",
+   "n": 2294,
+   "age_min": 9,
+   "age_max": 15,
+   "age_mean": 10.03,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Abstract; Methods 2.1; Fig 1",
+   "extractor_notes": "Participants with a social media account who completed the SMAQ at Y4 and had valid baseline rs-fMRI. Mean age at baseline. ABCD 5.1 release.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "ABCD-SMAQ",
+   "name": "Social Media Addiction Questionnaire (ABCD)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "6 items (salience, tolerance, mood modification, relapse, withdrawal, conflict), 1-6 Likert, total 6-36; only youths with >=1 social media account",
+   "time_frame": "Not stated",
+   "platforms": "",
+   "source_location": "R0036 Methods 2.2",
+   "extractor_notes": "Introduced at ABCD 2-year follow-up (Bagot et al., 2022)."
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "association_type": "Direct",
+  "analysis_level": "Predictive model",
+  "corrected": "TRUE",
+  "correction_method": "permutation test (1000) on cross-validated prediction"
+ },
+ "findings": [
+  {
+   "metric": "CPM combined positive + negative network",
+   "exposure_variable": "Problematic social media use (SMAQ) at 4-year follow-up, predicted from baseline connectome",
+   "direction": "positive",
+   "effect_r": 0.055,
+   "effect_reported": "r(observed, predicted) = 0.055, p = .016; permutation p = .02 (covariates controlled); unadjusted r = 0.066, p = .003",
+   "p_value": 0.016,
+   "source_location": "Results 3.2",
+   "extractor_notes": "Positive network 1212 edges, negative network 1295 edges (7.0% of connections). Positive network relatively more DMN-medial frontal and DMN-frontoparietal edges; negative network more DMN-visual 1, sensorimotor-medial frontal, sensorimotor-visual 1, and within sensorimotor and visual 1 edges (Results 3.3-3.4, Fig 3). 'Direction positive' = prediction above chance; it does not mean more use goes with stronger connectivity.",
+   "exposure_label": "More problematic social media use (predicted 4 years later)"
+  }
+ ]
+}

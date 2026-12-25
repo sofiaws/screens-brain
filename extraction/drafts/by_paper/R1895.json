@@ -1,0 +1,161 @@
+{
+ "papers": {
+  "paper_id": "R1895",
+  "authors": "Peng Y, Nastase SA, Huang Y, Li Y, Guo Z, Li P",
+  "year": 2026,
+  "title": "Scaffolding human and AI instruction: Neural alignment and learning gains in online education",
+  "doi": "10.1016/j.neuron.2026.04.005",
+  "preprint": "false",
+  "sample_id": "R1895-NONE; R1895-HUMAN; R1895-AI",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "AI conversation",
+  "media_domains": "AI / chatbots",
+  "exposure_construct": "AI / chatbot use",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "R1895-AIINSTR",
+  "platforms": "GPT-4 talking-head AI instructor",
+  "study_type": "Acute exposure experiment",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Prior knowledge",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "STAR Methods (Participants, Design, Social interaction session)",
+  "extractor_notes": "Between-subjects RCT: before a 14-min video lecture in the scanner, students had a brief structured conversation with a human instructor, with a GPT-4 AI instructor (speech recognition + talking head resembling the human), or no conversation. Brain measure = intersubject correlation (ISC) of BOLD during the lecture (50 parcels; DMN, limbic, MD ROIs). Human vs no-interaction effects (DMN, amygdala, MD) not coded (no AI exposure). Text extracted with PDFKit (pypdf failed). New vocab: covariate 'Prior knowledge', metric ISC."
+ },
+ "samples": [
+  {
+   "sample_id": "R1895-NONE",
+   "cohort": "Hong Kong AI-instructor study",
+   "wave": "",
+   "country": "China (Hong Kong)",
+   "n": 20,
+   "age_min": 18,
+   "age_max": 27,
+   "age_mean": 22.5,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "STAR Methods, Participants",
+   "extractor_notes": "Full cohort name: Hong Kong PolyU AI-instructor fMRI study (Peng). Whole sample 57 (33 women), 18-27 y, M = 22.5; group ages in Table S1.",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R1895-HUMAN",
+   "cohort": "Hong Kong AI-instructor study",
+   "wave": "",
+   "country": "China (Hong Kong)",
+   "n": 19,
+   "age_min": 18,
+   "age_max": 27,
+   "age_mean": 22.5,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "STAR Methods",
+   "extractor_notes": "Full cohort name: Hong Kong PolyU AI-instructor fMRI study (Peng).",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R1895-AI",
+   "cohort": "Hong Kong AI-instructor study",
+   "wave": "",
+   "country": "China (Hong Kong)",
+   "n": 18,
+   "age_min": 18,
+   "age_max": 27,
+   "age_mean": 22.5,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "STAR Methods",
+   "extractor_notes": "Full cohort name: Hong Kong PolyU AI-instructor fMRI study (Peng).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R1895-AIINSTR",
+   "name": "LLM-powered AI instructor pre-lecture conversation (Peng et al. 2026)",
+   "measure_type": "Experimental",
+   "measure": "In-scanner paradigm",
+   "constructs": "AI / chatbot use",
+   "respondent": "Young adult",
+   "format": "Structured ~minutes-long spoken dialogue with a GPT-4 talking-head instructor before a recorded lecture",
+   "time_frame": "Before scanning session",
+   "platforms": "GPT-4",
+   "source_location": "R1895 Social interaction session",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "AI conversation",
+  "analysis_level": "Activation",
+  "metric": "Intersubject correlation (ISC) during a video lecture",
+  "association_type": "Direct",
+  "task_contrast": "ISC during lecture viewing, group comparison",
+  "corrected": "TRUE",
+  "correction_method": "FDR, two-tailed permutation",
+  "hemisphere": "bilateral"
+ },
+ "findings": [
+  {
+   "exposure_variable": "AI-instructor interaction group (n = 18) vs no-interaction group (n = 20), randomised",
+   "exposure_label": "Conversation with an AI instructor vs no interaction",
+   "region": "superior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "Cohen's d > 0.80, FDR p <= .026",
+   "source_location": "Results, Student-student neural alignment; Table S8",
+   "extractor_notes": "Paper ROI: left anterior parietal lobe (MD network); 50-parcel atlas. Full statistics in supplementary Table S8 (not available); several MD regions."
+  },
+  {
+   "exposure_variable": "AI-instructor interaction group (n = 18) vs no-interaction group (n = 20), randomised",
+   "exposure_label": "Conversation with an AI instructor vs no interaction",
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "Cohen's d > 0.80, FDR p <= .026",
+   "source_location": "Results, Student-student neural alignment; Table S8",
+   "extractor_notes": "Paper ROI: middle parietal lobe (MD network); 50-parcel atlas. Full statistics in supplementary Table S8 (not available); several MD regions."
+  },
+  {
+   "exposure_variable": "AI-instructor interaction group (n = 18) vs no-interaction group (n = 20), randomised",
+   "exposure_label": "Conversation with an AI instructor vs no interaction",
+   "region": "rostral middle frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "Cohen's d > 0.80, FDR p <= .026",
+   "source_location": "Results, Student-student neural alignment; Table S8",
+   "extractor_notes": "Paper ROI: left middle frontal lobe (MD network); 50-parcel atlas. Full statistics in supplementary Table S8 (not available); several MD regions."
+  },
+  {
+   "exposure_variable": "AI-instructor interaction group (n = 18) vs no-interaction group (n = 20), randomised",
+   "exposure_label": "Conversation with an AI instructor vs no interaction",
+   "region": "other: DMN and limbic ROIs",
+   "direction": "unclear",
+   "effect_reported": "not reported in text (Figure 3B unthresholded maps; Tables S6-S7)",
+   "source_location": "Results; Figure 3B",
+   "extractor_notes": "AI vs no-interaction comparisons for DMN and limbic ROIs only in supplementary tables; the text reports AI vs none only for MD regions. SVM: human and AI groups more similar to each other than to no-interaction."
+  },
+  {
+   "exposure_variable": "AI-instructor (n = 18) vs human-instructor (n = 19) interaction, randomised",
+   "exposure_label": "Conversation with an AI vs a human instructor",
+   "region": "caudal middle frontal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_r": -0.463,
+   "effect_reported": "human > AI: Cohen's d = 1.046, FDR p = .018",
+   "source_location": "Results; Figure 4B; Table S8",
+   "extractor_notes": "Paper ROI: right middle frontal gyrus (MD network); coded as AI vs human so the sign is negative."
+  },
+  {
+   "exposure_variable": "AI-instructor (n = 18) vs human-instructor (n = 19) interaction, randomised",
+   "exposure_label": "Conversation with an AI vs a human instructor",
+   "region": "other: all DMN, limbic and other MD ROIs",
+   "direction": "ns",
+   "effect_reported": "no significant differences (FDR)",
+   "source_location": "Results; Tables S6-S8",
+   "extractor_notes": "Precuneus, hippocampus, STS, PCC, TPJ, vmPFC, amygdala and remaining MD ROIs did not differ between human and AI instructor groups."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "papers": {
+  "paper_id": "R0114",
+  "authors": "Zhang J, Feng Q, Qiu J",
+  "year": 2024,
+  "title": "Frequent absent mindedness and the neural mechanism trapped by mobile phone addiction",
+  "doi": "10.1016/j.neuroscience.2024.10.042",
+  "preprint": "false",
+  "sample_id": "R0114-SWU-GBB",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "MPAI",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Age; Sex",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms",
+  "source_location": "Experimental procedures",
+  "extractor_notes": "Southwest University Gene-Brain-Behavior project. Resting FC (Shen 268 nodes, 10 networks). FC edges related to mind wandering, then mediation MPAI -> FC -> mind wandering. Mobile phone addiction-FC associations reported only for the 8 mediating edges; directions not in text. Southwest University (Qiu lab) samples are used by several papers - possible overlap."
+ },
+ "samples": [
+  {
+   "sample_id": "R0114-SWU-GBB",
+   "cohort": "Chongqing Gene-Brain-Behavior project",
+   "wave": "",
+   "country": "China",
+   "n": 459,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 19.26,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Results, Sample characteristics",
+   "extractor_notes": "Full cohort name: Southwest University Gene-Brain-Behavior project (Chongqing). 331 female; undergraduate and graduate students. Age SD from Participants; Table 1.",
+   "age_sd": "1.43"
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "MPAI",
+   "name": "Mobile Phone Addiction Index (Leung 2008)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Young adult",
+   "format": "17 items, 5-point",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0114 Behavioral measures",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "association_type": "Direct",
+  "exposure_variable": "Mobile Phone Addiction Index (MPAI)",
+  "exposure_label": "More problematic mobile phone use",
+  "metric": "Resting-state FC edge (Shen 268)",
+  "corrected": "TRUE",
+  "correction_method": "FDR for edge selection; bootstrap mediation"
+ },
+ "findings": [
+  {
+   "analysis_level": "Between-network",
+   "network_a": "Frontoparietal",
+   "network_b": "Sensorimotor",
+   "direction": "unclear",
+   "effect_reported": "significant mediation path a (MPAI -> edge); coefficients in Table 3 (not in extracted text)",
+   "source_location": "Results, Brain component mediation; Table 3; Suppl. Figure 2",
+   "extractor_notes": "Edges: FPN node (right crus II) - motor network node (right supramarginal gyrus). Edges were first selected for correlation with mind wandering (52 FDR-significant edges); MPAI associations tested only within those, so they are conditional on selection. Direction of the MPAI-FC association not stated in text."
+  },
+  {
+   "analysis_level": "Between-network",
+   "network_a": "Default mode",
+   "network_b": "Cerebellar",
+   "direction": "unclear",
+   "effect_reported": "significant mediation path a (MPAI -> edge); coefficients in Table 3 (not in extracted text)",
+   "source_location": "Results, Brain component mediation; Table 3; Suppl. Figure 2",
+   "extractor_notes": "Edges: DMN node (right angular gyrus) - limbic-network node in right cerebellar lobule 6 (Shen labels). Edges were first selected for correlation with mind wandering (52 FDR-significant edges); MPAI associations tested only within those, so they are conditional on selection. Direction of the MPAI-FC association not stated in text."
+  },
+  {
+   "analysis_level": "Within-network",
+   "network_a": "Cerebellar",
+   "network_b": "Cerebellar",
+   "direction": "unclear",
+   "effect_reported": "significant mediation path a (MPAI -> edge); coefficients in Table 3 (not in extracted text)",
+   "source_location": "Results, Brain component mediation; Table 3; Suppl. Figure 2",
+   "extractor_notes": "Edges: within cerebellar network: right lobule 3, left lobule 6, bilateral lobule 8 and 9, left lobule 10, left fastigium, right pons (6 edges). Edges were first selected for correlation with mind wandering (52 FDR-significant edges); MPAI associations tested only within those, so they are conditional on selection. Direction of the MPAI-FC association not stated in text."
+  },
+  {
+   "analysis_level": "Between-network",
+   "metric": "All other edges of the Shen 268-node matrix",
+   "is_summary": "TRUE",
+   "direction": "unclear",
+   "source_location": "Methods; Results",
+   "extractor_notes": "MPAI was not tested against the full matrix; only the 52 mind-wandering edges were examined (8 mediated)."
+  }
+ ]
+}

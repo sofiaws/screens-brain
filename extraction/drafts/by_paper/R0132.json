@@ -1,0 +1,233 @@
+{
+ "papers": {
+  "paper_id": "R0132",
+  "authors": "Farah R, Shchupak G, Holland S, Hutton J, Dudley J, DiFrancesco M, Altaye M, Horowitz-Kraus T",
+  "year": 2024,
+  "title": "A greater modulation of the visual and fronto-parietal networks for children in a post-media versus pre-media exposure group",
+  "doi": "10.1111/apa.17276",
+  "preprint": "false",
+  "sample_id": "R0132-1998; R0132-2013",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Story listening",
+  "media_domains": "General screen time",
+  "exposure_construct": "Total screen time",
+  "exposure_measure_type": "Other (cohort era)",
+  "exposure_measure": "Era of childhood (no individual measure)",
+  "instrument_id": "",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Verbal ability",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Materials and Methods",
+  "extractor_notes": "Exposure is a proxy: children scanned in 1998 (pre-portable-device era) vs 2013 (C-MIND, post-media era); no individual screen time measured. Strong confounds: different scanners (Bruker vs Philips), sequences (TR 3 s vs 4 s interleaved ASL/BOLD) and control conditions. Graph metrics (path length, clustering) for 8 Power networks during story listening. New vocab: task_domain 'Story listening', exposure_measure 'Era of childhood (no individual measure)'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0132-1998",
+   "cohort": "Cincinnati narrative comprehension sample",
+   "wave": "",
+   "country": "USA",
+   "n": 22,
+   "age_min": 5,
+   "age_max": 7,
+   "age_mean": 6.27,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and Methods; Table 2",
+   "extractor_notes": "Full cohort name: Cincinnati Children's 1998 narrative comprehension fMRI sample. 10-11 female (text and table differ).",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R0132-2013",
+   "cohort": "C-MIND (Cincinnati)",
+   "wave": "",
+   "country": "USA",
+   "n": 25,
+   "age_min": 5,
+   "age_max": 7,
+   "age_mean": 5.96,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and Methods; Table 2",
+   "extractor_notes": "Full cohort name: Cincinnati MR Imaging of Neurodevelopment (C-MIND). 13 female. Possibly overlaps other Horowitz-Kraus / Farah C-MIND papers (R0218, R0300).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Story listening",
+  "analysis_level": "Graph metrics",
+  "region": "",
+  "association_type": "Direct",
+  "exposure_variable": "Children scanned in 2013 (post-media era) vs 1998 (pre-media era)",
+  "exposure_label": "Post- vs pre-smartphone era childhood",
+  "corrected": "TRUE",
+  "correction_method": "Bonferroni"
+ },
+ "findings": [
+  {
+   "network_a": "Cingulo-opercular",
+   "metric": "Average path length (Cingulo-opercular network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.066,
+   "effect_reported": "F(1,43) = 0.188, p = 0.666",
+   "p_value": 0.666,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Frontoparietal",
+   "metric": "Average path length (Frontoparietal network, Power atlas)",
+   "direction": "positive",
+   "effect_r": 0.365,
+   "effect_reported": "F(1,43) = 6.57, p = 0.014, partial eta2 = 0.133",
+   "p_value": 0.014,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Ventral attention",
+   "metric": "Average path length (Ventral attention network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.025,
+   "effect_reported": "F(1,43) = 0.026, p = 0.872",
+   "p_value": 0.872,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Dorsal attention",
+   "metric": "Average path length (Dorsal attention network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.189,
+   "effect_reported": "F(1,43) = 1.596, p = 0.213",
+   "p_value": 0.213,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Default mode",
+   "metric": "Average path length (Default mode network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.261,
+   "effect_reported": "F(1,43) = 3.149, p = 0.083",
+   "p_value": 0.083,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Salience",
+   "metric": "Average path length (Salience network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.119,
+   "effect_reported": "F(1,43) = 0.616, p = 0.437",
+   "p_value": 0.437,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Visual",
+   "metric": "Average path length (Visual network, Power atlas)",
+   "direction": "negative",
+   "effect_r": -0.307,
+   "effect_reported": "F(1,43) = 4.438, p = 0.041, partial eta2 = 0.094",
+   "p_value": 0.041,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Auditory",
+   "metric": "Average path length (Auditory network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.089,
+   "effect_reported": "F(1,43) = 0.342, p = 0.562",
+   "p_value": 0.562,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Cingulo-opercular",
+   "metric": "Clustering coefficient (Cingulo-opercular network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.042,
+   "effect_reported": "F(1,43) = 0.076, p = 0.784",
+   "p_value": 0.784,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Frontoparietal",
+   "metric": "Clustering coefficient (Frontoparietal network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.237,
+   "effect_reported": "F(1,43) = 2.556, p = 0.117",
+   "p_value": 0.117,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Ventral attention",
+   "metric": "Clustering coefficient (Ventral attention network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.199,
+   "effect_reported": "F(1,43) = 1.776, p = 0.19",
+   "p_value": 0.19,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Dorsal attention",
+   "metric": "Clustering coefficient (Dorsal attention network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.028,
+   "effect_reported": "F(1,43) = 0.033, p = 0.856",
+   "p_value": 0.856,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Default mode",
+   "metric": "Clustering coefficient (Default mode network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.005,
+   "effect_reported": "F(1,43) = 0.001, p = 0.982",
+   "p_value": 0.982,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Salience",
+   "metric": "Clustering coefficient (Salience network, Power atlas)",
+   "direction": "ns",
+   "effect_r": -0.133,
+   "effect_reported": "F(1,43) = 0.77, p = 0.451",
+   "p_value": 0.451,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Visual",
+   "metric": "Clustering coefficient (Visual network, Power atlas)",
+   "direction": "positive",
+   "effect_r": 0.412,
+   "effect_reported": "F(1,43) = 8.797, p = 0.005, partial eta2 = 0.17",
+   "p_value": 0.005,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  },
+  {
+   "network_a": "Auditory",
+   "metric": "Clustering coefficient (Auditory network, Power atlas)",
+   "direction": "ns",
+   "effect_r": 0.135,
+   "effect_reported": "F(1,43) = 0.803, p = 0.375",
+   "p_value": 0.375,
+   "source_location": "Results 3.2; Table 3 (AUC confirmation Tables 5-6)",
+   "extractor_notes": "ANCOVA controlling verbal ability; positive = higher in the 2013 (post-media) group. Story-listening blocks only."
+  }
+ ]
+}

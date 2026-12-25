@@ -1,0 +1,92 @@
+variable,value,group,release_added
+exposure_construct,Total screen time,,v0.1
+exposure_construct,Social media time,,v0.1
+exposure_construct,Problematic use,,v0.1
+exposure_construct,Checking behaviour,,v0.1
+exposure_construct,Active vs passive use,,v0.1
+exposure_construct,Social feedback (likes),,v0.1
+exposure_construct,AI / chatbot use,,v0.1
+exposure_measure,Self-report,Questionnaire,v0.1
+exposure_measure,Parent report,Questionnaire,v0.1
+exposure_measure,Data donation,Passive sensing,v0.1
+exposure_measure,Device logging,Passive sensing,v0.1
+exposure_measure,In-scanner paradigm,Experimental,v0.1
+task_domain,Reward (MID),,v0.1
+task_domain,Inhibitory control (SST),,v0.1
+task_domain,Working memory (n-back),,v0.1
+task_domain,Emotion processing,,v0.1
+task_domain,Social feedback,,v0.1
+task_domain,"Social media ""like"" paradigm",,v0.1
+analysis_level,Activation,,v0.1
+analysis_level,Between-network,,v0.1
+analysis_level,Within-network,,v0.1
+analysis_level,Seed-based,,v0.1
+analysis_level,Graph metrics,,v0.1
+analysis_level,Predictive model,,v0.1
+network,Default mode,,v0.1
+network,Frontoparietal,,v0.1
+network,Cingulo-opercular,,v0.1
+network,Salience,,v0.1
+network,Dorsal attention,,v0.1
+network,Ventral attention,,v0.1
+network,Visual,,v0.1
+network,Sensorimotor,,v0.1
+network,Subcortical / reward,,v0.1
+covariate,Age,,v0.1
+covariate,Sex,,v0.1
+covariate,SES,,v0.1
+covariate,Puberty,,v0.1
+covariate,Head motion,,v0.1
+covariate,Site / scanner,,v0.1
+covariate,Prior mental health,,v0.1
+covariate,Sleep,,v0.1
+moderator,Sex,,v0.1
+moderator,Age,,v0.1
+moderator,SES,,v0.1
+moderator,Prior mental health,,v0.1
+design,Cross-sectional,,v0.1
+design,Longitudinal,,v0.1
+design,Experimental,,v0.1
+design,Case-control,,v0.1
+study_type,Real-world use,,v0.1
+study_type,In-scanner paradigm,,v0.1
+study_type,Acute exposure experiment,,v0.1
+fmri_type,Task,,v0.1
+fmri_type,Rest,,v0.1
+analysis_approach,Whole-brain,,v0.1
+analysis_approach,Atlas-wide,,v0.1
+analysis_approach,ROI,,v0.1
+direction,positive,,v0.1
+direction,negative,,v0.1
+direction,ns,,v0.1
+direction,unclear,,v0.1
+association_type,Direct,,v0.1
+association_type,Moderation,,v0.1
+clinical_condition,Internet gaming disorder,"Problematic digital use (IGD, internet, smartphone, social media)",v0.1
+clinical_condition,Internet addiction / problematic internet use,"Problematic digital use (IGD, internet, smartphone, social media)",v0.1
+clinical_condition,Problematic smartphone use,"Problematic digital use (IGD, internet, smartphone, social media)",v0.1
+clinical_condition,Problematic social media use,"Problematic digital use (IGD, internet, smartphone, social media)",v0.1
+clinical_condition,Depression,Depression,v0.1
+clinical_condition,Anxiety disorder,Anxiety,v0.1
+clinical_condition,ADHD,ADHD,v0.1
+clinical_condition,Autism,Autism,v0.1
+clinical_condition,Substance use disorder,Other,v0.1
+clinical_condition,Self-harm / suicidality,Other,v0.1
+clinical_condition,None (community sample),None,v0.1
+mental_health_measure,Depressive symptoms,Depressive symptoms,v0.1
+mental_health_measure,Anxiety symptoms,Anxiety symptoms,v0.1
+mental_health_measure,Internalizing,Internalizing,v0.1
+mental_health_measure,Externalizing,Externalizing,v0.1
+mental_health_measure,ADHD symptoms,ADHD symptoms,v0.1
+mental_health_measure,Gaming / internet addiction symptoms,Problematic digital use symptoms,v0.1
+mental_health_measure,Smartphone / social media addiction symptoms,Problematic digital use symptoms,v0.1
+mental_health_measure,Wellbeing / life satisfaction,Wellbeing & loneliness,v0.1
+mental_health_measure,Loneliness,Wellbeing & loneliness,v0.1
+mental_health_measure,Sleep problems,Other,v0.1
+mental_health_measure,Self-harm / suicidality,Other,v0.1
+media_domain,Social media,,v0.1
+media_domain,Smartphone,,v0.1
+media_domain,Internet (general),,v0.1
+media_domain,TV / video,,v0.1
+media_domain,General screen time,,v0.1
+media_domain,AI / chatbots,,v0.1

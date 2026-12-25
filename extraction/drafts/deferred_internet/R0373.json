@@ -1,0 +1,363 @@
+{
+ "papers": {
+  "paper_id": "R0373",
+  "authors": "Wee CY, Zhao Z, Yap PT, Wu G, Shi F, Price T, Du Y, Xu J, Zhou Y, Shen D",
+  "year": 2014,
+  "title": "Disrupted brain functional network in internet addiction disorder: a resting-state functional magnetic resonance imaging study",
+  "doi": "10.1371/journal.pone.0107306",
+  "preprint": "false",
+  "sample_id": "R0373-SHANGHAI-IAD; R0373-SHANGHAI-HC",
+  "design": "Case-control",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Internet (general)",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "YDQ; YIAS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Age; Sex; Education",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Materials and Methods (Participants; Network Construction; Network Metrics); Results",
+  "extractor_notes": "Graph-theoretical rest FC, AAL 90 ROIs (4005 edges, FDR) and Dosenbach 160 ROIs as replication; global and nodal metrics as AUC over sparsity 0.10-0.34; age, gender, education regressed out before tests. SDQ (child/parent) measured and correlated with nodal metrics (thalamus with SDQ-P) - could be coded as mental_health_measures 'Internalizing; Externalizing' (SDQ total), left empty pending Sofia. Same clinic (Shanghai Mental Health Center, Du / Xu) as R0402 and R0382 but different group composition (15M/2F vs 13M/4F): possible partial overlap - flag. New vocab: covariate 'Education'. Media domains: internet addiction (online gaming was among the activities); coded as internet only because video games are out of scope."
+ },
+ "samples": [
+  {
+   "sample_id": "R0373-SHANGHAI-IAD",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 17,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 17.3,
+   "clinical_condition": "Internet addiction / problematic internet use",
+   "clinical_criteria": "Modified YDQ (Beard & Wolf), parent interview; >=2 years; >=4.8 h/day online; YIAS",
+   "source_location": "Materials and Methods, Participants; Table 1",
+   "extractor_notes": "15 M / 2 F. Age range not reported (SD 2.6). Mean 17.3 y - under the 30 cap; youth sample."
+  },
+  {
+   "sample_id": "R0373-SHANGHAI-HC",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 16,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 17.7,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "Community controls, <2 h/day online, YDQ negative",
+   "source_location": "Table 1",
+   "extractor_notes": "14 M / 2 F."
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "YIAS",
+   "name": "Young's Internet Addiction Scale (Internet Addiction Test)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "20 items, total 20-100; mild 20-49, moderate 50-79, severe 80-100",
+   "time_frame": "Not stated",
+   "platforms": "",
+   "source_location": "R0373 Methods, Participants",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "association_type": "Direct",
+  "exposure_variable": "Internet addiction disorder (n=17) vs controls (n=16)",
+  "corrected": "TRUE",
+  "correction_method": "FDR p<.05"
+ },
+ "findings": [
+  {
+   "analysis_level": "Seed-based",
+   "seed": "inferior parietal",
+   "hemisphere": "L",
+   "target": "lateral orbitofrontal (R)",
+   "direction": "positive",
+   "source_location": "Results, Individual Functional Connectivity; Figure 2",
+   "extractor_notes": "AAL: left angular gyrus <-> right middle orbitofrontal cortex. DK: angular -> inferior parietal; middle orbitofrontal -> lateral orbitofrontal. One of 4005 ROI pairs, FDR.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "fusiform",
+   "hemisphere": "L",
+   "target": "inferior parietal (R)",
+   "direction": "positive",
+   "source_location": "Results, Individual Functional Connectivity; Figure 2",
+   "extractor_notes": "AAL: left fusiform <-> right angular gyrus.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "caudate",
+   "hemisphere": "R",
+   "target": "supramarginal (R)",
+   "direction": "negative",
+   "source_location": "Results, Individual Functional Connectivity; Figure 2",
+   "extractor_notes": "AAL: right caudate <-> right supramarginal gyrus.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "metric": "Remaining 4002 AAL region pairs (summary)",
+   "direction": "ns",
+   "source_location": "Results, Individual Functional Connectivity",
+   "extractor_notes": "Stands in for the 4002 non-significant AAL ROI pairs (3 of 4005 survived FDR). Not shown in charts.",
+   "exposure_label": "Internet addiction vs controls",
+   "is_summary": "TRUE"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "metric": "Clustering coefficient",
+   "direction": "ns",
+   "source_location": "Results, Global characteristics",
+   "extractor_notes": "AUC over sparsity 0.10-0.34; age, sex, education regressed out.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "metric": "Characteristic path length",
+   "direction": "ns",
+   "source_location": "Results, Global characteristics",
+   "extractor_notes": "AUC over sparsity 0.10-0.34; age, sex, education regressed out.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "metric": "Global efficiency",
+   "direction": "ns",
+   "source_location": "Results, Global characteristics",
+   "extractor_notes": "AUC over sparsity 0.10-0.34; age, sex, education regressed out.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "metric": "Local efficiency",
+   "direction": "ns",
+   "source_location": "Results, Global characteristics",
+   "extractor_notes": "AUC over sparsity 0.10-0.34; age, sex, education regressed out.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "rostral anterior cingulate",
+   "hemisphere": "R",
+   "metric": "Nodal betweenness",
+   "direction": "unclear",
+   "p_value": 0.008,
+   "effect_reported": "p = 0.008 (FDR-corrected)",
+   "source_location": "Table 2; Results, Regional Nodal Characteristics",
+   "extractor_notes": "Paper label (AAL): Right anterior cingulate gyrus. Direction of the group difference not stated in text or table (figure only). Other two nodal metrics for this region n.s.; other AAL regions n.s. (not coded individually).",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "caudal anterior cingulate",
+   "hemisphere": "R",
+   "metric": "Nodal betweenness",
+   "direction": "unclear",
+   "p_value": 0.0333,
+   "effect_reported": "p = 0.0333 (FDR-corrected)",
+   "source_location": "Table 2; Results, Regional Nodal Characteristics",
+   "extractor_notes": "Paper label (AAL): Right middle cingulate gyrus. Direction of the group difference not stated in text or table (figure only). Other two nodal metrics for this region n.s.; other AAL regions n.s. (not coded individually).",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "inferior parietal",
+   "hemisphere": "L",
+   "metric": "Nodal degree",
+   "direction": "unclear",
+   "p_value": 0.035,
+   "effect_reported": "p = 0.035 (FDR-corrected)",
+   "source_location": "Table 2; Results, Regional Nodal Characteristics",
+   "extractor_notes": "Paper label (AAL): Left inferior parietal lobule. Direction of the group difference not stated in text or table (figure only). Other two nodal metrics for this region n.s.; other AAL regions n.s. (not coded individually).",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "thalamus",
+   "hemisphere": "L",
+   "metric": "Nodal betweenness",
+   "direction": "unclear",
+   "p_value": 0.0069,
+   "effect_reported": "p = 0.0069 (FDR-corrected)",
+   "source_location": "Table 2; Results, Regional Nodal Characteristics",
+   "extractor_notes": "Paper label (AAL): Left thalamus. Direction of the group difference not stated in text or table (figure only). Other two nodal metrics for this region n.s.; other AAL regions n.s. (not coded individually).",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "rostral anterior cingulate",
+   "hemisphere": "R",
+   "metric": "Nodal centrality",
+   "exposure_variable": "Young Internet Addiction Scale (YIAS) score",
+   "direction": "positive",
+   "source_location": "Results, Relationships Between Network Metrics and Behavioral Measures; Figure 3",
+   "extractor_notes": "Paper label: Right anterior cingulate gyrus. Pearson correlation, FDR; unclear whether across both groups or IAD only (probably all participants).",
+   "exposure_label": "Higher internet addiction severity (YIAS)"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "caudal anterior cingulate",
+   "hemisphere": "R",
+   "metric": "Nodal centrality",
+   "exposure_variable": "Young Internet Addiction Scale (YIAS) score",
+   "direction": "positive",
+   "source_location": "Results, Relationships Between Network Metrics and Behavioral Measures; Figure 3",
+   "extractor_notes": "Paper label: Right middle cingulate gyrus. Pearson correlation, FDR; unclear whether across both groups or IAD only (probably all participants).",
+   "exposure_label": "Higher internet addiction severity (YIAS)"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "thalamus",
+   "hemisphere": "L",
+   "metric": "Nodal centrality",
+   "exposure_variable": "Young Internet Addiction Scale (YIAS) score",
+   "direction": "positive",
+   "source_location": "Results, Relationships Between Network Metrics and Behavioral Measures; Figure 3",
+   "extractor_notes": "Paper label: Left thalamus. Pearson correlation, FDR; unclear whether across both groups or IAD only (probably all participants).",
+   "exposure_label": "Higher internet addiction severity (YIAS)"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "region": "inferior parietal",
+   "hemisphere": "L",
+   "metric": "Nodal centrality",
+   "exposure_variable": "Young Internet Addiction Scale (YIAS) score",
+   "direction": "ns",
+   "source_location": "Results, Relationships Between Network Metrics and Behavioral Measures; Figure 3",
+   "extractor_notes": "Paper label: Left inferior parietal lobule. Pearson correlation, FDR; unclear whether across both groups or IAD only (probably all participants).",
+   "exposure_label": "Higher internet addiction severity (YIAS)"
+  },
+  {
+   "analysis_level": "Graph metrics",
+   "metric": "Clustering, path length, global and local efficiency",
+   "exposure_variable": "YIAS and behavioural scores",
+   "direction": "ns",
+   "source_location": "Results, Relationships",
+   "extractor_notes": "No correlation between global metrics and clinical scores.",
+   "exposure_label": "Higher internet addiction severity (YIAS)"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "vlPFC",
+   "target": "frontal",
+   "direction": "positive",
+   "effect_r": 0.581,
+   "effect_reported": "t = 3.9735",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "ventral anterior PFC",
+   "target": "medial cerebellum",
+   "direction": "positive",
+   "effect_r": 0.611,
+   "effect_reported": "t = 4.2945",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "precuneus",
+   "target": "temporal",
+   "direction": "positive",
+   "effect_r": 0.566,
+   "effect_reported": "t = 3.8254",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "dorsal frontal cortex",
+   "target": "ventral frontal cortex",
+   "direction": "positive",
+   "effect_r": 0.622,
+   "effect_reported": "t = 4.419",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "SMA",
+   "target": "medial cerebellum",
+   "direction": "positive",
+   "effect_r": 0.581,
+   "effect_reported": "t = 3.9768",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "SMA",
+   "target": "inferior cerebellum",
+   "direction": "positive",
+   "effect_r": 0.597,
+   "effect_reported": "t = 4.1472",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "temporal",
+   "target": "inferior cerebellum",
+   "direction": "positive",
+   "effect_r": 0.567,
+   "effect_reported": "t = 3.8373",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "temporal",
+   "target": "medial cerebellum",
+   "direction": "positive",
+   "effect_r": 0.622,
+   "effect_reported": "t = 4.4282",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "mPFC",
+   "target": "medial cerebellum",
+   "direction": "negative",
+   "effect_r": -0.581,
+   "effect_reported": "t = -3.9785",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  },
+  {
+   "analysis_level": "Seed-based",
+   "seed": "posterior cingulate",
+   "target": "posterior cingulate",
+   "direction": "negative",
+   "effect_r": -0.583,
+   "effect_reported": "t = -3.9979",
+   "source_location": "Table 3; Results, Reliability and Repeatability",
+   "extractor_notes": "Replication with Dosenbach 160-ROI atlas (Dosenbach labels kept; coordinates in Table 3 have lost minus signs). r from t, df=31. Dosenbach nodal results (Table 4) not coded.",
+   "exposure_label": "Internet addiction vs controls"
+  }
+ ]
+}

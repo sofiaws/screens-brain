@@ -1,0 +1,7 @@
+# Development profile: renders the site on SYNTHETIC test data (site/dev-data/).
+#   quarto render --profile dev     or     quarto preview --profile dev
+website:
+  announcement:
+    content: "**Synthetic test data.** Every paper and finding shown is invented to test the views. Render without `--profile dev` for the real data."
+    type: warning
+    dismissable: false

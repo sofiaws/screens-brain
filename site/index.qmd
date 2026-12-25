@@ -1,0 +1,710 @@
+---
+title: "Screens & the Developing Brain"
+format:
+  dashboard:
+    scrolling: true
+    nav-buttons: []
+    css: styles.css
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme.scss, theme-dark.scss]
+---
+
+# {.sidebar width="390px"}
+
+```{ojs}
+//| output: false
+import {prep, passFilters, units, count, statsOf as statsOfTests, voteStats, tone, findingLabel, findingCards, clickBars, paperList,
+        netMatrix, rankList, seedList, legend, groupTree, flatTree, filterSection, NONE, groupSelect, groupedRank, graphScope, graphFamily, GRAPH_FAMILY_HELP, regionName, normRegion, isRegion, exposureText, measureText, fmtN, fmtR, esc, toCSV} from "./js/atlas.js"
+```
+
+```{ojs}
+//| output: false
+papersCsv = FileAttachment("data/papers.csv").csv()
+```
+
+```{ojs}
+//| output: false
+samplesCsv = FileAttachment("data/samples.csv").csv()
+```
+
+```{ojs}
+//| output: false
+findingsCsv = FileAttachment("data/findings.csv").csv()
+```
+
+```{ojs}
+//| output: false
+vocabCsv = FileAttachment("data/vocab.csv").csv()
+```
+
+```{ojs}
+//| output: false
+prismaCsv = FileAttachment("data/prisma.csv").csv()
+```
+
+```{ojs}
+//| output: false
+statusCsv = FileAttachment("data/status.csv").csv()
+```
+
+```{ojs}
+//| output: false
+raw = { return {papers: papersCsv, samples: samplesCsv, findings: findingsCsv, vocab: vocabCsv, prisma: prismaCsv, status: statusCsv}; }
+```
+
+```{ojs}
+//| output: false
+db = prep(raw)
+```
+
+```{ojs}
+viewof unit = Inputs.radio(["Papers", "Independent cohorts"], {value: "Papers", label: "Count"})
+viewof countMode = Inputs.radio(["One vote per paper", "Every test"], {value: "One vote per paper", label: "Findings"})
+viewof fTypes = groupTree(flatTree(db.opt.fmri_type), {label: "fMRI type", value: db.opt.fmri_type})
+viewof fTask = groupTree(db.trees.task_domain, {label: "Task paradigm", value: db.trees.task_domain.flatMap(g => g.items), counts: db.counts})
+viewof fMedia = groupTree(flatTree(db.opt.media_domain), {label: "Media domain", value: db.opt.media_domain, counts: db.counts})
+viewof ageMin = Inputs.range([0, 30], {step: 1, value: 0, label: "Ages from", width: 150})
+viewof ageMax = Inputs.range([0, 30], {step: 1, value: 30, label: "Ages to", width: 150})
+viewof fUnder18 = Inputs.toggle({label: "Only studies that include under-18s", value: false})
+viewof fExp = groupTree(db.trees.exposure_construct, {label: "Exposure", value: db.trees.exposure_construct.flatMap(g => g.items), counts: db.counts})
+viewof fMeas = groupTree(db.trees.exposure_measure, {label: "Exposure assessment", value: db.trees.exposure_measure.flatMap(g => g.items), counts: db.counts})
+viewof fStype = groupTree(flatTree(db.opt.study_type), {label: "Study type", value: db.opt.study_type})
+viewof fDesign = groupTree(flatTree(db.opt.design), {label: "Design", value: db.opt.design})
+viewof fCohort = groupTree(db.trees.cohort, {label: "Sample / cohort", note: "Grouped by country", value: db.trees.cohort.flatMap(g => g.items), counts: db.counts})
+viewof fMH = filterSection("Mental health", {
+  dx: groupTree(db.trees.diagnosis, {label: "Diagnoses", note: "Clinical groups in the sample; tick only “None” for community samples", value: db.trees.diagnosis.flatMap(g => g.items), counts: db.counts}),
+  sx: groupTree(db.trees.symptom, {label: "Symptoms", note: "Symptom measures analysed with the fMRI data", value: db.trees.symptom.flatMap(g => g.items), counts: db.counts})})
+viewof fFactors = groupTree(db.trees.factor, {label: "Associated factors", note: "Variables a paper adjusted for or tested as a moderator", value: db.trees.factor.flatMap(g => g.items), counts: db.counts})
+viewof fRole = Inputs.radio(["Either", "Adjusted for", "Tested as moderator"], {value: "Either", label: "Factor role"})
+viewof fCountry = groupTree(db.trees.country, {label: "Country", note: "Grouped by world region", value: db.trees.country.flatMap(g => g.items), counts: db.counts})
+viewof fPre = Inputs.toggle({label: "Include preprints", value: true})
+```
+
+```{ojs}
+//| output: false
+{
+  // fMRI type drives the task paradigm filter: rest only → only "No task (resting state)"; task only → every task but that option
+  const t = fTypes.includes("Task"), r = fTypes.includes("Rest"), all = db.trees.task_domain.flatMap(g => g.items);
+  viewof fTask.setValue(t && r ? all : t ? all.filter(x => x !== NONE.task) : r ? [NONE.task] : []);
+}
+```
+
+```{ojs}
+//| output: false
+// How findings are tallied in the brain map, ranked lists and matrix: one vote per paper (per cohort when counting cohorts), or every test
+statsOf = countMode === "Every test" ? statsOfTests : (list => voteStats(list, unit === "Papers" ? "paper" : "cohort"))
+```
+
+```{ojs}
+//| output: false
+tallyNote = countMode === "Every test" ? "Every tested association counts separately, so a paper with many tests weighs more." : `Each ${unit === "Papers" ? "paper" : "cohort"} counts once per region or connection, however many tests it ran: higher or lower if its significant tests agree, mixed if they disagree, no association if none was significant. Switch “Findings” in the filter panel to see every test.`
+```
+
+```{ojs}
+//| output: false
+F = { return {types: fTypes, ageMin, ageMax: Math.max(ageMin, ageMax), exposure: fExp, measure: fMeas, studyType: fStype,
+      design: fDesign, cohort: fCohort, factors: fFactors, role: fRole, country: fCountry, preprints: fPre, under18Only: fUnder18,
+      dx: fMH.dx, sx: fMH.sx, tasks: fTask, media: fMedia}; }
+```
+
+```{ojs}
+//| output: false
+P = db.papers.filter(p => passFilters(p, F))
+```
+
+```{ojs}
+//| output: false
+pIds = new Set(P.map(p => p.paper_id))
+```
+
+```{ojs}
+//| output: false
+FI = db.findings.filter(f => pIds.has(f.paper_id) && fTypes.map(t => t.toLowerCase()).includes(f.context))
+```
+
+```{ojs}
+//| output: false
+status = Object.fromEntries(raw.status.map(r => [r.key, r.value]))
+```
+
+```{ojs}
+//| output: false
+groupBy = (ps, fn) => { const g = new Map(); ps.forEach(p => [].concat(fn(p)).forEach(k => { if (k === "" || k == null) return; if (!g.has(k)) g.set(k, []); g.get(k).push(p); })); return g; }
+```
+
+```{ojs}
+//| output: false
+entries = (ps, fn, order) => { const g = groupBy(ps, fn); const keys = order ? order.filter(k => g.has(k)) : [...g.keys()].sort((a, b) => g.get(b).length - g.get(a).length); return keys.map(k => ({key: k, label: k, papers: g.get(k)})); }
+```
+
+```{ojs}
+//| output: false
+ageBand = p => {
+  // range when the paper reports one; otherwise the band holding the mean age (many papers give only mean ± SD)
+  const [lo, hi] = [p.band_lo, p.band_hi];
+  return isNaN(lo) ? "Not reported" : [["0–5", 0, 5.99], ["6–9", 6, 9.99], ["10–12", 10, 12.99], ["13–15", 13, 15.99], ["16–17", 16, 17.99], ["18–24", 18, 24.99], ["25–30", 25, 30.99]].filter(([, a, b]) => hi >= a && lo <= b).map(x => x[0]);
+}
+```
+
+```{ojs}
+//| output: false
+grouped = (ps, fn, tree) => tree.map(g => {
+  const kids = entries(ps, fn, g.items);
+  const papers = [...new Set(kids.flatMap(k => k.papers))];
+  return g.items.length === 1 && g.items[0] === g.name ? {key: g.name, label: g.name, papers} : {key: g.name, label: g.name, papers, children: kids};
+}).filter(e => e.papers.length)
+```
+
+```{ojs}
+//| output: false
+dims = [
+  {dims: [{title: "fMRI type", entries: entries(P, p => p.fmri_types, db.opt.fmri_type)}, {title: "Design", entries: entries(P, p => p.design, db.opt.design)}]},
+  {dims: [{title: "Age band", entries: entries(P, ageBand, ["0–5", "6–9", "10–12", "13–15", "16–17", "18–24", "25–30", "Not reported"])}, {title: "Country", entries: entries(P, p => p.country)}]},
+  {dims: [{title: "Includes participants under 18", entries: entries(P, p => p.under18 === null ? "Not reported" : p.under18 ? "Yes" : "No", ["Yes", "No", "Not reported"])},
+          {title: "Youth sample (mean age < 18)", entries: entries(P, p => p.youth === null ? "Not reported" : p.youth ? "Yes" : "No", ["Yes", "No", "Not reported"])}]},
+  {dims: [{title: "Exposure", entries: grouped(P, p => p.exposure_construct, db.trees.exposure_construct)},
+          {title: "Exposure assessment", entries: grouped(P, p => p.exposure_measure, db.trees.exposure_measure)}]},
+  {dims: [{title: "Media domain", entries: entries(P, p => p.media.length ? p.media : ["Not coded"], [...db.opt.media_domain, "Not coded"])},
+          {title: "Task paradigm", entries: [...grouped(P, p => p.task_domains, db.trees.task_domain), ...entries(P, p => p.task_domains.length ? [] : ["Rest only"], ["Rest only"])]}]},
+  {dims: [{title: "Diagnoses (clinical samples)", entries: [...grouped(P, p => p.conditions, db.trees.diagnosis), ...entries(P, p => p.conditions.length ? [] : ["None (community sample)"], ["None (community sample)"])]},
+          {title: "Symptoms measured", entries: [...grouped(P, p => p.mh, db.trees.symptom), ...entries(P, p => p.mh.length ? [] : ["None"], ["None"])]}]},
+  {dims: [{title: "Associated factors: adjusted for", entries: grouped(P, p => p.covariates, db.trees.covariate)},
+          {title: "Associated factors: tested as moderator", entries: [...grouped(P, p => p.moderators, db.trees.moderator), ...entries(P, p => p.moderators.length ? [] : ["None"], ["None"])]}]}
+]
+```
+
+```{ojs}
+//| output: false
+actAll = FI.filter(f => f.analysis_level === "Activation")
+```
+
+```{ojs}
+//| output: false
+REST = "Resting state: local activity (ALFF, ReHo)"
+```
+
+```{ojs}
+//| output: false
+act = actAll.filter(f => task === "All tasks" ? f.context === "task" : task === REST ? f.context === "rest" : f.task_domain === task)
+```
+
+```{ojs}
+//| output: false
+regionStats = d3.rollup(act.filter(f => isRegion(f.regionKey)), statsOf, f => f.regionKey)
+```
+
+```{ojs}
+//| output: false
+con = FI.filter(f => !f.is_summary && (ctx === "Both" || f.context === ctx.toLowerCase()))
+```
+
+```{ojs}
+//| output: false
+netF = con.filter(f => f.analysis_level === "Between-network" || f.analysis_level === "Within-network")
+```
+
+```{ojs}
+//| output: false
+cellStats = d3.rollup(netF, statsOf, f => [f.network_a, f.analysis_level === "Within-network" ? f.network_a : f.network_b].sort().join("|"))
+```
+
+```{ojs}
+//| output: false
+seedF = con.filter(f => f.analysis_level === "Seed-based")
+```
+
+```{ojs}
+//| output: false
+graphF = con.filter(f => f.analysis_level === "Graph metrics")
+```
+
+```{ojs}
+//| output: false
+predF = con.filter(f => f.analysis_level === "Predictive model")
+```
+
+```{ojs}
+//| output: false
+tableRows = FI.map(f => ({finding: f.finding_id, paper: `${f.paper.authors.split(",")[0]}${f.paper.authors.includes(",") ? " et al." : ""} (${f.paper.year})`, cohort: f.paper.cohort, N: f.paper.n,
+  exposure: exposureText(f), context: f.fmri_context, task: f.task_domain, level: f.analysis_level, brain: measureText(f),
+  direction: f.direction, r: isNaN(f.effect_r) ? null : f.effect_r, corrected: f.corrected, source: f.source_location}))
+```
+
+```{ojs}
+//| output: false
+mutable conPick = null
+```
+
+```{ojs}
+//| output: false
+cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#2f5d46"
+```
+
+```{ojs}
+//| output: false
+THREE = import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+```
+
+```{ojs}
+//| output: false
+import {brain3d, decodeMesh} from "./js/brain3d.js"
+```
+
+```{ojs}
+//| output: false
+brainMesh = FileAttachment("assets/brain.json").json().then(decodeMesh)
+```
+
+```{ojs}
+//| output: false
+regionHemiStats = {
+  // hemisphere-specific counts; findings without a hemisphere (or bilateral) count on both sides
+  const m = new Map();
+  for (const f of act) {
+    if (!isRegion(f.regionKey)) continue;
+    const h = (f.hemisphere || "").trim().toUpperCase();  // data uses left / right / bilateral (and L / R)
+    for (const side of h.startsWith("L") ? ["L"] : h.startsWith("R") ? ["R"] : ["L", "R"]) {
+      const k = f.regionKey + "|" + side;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(f);
+    }
+  }
+  return new Map([...m].map(([k, v]) => [k, statsOf(v)]));
+}
+```
+
+```{ojs}
+//| output: false
+unmapped = [...new Set(act.filter(f => isRegion(f.regionKey) && !brainMesh.names.has(f.regionKey)).map(f => regionName(f.regionKey)))]
+```
+
+```{ojs}
+//| output: false
+seedGroups = {
+  // one block per seed, its targets listed underneath
+  // atlas regions get the atlas name; anything else (SMA, Dosenbach labels, "subcortical ROIs") keeps the paper's label
+  const nm = x => brainMesh.names.has(normRegion(x)) ? regionName(normRegion(x)) : x.charAt(0).toUpperCase() + x.slice(1);
+  const vague = g => /^unspecified/i.test(g.seed);  // "Unspecified a priori seeds" goes last
+  const g = d3.groups(seedF.filter(f => isRegion(normRegion(f.target))), f => nm(f.seed));
+  return g.map(([seed, fs]) => ({seed, items: [...d3.rollup(fs, statsOf, f => findingLabel(f))].map(([key, st]) => {
+    const f = fs.find(x => findingLabel(x) === key);
+    const target = nm(f.target) + (f.context === "task" && f.task_domain ? ` (during ${f.task_domain})` : "");
+    return {key, label: target, stats: st};
+  }).sort((a, b) => b.stats.tested - a.stats.tested)})).sort((a, b) => vague(a) - vague(b) || d3.sum(b.items, i => i.stats.tested) - d3.sum(a.items, i => i.stats.tested));
+}
+```
+
+# At a glance
+
+## Row {height="auto"}
+
+```{ojs}
+{
+  const u = units(P), all = units(db.papers);
+  const card = (v, l, sub) => `<div class="sbr-stat"><div class="v">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  return html`<div class="sbr-head">
+    <span class="sbr-label">Living systematic map · fMRI · ages 0–30</span>
+    <p class="sbr-lede">Every task-based and resting-state fMRI study linking social media use or screen time to brain function in children, adolescents and young adults (0–30). Filter the evidence, see where findings cluster, and download the coded data.</p>
+    <p class="sbr-scope"><b>Included:</b> English-language papers and preprints · participants aged 0–30 · task or resting-state fMRI · social media, AI chatbots or agents, smartphones, short video, cyberbullying or general screen time / TV (measured in daily life or manipulated in an experiment) · found through PubMed and OpenAlex, searched every two weeks. Video games and internet addiction are not included. <a href="search.html">Search and inclusion criteria in detail →</a></p>
+    <div class="sbr-status"><span><span class="dot"></span>Last search <b>${status.last_search}</b></span><span>Next search <b>${status.next_search}</b> (every two weeks)</span><span>Data release <b>${status.release}</b></span></div>
+  </div>
+  <div class="sbr-stats">${[
+    card(fmtN(u.papers), "papers", u.papers < all.papers ? `of ${fmtN(all.papers)}` : ""),
+    card(fmtN(u.cohorts), "independent cohorts"),
+    card(fmtN(u.under18), "include under-18s", `${u.papers ? Math.round(100 * u.under18 / u.papers) : 0}% of papers · ${fmtN(u.youth)} youth samples (mean age < 18)`)
+  ].join("")}</div>
+  ${db.papers.length ? "" : `<div class="sbr-callout">No papers have been verified yet. Screening of the first search is under way; views fill in as coded papers are released.</div>`}`;
+}
+```
+
+## Row {height="auto"}
+
+### Column {width="58%"}
+
+::: {.card title="What has been studied"}
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">Click any bar to list its papers on the right; bars with ▸ open into their sub-categories. Bars count ${unit === "Papers" ? "papers" : "independent cohorts (all papers from one cohort count once)"}.</p>`
+```
+
+```{ojs}
+viewof ovSel = clickBars(dims, unit)
+```
+
+:::
+
+::: {.card title="Evidence gap map"}
+
+```{ojs}
+viewof gapSel = {
+  const cells = [];
+  for (const e of db.opt.exposure_construct) for (const a of db.opt.analysis_level) {
+    const fs = FI.filter(f => f.paper.exposure_construct === e && f.analysis_level === a);
+    cells.push({exposure: e, level: a, n: count([...new Map(fs.map(f => [f.paper_id, f.paper])).values()], unit)});
+  }
+  const used = db.opt.exposure_construct.filter(e => cells.some(c => c.exposure === e && c.n));
+  const shown = cells.filter(c => used.includes(c.exposure)), max = Math.max(1, d3.max(shown, d => d.n));
+  const plot = Plot.plot({height: 34 * used.length + 100, marginLeft: 190, marginTop: 80, marginBottom: 10, marginRight: 30, padding: 0.06,
+    x: {label: null, domain: db.opt.analysis_level, axis: "top", tickRotate: -30}, y: {label: null, domain: used},
+    color: {type: "linear", range: [cssVar("--sbr-sunk"), cssVar("--sbr-accent")], domain: [0, max]},
+    marks: [Plot.cell(shown, {x: "level", y: "exposure", fill: "n", rx: 4}),
+            Plot.text(shown, {x: "level", y: "exposure", text: d => d.n || "", fill: d => d.n > max / 2 ? "white" : cssVar("--sbr-ink")}),
+            Plot.tip(shown, Plot.pointer({x: "level", y: "exposure", title: d => `${d.exposure} × ${d.level}: ${d.n} ${unit === "Papers" ? "papers" : "cohorts"}${d.n ? "\nClick to list them" : ""}`}))]});
+  const wrap = html`<div>${plot}<p class="sbr-muted sbr-small sbr-tight">${unit === "Papers" ? "Papers" : "Independent cohorts"} with at least one tested association in each cell; empty cells are evidence gaps. Click a cell to list its papers on the right.</p></div>`;
+  wrap.value = null;
+  plot.addEventListener("input", e => e.stopPropagation());
+  plot.addEventListener("click", () => { if (plot.value && plot.value.n) { wrap.value = {exposure: plot.value.exposure, level: plot.value.level, t: Date.now()}; wrap.dispatchEvent(new Event("input", {bubbles: true})); } });
+  return wrap;
+}
+```
+
+:::
+
+::: {.card title="Effect size by sample size"}
+
+```{ojs}
+viewof esPeak = Inputs.toggle({label: "Show effect sizes taken from peak voxels (inflated)", value: false})
+```
+
+```{ojs}
+viewof esSel = {
+  // An r computed from the peak statistic of a whole-brain cluster is the largest value in the cluster, picked because it is large:
+  // it overstates the effect, most of all in small samples. These are hidden unless asked for, and drawn hollow.
+  const isPeak = f => /peak/i.test(f.effect_reported || "");
+  const all = FI.filter(f => !isNaN(f.effect_r) && f.paper.n > 0);
+  const pts = all.filter(f => esPeak || !isPeak(f)), nPeak = all.filter(isPeak).length;
+  if (!pts.length) { const d = html`<div class="sbr-empty">No effect sizes${nPeak ? " other than peak-voxel values" : " yet"}.</div>`; d.value = null; return d; }
+  const col = {pos: cssVar("--sbr-pos"), neg: cssVar("--sbr-neg"), null: cssVar("--sbr-null"), mixed: cssVar("--sbr-mixed")};
+  const plot = Plot.plot({height: 300, x: {type: "log", label: "Sample size (N, log scale)", grid: true}, y: {label: "Effect size r", grid: true, domain: [-1, 1]},
+    marks: [Plot.ruleY([0]),
+      Plot.dot(pts.filter(f => !isPeak(f)), {x: d => d.paper.n, y: "effect_r", fill: d => col[d.dir], r: 3.5, fillOpacity: 0.8}),
+      Plot.dot(pts.filter(isPeak), {x: d => d.paper.n, y: "effect_r", stroke: d => col[d.dir], fill: "none", r: 3.5, strokeOpacity: 0.7}),
+      Plot.dot(pts, Plot.pointer({x: d => d.paper.n, y: "effect_r", r: 7, stroke: "currentColor", strokeWidth: 1.5, fill: "none"})),
+      Plot.tip(pts, Plot.pointer({x: d => d.paper.n, y: "effect_r", title: d => `${d.paper.authors.split(",")[0]} et al. (${d.paper.year})\n${findingLabel(d)}\n${fmtR(d.effect_r)}, N = ${fmtN(d.paper.n)}${isPeak(d) ? "\nPeak-voxel value: overstates the effect" : ""}\nClick to show the paper`}))]});
+  const nP = new Set(pts.map(f => f.paper_id)).size;
+  const wrap = html`<div>${legend()}${plot}<p class="sbr-muted sbr-small sbr-tight">Each dot is one tested association with an effect size (${fmtN(pts.length)} from ${nP} papers). Click a dot to show its paper on the right.
+    ${nPeak ? `${esPeak ? "Hollow dots are" : `${fmtN(nPeak)} more are hidden: they are`} effect sizes computed from the peak voxel of a whole-brain cluster, which overstate the true effect, especially in small samples.` : ""}
+    Findings reported only as regression weights, t values or factor loadings without the information needed for conversion have no r and are not shown; they are in the other views.</p></div>`;
+  wrap.value = null;
+  plot.addEventListener("input", e => e.stopPropagation());  // pointer moves: not a selection
+  plot.addEventListener("click", () => { if (plot.value) { wrap.value = {f: plot.value, t: Date.now()}; wrap.dispatchEvent(new Event("input", {bubbles: true})); } });
+  return wrap;
+}
+```
+
+:::
+
+::: {.card title="Publications per year"}
+
+```{ojs}
+viewof yearSel = {
+  if (!P.length) { const d = html`<div class="sbr-empty">No papers yet.</div>`; d.value = null; return d; }
+  const years = d3.range(d3.min(P, p => p.year), d3.max(P, p => p.year) + 1).map(y => ({year: y, papers: P.filter(p => p.year === y)}));
+  years.forEach(d => { d.n = count(d.papers, unit); });
+  const plot = Plot.plot({height: 200, marginLeft: 32, x: {label: null, tickFormat: d => String(d), type: "band", ticks: years.filter(d => d.year % 2 === 0).map(d => d.year)},
+    y: {label: unit === "Papers" ? "papers" : "cohorts", grid: true, tickFormat: "d", ticks: Math.min(5, d3.max(years, d => d.n))},
+    marks: [Plot.barY(years, {x: "year", y: "n", fill: cssVar("--sbr-accent")}), Plot.ruleY([0]),
+      Plot.tip(years, Plot.pointerX({x: "year", y: "n", title: d => `${d.year}: ${d.n}${d.n ? "\nClick to list them" : ""}`}))]});
+  const wrap = html`<div>${plot}</div>`;
+  wrap.value = null;
+  plot.addEventListener("input", e => e.stopPropagation());
+  plot.addEventListener("click", () => { if (plot.value && plot.value.n) { wrap.value = {year: plot.value.year, t: Date.now()}; wrap.dispatchEvent(new Event("input", {bubbles: true})); } });
+  return wrap;
+}
+```
+
+:::
+
+::: {.card title="Who contributes the evidence"}
+
+```{ojs}
+viewof cohSel = {
+  const g = d3.groups(P, p => p.cohort).sort((a, b) => b[1].length - a[1].length);
+  const big = g.filter(d => d[1].length > 1), local = g.filter(d => d[1].length === 1);
+  const rows = [...big.map(([c, ps]) => ({key: c, label: c, papers: ps})),
+                ...(local.length ? [{key: "Single-paper samples", label: `Single-paper samples (${local.length})`, papers: local.flatMap(d => d[1])}] : [])];
+  return clickBars([{dims: [{title: "Cohort (papers)", entries: rows}]}], "Papers");
+}
+```
+
+:::
+
+::: {.card title="Search and screening"}
+
+```{ojs}
+{
+  const v = Object.fromEntries(raw.prisma.map(r => [r.stage, r]));
+  const box = (k, label, cls = "") => `<div class="sbr-prisma-box ${cls}"><div class="v">${v[k] && v[k].n !== "" ? fmtN(v[k].n) : "…"}</div><div class="l">${label}</div>${v[k] && v[k].note ? `<div class="s">${esc(v[k].note)}</div>` : ""}</div>`;
+  const step = (main, side) => `<div class="sbr-prisma-step">${main}${side || ""}</div>`;
+  return html`<div class="sbr-prisma">
+    <div class="sbr-prisma-row">${box("records_identified_pubmed", "PubMed")}${box("records_identified_openalex", "OpenAlex")}</div>
+    ${step(box("records_after_dedup", "Unique records after de-duplication"))}
+    ${step(box("records_screened", "Titles / abstracts screened"), box("records_excluded_title_abstract", "Excluded on title / abstract", "out"))}
+    ${step(box("full_texts_sought", "Full texts in current scope"), box("records_set_aside", "Set aside (scope narrowed)", "out"))}
+    ${step(box("full_texts_assessed", "Full texts assessed"), box("full_texts_not_retrieved", "Full text not available", "out"))}
+    ${step(box("papers_included", "Papers included", "inc"), box("full_texts_excluded", "Excluded at full text", "out"))}
+  </div><p class="sbr-muted sbr-small">Search terms, sources and inclusion criteria: <a href="search.html">Search & screening</a>.</p>`;
+}
+```
+
+:::
+
+### Column {width="42%"}
+
+::: {.card .sbr-sticky title="Selected papers"}
+
+```{ojs}
+//| output: false
+mutable glancePick = null
+```
+
+```{ojs}
+//| output: false
+{ ovSel; mutable glancePick = ovSel ? {kind: "bar", ...ovSel} : mutable glancePick; }
+```
+
+```{ojs}
+//| output: false
+{ gapSel; mutable glancePick = gapSel ? {kind: "gap", ...gapSel} : mutable glancePick; }
+```
+
+```{ojs}
+//| output: false
+{ esSel; mutable glancePick = esSel ? {kind: "dot", ...esSel} : mutable glancePick; }
+```
+
+```{ojs}
+//| output: false
+{ yearSel; mutable glancePick = yearSel ? {kind: "year", ...yearSel} : mutable glancePick; }
+```
+
+```{ojs}
+//| output: false
+{ cohSel; mutable glancePick = cohSel ? {kind: "cohort", ...cohSel} : mutable glancePick; }
+```
+
+```{ojs}
+{
+  const k = glancePick;
+  if (!k) return html`<p class="sbr-muted sbr-placeholder">Click a bar, a cell in the gap map, a dot in the effect-size plot, a year or a cohort on the left. The papers appear here, and this panel stays in view while you scroll.</p>`;
+  if (k.kind === "bar") {
+    const d = dims.flatMap(g => g.dims).find(d => d.title === k.dim);
+    const e = d && (d.entries.find(e => e.key === k.key) || d.entries.flatMap(e => e.children || []).find(e => e.key === k.key));
+    return paperList(e ? e.papers : [], `${k.dim}: ${k.key}`, {findings: db.findings});
+  }
+  if (k.kind === "gap") {
+    const fs = FI.filter(f => f.paper.exposure_construct === k.exposure && f.analysis_level === k.level);
+    return paperList([...new Map(fs.map(f => [f.paper_id, f.paper])).values()], `${k.exposure} × ${k.level}`, {findings: db.findings});
+  }
+  if (k.kind === "dot") {
+    const p = k.f.paper;
+    return findingCards(`${p.authors.split(",")[0]} et al. (${p.year})`, "Associations from this paper with an effect size", FI.filter(f => f.paper_id === p.paper_id && !isNaN(f.effect_r)), unit);
+  }
+  if (k.kind === "year") return paperList(P.filter(p => p.year === k.year), `Published in ${k.year}`, {findings: db.findings});
+  if (k.kind === "cohort") {
+    const single = new Set(d3.groups(P, p => p.cohort).filter(d => d[1].length === 1).map(d => d[0]));
+    return paperList(k.key === "Single-paper samples" ? P.filter(p => single.has(p.cohort)) : P.filter(p => p.cohort === k.key), k.key, {findings: db.findings});
+  }
+}
+```
+
+:::
+
+# Activation
+
+## Row {height="auto"}
+
+### Column {width="58%"}
+
+::: {.card title="Activation by region"}
+
+```{ojs}
+viewof task = groupSelect([...db.trees.task_domain.map(g => ({name: g.name, items: g.items.filter(t => actAll.some(f => f.context === "task" && f.task_domain === t))})).filter(g => g.items.length),
+  ...(actAll.some(f => f.context === "rest") ? [{name: "Resting state", items: [REST]}] : [])], {label: "Task paradigm", first: ["All tasks"]})
+```
+
+```{ojs}
+viewof regionSel = brain3d(THREE, brainMesh, regionHemiStats, {invalidation})
+```
+
+```{ojs}
+html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Desikan-Killiany atlas on the FreeSurfer fsaverage brain. Drag to rotate, scroll to zoom, hover for counts, click a coloured region for its findings. Colour = direction of the significant findings, strength = share that were significant. ${tallyNote} Tested regions with no association are grey, untested regions stay pale, so ROI choices and null results remain visible. <b>Deep structures</b> shows the subcortex (accumbens, caudate, putamen, pallidum, thalamus, amygdala, hippocampus, ventral midbrain, cerebellum, brainstem). Findings without a hemisphere are shown on both sides.${unmapped.length ? ` Not on the atlas (listed on the right only): ${unmapped.map(esc).join(", ")}.` : ""}</p>`
+```
+
+:::
+
+::: {.card title="Regions A–Z (significant / tested)"}
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">${countMode === "Every test" ? "Counts are tests." : `Counts are ${unit === "Papers" ? "papers" : "cohorts"}: significant / all that tested the region.`} Whole-brain papers report only the regions that survived, so they cannot add a “no association” for a region.</p>`
+```
+
+```{ojs}
+viewof rankSel = rankList([...regionStats].map(([k, s]) => ({key: k, label: regionName(k), stats: s})).sort((a, b) => a.label.localeCompare(b.label)), regionSel)
+```
+
+:::
+
+### Column {width="42%"}
+
+::: {.card .sbr-sticky title="Findings for the selected region"}
+
+```{ojs}
+{
+  const k = rankSel || regionSel;
+  if (!k) return html`<p class="sbr-muted sbr-placeholder">Click a region on the brain or in the ranked list on the left. Its findings appear here, and this panel stays in view while you scroll.</p>`;
+  return findingCards(regionName(k), task === "All tasks" ? "All task paradigms" : task, act.filter(f => f.regionKey === k), unit);
+}
+```
+
+:::
+
+# Connectivity
+
+## Row {height="auto"}
+
+### Column {width="55%"}
+
+::: {.card title="Between and within networks"}
+
+```{ojs}
+viewof ctx = Inputs.radio(["Rest", "Task", "Both"], {value: "Both", label: "fMRI context"})
+```
+
+```{ojs}
+viewof cellSel = netMatrix(db.opt.network, cellStats, null)
+```
+
+```{ojs}
+html`${legend()}<p class="sbr-muted sbr-small sbr-tight">Number = ${countMode === "Every test" ? "tests" : unit === "Papers" ? "papers" : "cohorts"} in the cell; diagonal = within-network. ${tallyNote} Networks follow a Gordon-style parcellation; other atlases are mapped to the closest network. ${ctx !== "Rest" ? `During tasks most connectivity is reported between single regions (seed-based, psychophysiological interaction), so it appears under <b>Seed-based connectivity</b> below rather than in this matrix.` : ""}</p>`
+```
+
+:::
+
+::: {.card title="Seed-based connectivity"}
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">Connectivity between a seed region and other regions (rest, or task-based such as psychophysiological interaction). Open a seed to see its targets.</p>`
+```
+
+```{ojs}
+viewof seedSel = groupedRank(seedGroups.map(g => ({name: g.seed, rows: g.items})), {noun: "target", limit: 12, more: "seeds"})
+```
+
+:::
+
+::: {.card title="Network topology (graph metrics)"}
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">Graph theory treats the brain as a network of regions. Metrics are grouped by <b>type</b> (integration, segregation, centrality, …) or by <b>scope</b> (one number for the whole brain, for one network, or for a single region). Open a group to see its measures.</p>`
+```
+
+```{ojs}
+viewof graphBy = Inputs.radio(["Measure type", "Scope"], {value: "Measure type", label: "Group by"})
+```
+
+```{ojs}
+viewof graphSel = {
+  const by = graphBy === "Scope" ? graphScope : graphFamily;
+  const order = graphBy === "Scope" ? ["Whole brain", "Within one network", "Regional (single nodes)"] : Object.keys(GRAPH_FAMILY_HELP);
+  const groups = d3.groups(graphF, by).map(([name, fs]) => ({name, rows: [...d3.rollup(fs, statsOf, f => findingLabel(f))].map(([k, s]) => ({key: k, label: k, stats: s})).sort((a, b) => b.stats.tested - a.stats.tested)}))
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  return graphF.length ? groupedRank(groups, {help: graphBy === "Scope" ? {} : GRAPH_FAMILY_HELP}) : Object.assign(html`<p class="sbr-muted">No graph metrics with the current filters.</p>`, {value: null});
+}
+```
+
+:::
+
+::: {.card title="Predictive models"}
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">Machine-learning models (e.g. connectome-based predictive modelling) that use the whole pattern of activity or connections to predict screen use in new participants. r = how well predicted and observed values agree.</p>`
+```
+
+```{ojs}
+viewof predSel = predF.length ? rankList([...d3.rollup(predF, statsOf, f => findingLabel(f))].map(([k, s]) => ({key: k, label: k, stats: s})).sort((a, b) => b.stats.tested - a.stats.tested), null) : Object.assign(html`<p class="sbr-muted">No predictive models with the current filters.</p>`, {value: null})
+```
+
+:::
+
+### Column {width="45%"}
+
+::: {.card .sbr-sticky title="Findings for the selection"}
+
+```{ojs}
+//| output: false
+{ cellSel; mutable conPick = cellSel ? {kind: "cell", key: cellSel} : mutable conPick; }
+```
+
+```{ojs}
+//| output: false
+{ seedSel; mutable conPick = seedSel ? {kind: "seed", key: seedSel} : mutable conPick; }
+```
+
+```{ojs}
+//| output: false
+{ graphSel; mutable conPick = typeof graphSel === "string" ? {kind: "graph", key: graphSel} : mutable conPick; }
+```
+
+```{ojs}
+//| output: false
+{ predSel; mutable conPick = typeof predSel === "string" ? {kind: "pred", key: predSel} : mutable conPick; }
+```
+
+```{ojs}
+{
+  if (!conPick) return html`<p class="sbr-muted sbr-placeholder">Click a matrix cell, a seed → target pair, a graph metric or a model on the left. Its findings appear here and this panel stays in view while you scroll.</p>`;
+  if (conPick.kind === "cell") {
+    const [a, b] = conPick.key.split("|");
+    return findingCards(a === b ? `Within ${a}` : `${a} ↔ ${b}`, `${ctx} fMRI`, netF.filter(f => [f.network_a, f.analysis_level === "Within-network" ? f.network_a : f.network_b].sort().join("|") === conPick.key), unit);
+  }
+  const src = {seed: seedF, graph: graphF, pred: predF}[conPick.kind];
+  return findingCards(conPick.key, `${ctx} fMRI`, src.filter(f => findingLabel(f) === conPick.key), unit);
+}
+```
+
+:::
+
+# Papers
+
+## Row {height="auto"}
+
+::: {.card title="All papers and their findings"}
+
+```{ojs}
+viewof paperQ = Inputs.search(P.slice().sort((a, b) => b.year - a.year || a.authors.localeCompare(b.authors)), {placeholder: "Search papers (author, title, cohort, exposure…)", columns: ["authors", "title", "year", "cohort", "exposure_construct", "country", "design"]})
+```
+
+```{ojs}
+html`<p class="sbr-muted sbr-small sbr-tight">Every included paper that passes the filters. Open “All findings of this paper” to see each tested association, including non-significant ones.</p>`
+```
+
+```{ojs}
+paperList(paperQ, "Papers", {findings: db.findings})
+```
+
+:::
+
+# All findings
+
+## Row {height="auto"}
+
+::: {.card title="All coded findings"}
+
+```{ojs}
+viewof q = Inputs.search(tableRows, {placeholder: "Search findings (region, network, author, task…)"})
+```
+
+```{ojs}
+html`<div class="sbr-tablebar">${legend()}<span>${q.length} of ${tableRows.length} findings</span>
+  ${DOM.download(() => new Blob([toCSV(q)], {type: "text/csv"}), "findings_filtered.csv", "Download filtered CSV")}</div>`
+```
+
+```{ojs}
+Inputs.table(q, {rows: 25, layout: "auto", format: {
+  direction: d => html`<span class="sbr-pill ${d === "positive" ? "pos" : d === "negative" ? "neg" : "null"}">${d === "positive" ? "↑ positive" : d === "negative" ? "↓ negative" : "n.s."}</span>`,
+  r: r => r == null ? "" : fmtR(r).replace("r = ", ""), N: n => fmtN(n)}})
+```
+
+:::

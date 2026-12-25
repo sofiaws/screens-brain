@@ -1,0 +1,148 @@
+{
+ "papers": {
+  "paper_id": "R1437",
+  "authors": "Alarefi A, Yao S, Cheng Y, Cui S, Huang W, Fateh AA, Zhu J, Yu Y",
+  "year": 2026,
+  "title": "Frequency-specific alterations in global signal topography among individuals with problematic smartphone use",
+  "doi": "10.1016/j.bbr.2026.116397",
+  "preprint": "false",
+  "sample_id": "R1437-PSU; R1437-NONPSU",
+  "design": "Case-control",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "SAS-SV",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Age; Sex; Head motion; FoMO; Boredom proneness",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms",
+  "source_location": "Methods",
+  "extractor_notes": "First Affiliated Hospital of Anhui Medical University (Hefei) community sample; voxelwise coherence between the global signal and each grey-matter voxel in four slow bands; group x band ANOVA (voxel p < .005, GRF cluster p < .05). Same group / likely same sample as R1439 (Alarefi 2026, cognitive fatigue task) - check overlap. New vocab: covariates 'FoMO', 'Boredom proneness'."
+ },
+ "samples": [
+  {
+   "sample_id": "R1437-PSU",
+   "cohort": "Anhui PSU sample",
+   "wave": "",
+   "country": "China",
+   "n": 41,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 24.12,
+   "clinical_condition": "Problematic smartphone use",
+   "clinical_criteria": "SAS-SV >= 31 (male) / >= 33 (female)",
+   "source_location": "Methods; Table 1",
+   "extractor_notes": "Full cohort name: First Affiliated Hospital of Anhui Medical University PSU sample (Alarefi, Yu). 12 male. Age SD from Table 1.",
+   "age_sd": "2.85"
+  },
+  {
+   "sample_id": "R1437-NONPSU",
+   "cohort": "Anhui PSU sample",
+   "wave": "",
+   "country": "China",
+   "n": 37,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 24.32,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Table 1",
+   "extractor_notes": "Full cohort name: First Affiliated Hospital of Anhui Medical University PSU sample (Alarefi, Yu). 18 male. Age SD from Table 1.",
+   "age_sd": "1.91"
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "SUFS",
+   "name": "Smartphone Usage Frequency Scale",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Total screen time",
+   "respondent": "Young adult",
+   "format": "Frequency of smartphone use",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R1437 Methods",
+   "extractor_notes": ""
+  },
+  {
+   "instrument_id": "PNF",
+   "name": "Pop-up Notification Frequency Scale",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Checking behaviour",
+   "respondent": "Young adult",
+   "format": "Frequency of pop-up notifications",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R1437 Methods",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "corrected": "TRUE",
+  "correction_method": "GRF voxel p < .005, cluster p < .05"
+ },
+ "findings": [
+  {
+   "exposure_variable": "Problematic smartphone use (SAS-SV, n = 41) vs non-PSU (n = 37)",
+   "exposure_label": "Problematic smartphone use vs controls",
+   "region": "pericalcarine",
+   "hemisphere": "left",
+   "metric": "Global-signal coherence (main effect of group, all bands)",
+   "direction": "unclear",
+   "effect_reported": "GRF-corrected main effect (Figure 2A)",
+   "source_location": "Results 3.3; Figure 2A",
+   "extractor_notes": "Paper: left calcarine; 'notable shift in coherence patterns' - direction not stated."
+  },
+  {
+   "exposure_variable": "Problematic smartphone use (SAS-SV, n = 41) vs non-PSU (n = 37)",
+   "exposure_label": "Problematic smartphone use vs controls",
+   "region": "paracentral",
+   "hemisphere": "bilateral",
+   "metric": "Global-signal coherence, slow-5 band (0.01-0.027 Hz)",
+   "direction": "positive",
+   "effect_reported": "group x frequency F = 7.04, k = 102 (GRF); post hoc slow-5 PSU vs non-PSU p < .0001 (Bonferroni)",
+   "source_location": "Results 3.5; Figure 3; Table 2",
+   "extractor_notes": "Paper label: supplementary motor area, MNI 3,-15,57 (tool label checked). Interaction driven by higher slow-5 coherence in PSU."
+  },
+  {
+   "exposure_variable": "Smartphone Usage Frequency Scale (SUFS), within PSU group",
+   "exposure_label": "More frequent smartphone use",
+   "region": "paracentral",
+   "hemisphere": "bilateral",
+   "metric": "Global-signal coherence, slow-2 (0.198-0.25 Hz)",
+   "direction": "negative",
+   "effect_r": -0.315,
+   "effect_reported": "partial r = -0.315, p = 0.042",
+   "p_value": 0.042,
+   "corrected": "FALSE",
+   "correction_method": "none",
+   "source_location": "Results 4; Figure 4",
+   "extractor_notes": "SMA cluster from the interaction; partial correlation controlling age, sex, education, FD, FoMO, boredom; within PSU group."
+  },
+  {
+   "exposure_variable": "Pop-up Notification Frequency Scale (PNF), within PSU group",
+   "exposure_label": "More frequent pop-up notifications",
+   "region": "paracentral",
+   "hemisphere": "bilateral",
+   "metric": "Global-signal coherence, slow-3 (0.073-0.198 Hz)",
+   "direction": "positive",
+   "effect_r": 0.34,
+   "effect_reported": "partial r = 0.34, p = 0.028",
+   "p_value": 0.028,
+   "corrected": "FALSE",
+   "correction_method": "none",
+   "source_location": "Results 4; Figure 4",
+   "extractor_notes": "SMA cluster from the interaction; partial correlation controlling age, sex, education, FD, FoMO, boredom; within PSU group."
+  }
+ ]
+}

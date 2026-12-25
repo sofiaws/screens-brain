@@ -1,0 +1,4 @@
+version,date,notes
+v0.0,2026-10-23,"Site scaffold. First search run (PubMed + OpenAlex, 1,423 unique records); screening in progress. No verified papers yet."
+v0.0,2026-10-24,"Scope widened to ages 0-30 (was 0-18); young-adult search terms added (1,855 unique records). Age filter now 0-30; papers flagged for including under-18s and for youth samples (mean age < 18)."
+v0.0,2026-10-24,"Title/abstract screening of 1,855 records done (287 included). AI-tool search terms added (520 new records, mostly AI-as-method; 4 candidates). Clinical & mental-health filter added (diagnosed conditions and symptom measures)."

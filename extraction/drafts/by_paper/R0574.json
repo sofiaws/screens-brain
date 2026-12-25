@@ -1,0 +1,65 @@
+{
+ "papers": {
+  "paper_id": "R0574",
+  "authors": "Matthew O’Donnell, Joe Bayer, Christopher N. Cascio, Emily B. Falk",
+  "year": 2014,
+  "title": "Teens' positions within their online social networks predicts neural responses to social feedback",
+  "doi": "10.1037/e578192014-226",
+  "preprint": "false",
+  "sample_id": "R0574-UMICH",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Social influence",
+  "media_domains": "Social media",
+  "exposure_construct": "Online network position",
+  "exposure_measure_type": "Passive sensing",
+  "exposure_measure": "Data donation",
+  "instrument_id": "",
+  "platforms": "Facebook",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Network size",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "SPSP 2014 programme, Symposium Session F abstract",
+  "extractor_notes": "CONFERENCE ABSTRACT ONLY (Society for Personality and Social Psychology 2014 programme) - not a peer-reviewed article; scope requires articles or preprints. Flag for the review lead: probably exclude, or replace with the full paper if one exists (possibly O'Donnell et al., Falk lab, Facebook ego-networks and the app-rating social influence task). Coded minimally from the abstract. New vocab: task_domain 'Social influence', exposure_construct 'Online network position'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0574-UMICH",
+   "cohort": "Michigan Facebook influence study",
+   "wave": "",
+   "country": "USA",
+   "n": 54,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": "",
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Abstract",
+   "extractor_notes": "Full cohort name: University of Michigan adolescent male Facebook / social influence fMRI study (Falk lab). Adolescent male Facebook users; ages not given in the abstract.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {},
+ "findings": [
+  {
+   "fmri_context": "task",
+   "task_domain": "Social influence",
+   "analysis_level": "Activation",
+   "region": "superior frontal",
+   "hemisphere": "",
+   "association_type": "Direct",
+   "task_contrast": "receiving peer feedback on ratings of mobile game apps",
+   "exposure_variable": "Betweenness centrality in Facebook ego-network (controlling network size)",
+   "exposure_label": "Higher betweenness centrality in own Facebook network",
+   "direction": "unclear",
+   "effect_reported": "'predicts neural activity' in DMPFC (direction and statistics not given)",
+   "corrected": "",
+   "correction_method": "",
+   "source_location": "Abstract",
+   "extractor_notes": "Paper label: DMPFC. Conference abstract only."
+  }
+ ]
+}

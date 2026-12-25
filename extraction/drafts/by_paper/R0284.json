@@ -1,0 +1,229 @@
+{
+ "papers": {
+  "paper_id": "R0284",
+  "authors": "Sherman LE, Hernandez LM, Greenfield PM, Dapretto M",
+  "year": 2018,
+  "title": "What the brain 'Likes': neural correlates of providing feedback on social media",
+  "doi": "10.1093/scan/nsy051",
+  "preprint": "false",
+  "sample_id": "R0284-HS; R0284-COL",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Social media \"like\" paradigm",
+  "media_domains": "Social media",
+  "exposure_construct": "Social feedback (likes)",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "SHERMAN-IG",
+  "platforms": "Instagram",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Materials and methods",
+  "extractor_notes": "Giving Likes: Like > Next on others' neutral Instagram photos, whole-brain (FLAME1, Z > 2.3, cluster p < .001; confirmed with TFCE). Pools the high school (R0333) and college (R0313) samples. The 'receiving many vs few Likes' contrast and the conjunction are re-analyses of R0333 / R0313 data and are NOT coded again. Follow-up: post-scan image ratings explain part of the Like response."
+ },
+ "samples": [
+  {
+   "sample_id": "R0284-HS",
+   "cohort": "UCLA Instagram study (high school)",
+   "wave": "",
+   "country": "USA",
+   "n": 32,
+   "age_min": 13,
+   "age_max": 18,
+   "age_mean": "",
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and methods; R0313",
+   "extractor_notes": "Full cohort name: UCLA Instagram Like study (Sherman) - high school sample. High school sample (same participants as R0333); pooled sample of 58 is 13-21 y, M = 18.2, 34 female.",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R0284-COL",
+   "cohort": "UCLA Instagram study (college)",
+   "wave": "",
+   "country": "USA",
+   "n": 26,
+   "age_min": "",
+   "age_max": 21,
+   "age_mean": "19.9",
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and methods; R0313",
+   "extractor_notes": "Full cohort name: UCLA Instagram Like study (Sherman) - college sample. College sample (same participants as R0313). Mean age and SD taken from R0313 (same college participants), Participants.",
+   "age_sd": "1.1"
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Social media \"like\" paradigm",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Giving a Like vs choosing Next (within subjects)",
+  "exposure_label": "Giving a like vs not",
+  "corrected": "TRUE",
+  "correction_method": "FLAME1 Z > 2.3, cluster p < .001; TFCE confirmation"
+ },
+ "findings": [
+  {
+   "region": "pars opercularis",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.544,
+   "effect_reported": "peak Z = 4.14",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left inferior frontal gyrus; MNI -50,10,26. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "pars triangularis",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.414,
+   "effect_reported": "peak Z = 3.15",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left frontal pole / IFG; MNI -46,42,6. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "caudal anterior cingulate",
+   "hemisphere": "bilateral",
+   "direction": "positive",
+   "effect_r": 0.579,
+   "effect_reported": "peak Z = 4.41",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: ACC; MNI 0,6,28. tool: corpus callosum 1 mm; paper label used. Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.498,
+   "effect_reported": "peak Z = 3.79",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: SMA / paracingulate; MNI 6,0,70. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "rostral anterior cingulate",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.433,
+   "effect_reported": "peak Z = 3.3",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: vmPFC; MNI -4,48,-4. tool: rostral anterior cingulate 2.2 mm. Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.654,
+   "effect_reported": "peak Z = 4.98",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left lateral occipital / fusiform / parahippocampal / hippocampus; MNI -28,-88,18. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "caudate",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.637,
+   "effect_reported": "peak Z = 4.85",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left caudate / accumbens / putamen / thalamus / pallidum / insula / amygdala; MNI -12,10,-2. large cluster incl. ventral striatum. Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "inferior temporal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.604,
+   "effect_reported": "peak Z = 4.6",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left inferior temporal gyrus; MNI -50,-65,-10. 4.1 mm. Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "fusiform",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.6,
+   "effect_reported": "peak Z = 4.57",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Right fusiform / parahippocampal / hippocampus; MNI 30,-46,-12. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.557,
+   "effect_reported": "peak Z = 4.24",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Right lateral occipital / intraparietal; MNI 30,-78,18. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.541,
+   "effect_reported": "peak Z = 4.12",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Left superior occipital / intraparietal; MNI -24,-64,48. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "putamen",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.538,
+   "effect_reported": "peak Z = 4.1",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Right caudate / accumbens / putamen / thalamus / insula / amygdala; MNI 24,4,-8. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "lingual",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.512,
+   "effect_reported": "peak Z = 3.9",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Table 2; Figure 1A",
+   "extractor_notes": "Paper label: Occipital pole / cerebellum; MNI 4,-92,-6. . Peak statistic; also significant with nonparametric TFCE."
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "right",
+   "direction": "ns",
+   "effect_reported": "Next > Like peak Z = 4.28 (parametric only)",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Results, Neuroimaging findings",
+   "extractor_notes": "Paper label: right angular gyrus; MNI 52,-56,40. Next > Like cluster in parametric analysis that did not survive the nonparametric test; coded n.s."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "right",
+   "direction": "ns",
+   "effect_reported": "Next > Like peak Z = 3.6 (parametric only)",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Results, Neuroimaging findings",
+   "extractor_notes": "Paper label: right frontal pole; MNI 30,56,10. Next > Like cluster in parametric analysis that did not survive the nonparametric test; coded n.s."
+  },
+  {
+   "region": "caudal middle frontal",
+   "hemisphere": "right",
+   "direction": "ns",
+   "effect_reported": "Next > Like peak Z = 3.73 (parametric only)",
+   "task_contrast": "Like > Next on others' neutral photos",
+   "source_location": "Results, Neuroimaging findings",
+   "extractor_notes": "Paper label: right middle frontal gyrus; MNI 42,22,42. Next > Like cluster in parametric analysis that did not survive the nonparametric test; coded n.s."
+  }
+ ]
+}

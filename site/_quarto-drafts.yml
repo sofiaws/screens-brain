@@ -1,0 +1,8 @@
+# Drafts profile: shows the draft extractions (extraction/drafts/), checked automatically but not by a person.
+# Published to Posit Connect Cloud with Sofia's approval (2026-10-26): QUARTO_PROFILE=drafts quarto publish posit-connect-cloud
+#   quarto preview --profile drafts
+website:
+  announcement:
+    content: "**Draft data.** Every value was extracted by an AI assistant (Claude) and passed automated checks, but has not been verified by a person. Please report errors."
+    type: warning
+    dismissable: false

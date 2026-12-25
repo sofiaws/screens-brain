@@ -1,0 +1,189 @@
+finding_id,paper_id,fmri_context,task_domain,analysis_level,region,seed,target,network_a,network_b,metric,direction,effect_r,corrected,source_location
+TESTF0001,TEST00,rest,,Between-network,,,,Salience,Cingulo-opercular,,ns,-0.025,true,synthetic
+TESTF0002,TEST00,rest,,Between-network,,,,Frontoparietal,Cingulo-opercular,,ns,0.018,true,synthetic
+TESTF0003,TEST00,rest,,Between-network,,,,Frontoparietal,Visual,,positive,0.449,false,synthetic
+TESTF0004,TEST00,rest,,Between-network,,,,Default mode,Frontoparietal,,ns,0.002,true,synthetic
+TESTF0005,TEST00,rest,,Within-network,,,,Ventral attention,Ventral attention,,positive,0.28,false,synthetic
+TESTF0006,TEST00,rest,,Graph metrics,,,,,,System segregation,ns,0.0,true,synthetic
+TESTF0007,TEST01,rest,,Between-network,,,,Visual,Salience,,ns,0.015,true,synthetic
+TESTF0008,TEST01,rest,,Between-network,,,,Dorsal attention,Visual,,ns,0.009,true,synthetic
+TESTF0009,TEST01,rest,,Between-network,,,,Subcortical / reward,Sensorimotor,,positive,0.217,true,synthetic
+TESTF0010,TEST01,rest,,Between-network,,,,Salience,Subcortical / reward,,positive,0.362,true,synthetic
+TESTF0011,TEST01,rest,,Between-network,,,,Default mode,Ventral attention,,negative,-0.221,true,synthetic
+TESTF0012,TEST01,rest,,Between-network,,,,Cingulo-opercular,Sensorimotor,,positive,0.292,true,synthetic
+TESTF0013,TEST01,rest,,Within-network,,,,Visual,Visual,,negative,-0.273,true,synthetic
+TESTF0014,TEST02,task,Reward (MID),Activation,accumbens,,,,,,ns,0.029,true,synthetic
+TESTF0015,TEST02,task,Reward (MID),Activation,caudate,,,,,,ns,-0.003,true,synthetic
+TESTF0016,TEST02,task,Reward (MID),Activation,medial orbitofrontal,,,,,,ns,0.03,true,synthetic
+TESTF0017,TEST02,task,Reward (MID),Activation,rostral anterior cingulate,,,,,,ns,-0.021,true,synthetic
+TESTF0018,TEST02,task,Reward (MID),Activation,insula,,,,,,ns,0.005,true,synthetic
+TESTF0019,TEST02,task,Reward (MID),Activation,amygdala,,,,,,ns,-0.027,true,synthetic
+TESTF0020,TEST02,task,Inhibitory control (SST),Activation,rostral middle frontal,,,,,,ns,0.021,true,synthetic
+TESTF0021,TEST02,task,Inhibitory control (SST),Activation,pars opercularis,,,,,,ns,-0.025,true,synthetic
+TESTF0022,TEST02,task,Inhibitory control (SST),Activation,caudal anterior cingulate,,,,,,ns,0.011,true,synthetic
+TESTF0023,TEST02,task,Inhibitory control (SST),Activation,insula,,,,,,positive,0.065,true,synthetic
+TESTF0024,TEST02,rest,,Between-network,,,,Frontoparietal,Visual,,ns,0.004,true,synthetic
+TESTF0025,TEST02,rest,,Between-network,,,,Dorsal attention,Salience,,ns,-0.011,true,synthetic
+TESTF0026,TEST02,rest,,Between-network,,,,Cingulo-opercular,Dorsal attention,,ns,0.026,false,synthetic
+TESTF0027,TEST02,rest,,Between-network,,,,Default mode,Sensorimotor,,ns,0.004,true,synthetic
+TESTF0028,TEST02,rest,,Between-network,,,,Subcortical / reward,Salience,,ns,-0.022,true,synthetic
+TESTF0029,TEST02,rest,,Between-network,,,,Frontoparietal,Salience,,ns,-0.021,false,synthetic
+TESTF0030,TEST02,rest,,Within-network,,,,Dorsal attention,Dorsal attention,,ns,0.029,true,synthetic
+TESTF0031,TEST02,rest,,Seed-based,,medial orbitofrontal,Frontoparietal,,,,ns,0.023,false,synthetic
+TESTF0032,TEST02,rest,,Seed-based,,medial orbitofrontal,Cingulo-opercular,,,,positive,0.034,true,synthetic
+TESTF0033,TEST03,rest,,Between-network,,,,Salience,Subcortical / reward,,ns,-0.009,true,synthetic
+TESTF0034,TEST03,rest,,Between-network,,,,Visual,Cingulo-opercular,,ns,-0.016,true,synthetic
+TESTF0035,TEST03,rest,,Between-network,,,,Cingulo-opercular,Visual,,positive,0.371,false,synthetic
+TESTF0036,TEST03,rest,,Between-network,,,,Salience,Dorsal attention,,positive,0.36,true,synthetic
+TESTF0037,TEST03,rest,,Within-network,,,,Sensorimotor,Sensorimotor,,positive,0.395,true,synthetic
+TESTF0038,TEST03,rest,,Graph metrics,,,,,,Modularity,ns,-0.006,true,synthetic
+TESTF0039,TEST04,rest,,Between-network,,,,Salience,Ventral attention,,ns,0.027,false,synthetic
+TESTF0040,TEST04,rest,,Between-network,,,,Ventral attention,Frontoparietal,,ns,-0.012,true,synthetic
+TESTF0041,TEST04,rest,,Between-network,,,,Visual,Ventral attention,,ns,-0.012,true,synthetic
+TESTF0042,TEST04,rest,,Between-network,,,,Visual,Subcortical / reward,,ns,0.024,true,synthetic
+TESTF0043,TEST04,rest,,Between-network,,,,Dorsal attention,Visual,,ns,-0.03,true,synthetic
+TESTF0044,TEST04,rest,,Between-network,,,,Visual,Ventral attention,,ns,-0.003,true,synthetic
+TESTF0045,TEST04,rest,,Within-network,,,,Sensorimotor,Sensorimotor,,ns,0.028,false,synthetic
+TESTF0046,TEST04,rest,,Graph metrics,,,,,,System segregation,ns,-0.01,false,synthetic
+TESTF0047,TEST05,rest,,Between-network,,,,Cingulo-opercular,Sensorimotor,,ns,0.029,true,synthetic
+TESTF0048,TEST05,rest,,Between-network,,,,Sensorimotor,Visual,,ns,0.003,false,synthetic
+TESTF0049,TEST05,rest,,Between-network,,,,Sensorimotor,Subcortical / reward,,negative,-0.224,false,synthetic
+TESTF0050,TEST05,rest,,Between-network,,,,Subcortical / reward,Sensorimotor,,ns,-0.014,true,synthetic
+TESTF0051,TEST05,rest,,Between-network,,,,Dorsal attention,Salience,,positive,0.246,true,synthetic
+TESTF0052,TEST05,rest,,Within-network,,,,Salience,Salience,,positive,0.196,true,synthetic
+TESTF0053,TEST05,rest,,Seed-based,,insula,Visual,,,,negative,-0.276,true,synthetic
+TESTF0054,TEST05,rest,,Seed-based,,insula,Default mode,,,,ns,0.021,false,synthetic
+TESTF0055,TEST06,rest,,Between-network,,,,Cingulo-opercular,Sensorimotor,,positive,0.033,true,synthetic
+TESTF0056,TEST06,rest,,Between-network,,,,Ventral attention,Visual,,ns,0.027,true,synthetic
+TESTF0057,TEST06,rest,,Between-network,,,,Frontoparietal,Sensorimotor,,negative,-0.047,true,synthetic
+TESTF0058,TEST06,rest,,Between-network,,,,Frontoparietal,Default mode,,ns,0.027,true,synthetic
+TESTF0059,TEST06,rest,,Between-network,,,,Default mode,Cingulo-opercular,,positive,0.044,false,synthetic
+TESTF0060,TEST06,rest,,Within-network,,,,Sensorimotor,Sensorimotor,,ns,0.016,true,synthetic
+TESTF0061,TEST07,rest,,Between-network,,,,Frontoparietal,Visual,,ns,0.008,false,synthetic
+TESTF0062,TEST07,rest,,Between-network,,,,Cingulo-opercular,Visual,,negative,-0.307,true,synthetic
+TESTF0063,TEST07,rest,,Between-network,,,,Subcortical / reward,Sensorimotor,,negative,-0.398,true,synthetic
+TESTF0064,TEST07,rest,,Between-network,,,,Salience,Frontoparietal,,negative,-0.285,true,synthetic
+TESTF0065,TEST07,rest,,Between-network,,,,Visual,Ventral attention,,positive,0.405,true,synthetic
+TESTF0066,TEST07,rest,,Within-network,,,,Dorsal attention,Dorsal attention,,negative,-0.414,true,synthetic
+TESTF0067,TEST07,rest,,Seed-based,,amygdala,Frontoparietal,,,,ns,-0.001,false,synthetic
+TESTF0068,TEST07,rest,,Seed-based,,amygdala,Salience,,,,ns,0.009,true,synthetic
+TESTF0069,TEST08,rest,,Between-network,,,,Salience,Ventral attention,,positive,0.021,true,synthetic
+TESTF0070,TEST08,rest,,Between-network,,,,Default mode,Dorsal attention,,ns,-0.022,false,synthetic
+TESTF0071,TEST08,rest,,Between-network,,,,Sensorimotor,Frontoparietal,,ns,0.004,true,synthetic
+TESTF0072,TEST08,rest,,Between-network,,,,Sensorimotor,Ventral attention,,negative,-0.023,true,synthetic
+TESTF0073,TEST08,rest,,Within-network,,,,Frontoparietal,Frontoparietal,,ns,-0.026,true,synthetic
+TESTF0074,TEST08,rest,,Seed-based,,amygdala,Dorsal attention,,,,ns,-0.023,false,synthetic
+TESTF0075,TEST08,rest,,Seed-based,,amygdala,Frontoparietal,,,,ns,0.017,true,synthetic
+TESTF0076,TEST09,rest,,Between-network,,,,Frontoparietal,Salience,,ns,0.025,false,synthetic
+TESTF0077,TEST09,rest,,Between-network,,,,Frontoparietal,Default mode,,negative,-0.242,true,synthetic
+TESTF0078,TEST09,rest,,Between-network,,,,Dorsal attention,Sensorimotor,,negative,-0.357,false,synthetic
+TESTF0079,TEST09,rest,,Between-network,,,,Subcortical / reward,Sensorimotor,,negative,-0.329,false,synthetic
+TESTF0080,TEST09,rest,,Between-network,,,,Dorsal attention,Default mode,,negative,-0.439,true,synthetic
+TESTF0081,TEST09,rest,,Within-network,,,,Default mode,Default mode,,ns,0.01,true,synthetic
+TESTF0082,TEST09,rest,,Seed-based,,amygdala,Sensorimotor,,,,ns,-0.019,true,synthetic
+TESTF0083,TEST09,rest,,Seed-based,,amygdala,Subcortical / reward,,,,ns,-0.0,true,synthetic
+TESTF0084,TEST10,task,Working memory (n-back),Activation,rostral middle frontal,,,,,,positive,0.359,false,synthetic
+TESTF0085,TEST10,task,Working memory (n-back),Activation,superior parietal,,,,,,ns,-0.016,true,synthetic
+TESTF0086,TEST10,task,Working memory (n-back),Activation,precuneus,,,,,,ns,0.003,true,synthetic
+TESTF0087,TEST10,task,Working memory (n-back),Activation,caudal middle frontal,,,,,,ns,0.025,true,synthetic
+TESTF0088,TEST11,rest,,Between-network,,,,Sensorimotor,Ventral attention,,positive,0.379,false,synthetic
+TESTF0089,TEST11,rest,,Between-network,,,,Salience,Subcortical / reward,,ns,-0.016,false,synthetic
+TESTF0090,TEST11,rest,,Between-network,,,,Default mode,Ventral attention,,ns,0.012,false,synthetic
+TESTF0091,TEST11,rest,,Between-network,,,,Visual,Cingulo-opercular,,positive,0.161,true,synthetic
+TESTF0092,TEST11,rest,,Between-network,,,,Frontoparietal,Sensorimotor,,positive,0.423,true,synthetic
+TESTF0093,TEST11,rest,,Between-network,,,,Cingulo-opercular,Frontoparietal,,positive,0.441,true,synthetic
+TESTF0094,TEST11,rest,,Within-network,,,,Frontoparietal,Frontoparietal,,ns,0.021,false,synthetic
+TESTF0095,TEST11,rest,,Seed-based,,medial orbitofrontal,Sensorimotor,,,,ns,-0.016,true,synthetic
+TESTF0096,TEST11,rest,,Seed-based,,medial orbitofrontal,Default mode,,,,positive,0.218,false,synthetic
+TESTF0097,TEST12,task,Working memory (n-back),Activation,rostral middle frontal,,,,,,negative,-0.434,true,synthetic
+TESTF0098,TEST12,task,Working memory (n-back),Activation,superior parietal,,,,,,ns,0.011,true,synthetic
+TESTF0099,TEST12,task,Working memory (n-back),Activation,precuneus,,,,,,negative,-0.45,true,synthetic
+TESTF0100,TEST12,task,Working memory (n-back),Activation,caudal middle frontal,,,,,,positive,0.258,true,synthetic
+TESTF0101,TEST12,rest,,Between-network,,,,Visual,Dorsal attention,,negative,-0.41,false,synthetic
+TESTF0102,TEST12,rest,,Between-network,,,,Sensorimotor,Dorsal attention,,ns,-0.016,false,synthetic
+TESTF0103,TEST12,rest,,Within-network,,,,Salience,Salience,,ns,0.007,true,synthetic
+TESTF0104,TEST13,task,Emotion processing,Activation,amygdala,,,,,,ns,0.013,false,synthetic
+TESTF0105,TEST13,task,Emotion processing,Activation,insula,,,,,,ns,0.018,true,synthetic
+TESTF0106,TEST13,task,Emotion processing,Activation,fusiform,,,,,,ns,-0.029,true,synthetic
+TESTF0107,TEST13,task,Emotion processing,Activation,medial orbitofrontal,,,,,,negative,-0.352,true,synthetic
+TESTF0108,TEST13,task,Emotion processing,Activation,hippocampus,,,,,,ns,0.026,true,synthetic
+TESTF0109,TEST13,task,Reward (MID),Activation,accumbens,,,,,,negative,-0.158,true,synthetic
+TESTF0110,TEST13,task,Reward (MID),Activation,caudate,,,,,,ns,-0.017,true,synthetic
+TESTF0111,TEST13,task,Reward (MID),Activation,medial orbitofrontal,,,,,,ns,0.025,true,synthetic
+TESTF0112,TEST13,task,Reward (MID),Activation,rostral anterior cingulate,,,,,,negative,-0.192,true,synthetic
+TESTF0113,TEST13,task,Reward (MID),Activation,insula,,,,,,negative,-0.179,true,synthetic
+TESTF0114,TEST13,task,Reward (MID),Activation,amygdala,,,,,,negative,-0.351,false,synthetic
+TESTF0115,TEST14,rest,,Between-network,,,,Salience,Cingulo-opercular,,ns,-0.018,false,synthetic
+TESTF0116,TEST14,rest,,Between-network,,,,Subcortical / reward,Salience,,ns,0.019,true,synthetic
+TESTF0117,TEST14,rest,,Between-network,,,,Cingulo-opercular,Default mode,,negative,-0.445,true,synthetic
+TESTF0118,TEST14,rest,,Between-network,,,,Cingulo-opercular,Frontoparietal,,ns,-0.028,true,synthetic
+TESTF0119,TEST14,rest,,Within-network,,,,Salience,Salience,,ns,-0.029,true,synthetic
+TESTF0120,TEST14,rest,,Seed-based,,insula,Subcortical / reward,,,,ns,-0.001,false,synthetic
+TESTF0121,TEST14,rest,,Seed-based,,insula,Frontoparietal,,,,ns,-0.023,true,synthetic
+TESTF0122,TEST15,rest,,Between-network,,,,Visual,Sensorimotor,,ns,-0.005,false,synthetic
+TESTF0123,TEST15,rest,,Between-network,,,,Visual,Subcortical / reward,,ns,-0.011,true,synthetic
+TESTF0124,TEST15,rest,,Between-network,,,,Dorsal attention,Ventral attention,,ns,0.011,true,synthetic
+TESTF0125,TEST15,rest,,Within-network,,,,Frontoparietal,Frontoparietal,,ns,-0.024,true,synthetic
+TESTF0126,TEST16,task,"Social media ""like"" paradigm",Activation,accumbens,,,,,,ns,0.021,false,synthetic
+TESTF0127,TEST16,task,"Social media ""like"" paradigm",Activation,medial orbitofrontal,,,,,,ns,0.007,true,synthetic
+TESTF0128,TEST16,task,"Social media ""like"" paradigm",Activation,superior frontal,,,,,,negative,-0.429,true,synthetic
+TESTF0129,TEST16,task,"Social media ""like"" paradigm",Activation,lateral occipital,,,,,,positive,0.361,true,synthetic
+TESTF0130,TEST16,task,"Social media ""like"" paradigm",Activation,precuneus,,,,,,negative,-0.411,true,synthetic
+TESTF0131,TEST17,task,Social feedback,Activation,accumbens,,,,,,ns,0.006,true,synthetic
+TESTF0132,TEST17,task,Social feedback,Activation,medial orbitofrontal,,,,,,negative,-0.216,true,synthetic
+TESTF0133,TEST17,task,Social feedback,Activation,superior frontal,,,,,,negative,-0.434,false,synthetic
+TESTF0134,TEST17,task,Social feedback,Activation,supramarginal,,,,,,positive,0.186,true,synthetic
+TESTF0135,TEST17,task,Social feedback,Activation,amygdala,,,,,,positive,0.31,true,synthetic
+TESTF0136,TEST18,task,Reward (MID),Activation,accumbens,,,,,,positive,0.2,true,synthetic
+TESTF0137,TEST18,task,Reward (MID),Activation,caudate,,,,,,ns,0.024,true,synthetic
+TESTF0138,TEST18,task,Reward (MID),Activation,medial orbitofrontal,,,,,,ns,0.019,false,synthetic
+TESTF0139,TEST18,task,Reward (MID),Activation,rostral anterior cingulate,,,,,,positive,0.194,true,synthetic
+TESTF0140,TEST18,task,Reward (MID),Activation,insula,,,,,,ns,0.009,true,synthetic
+TESTF0141,TEST18,task,Reward (MID),Activation,amygdala,,,,,,ns,-0.0,false,synthetic
+TESTF0142,TEST18,task,Emotion processing,Activation,amygdala,,,,,,ns,-0.003,false,synthetic
+TESTF0143,TEST18,task,Emotion processing,Activation,insula,,,,,,ns,0.008,true,synthetic
+TESTF0144,TEST18,task,Emotion processing,Activation,fusiform,,,,,,ns,0.008,true,synthetic
+TESTF0145,TEST18,task,Emotion processing,Activation,medial orbitofrontal,,,,,,positive,0.283,true,synthetic
+TESTF0146,TEST18,task,Emotion processing,Activation,hippocampus,,,,,,positive,0.302,true,synthetic
+TESTF0147,TEST19,rest,,Between-network,,,,Default mode,Salience,,ns,0.029,true,synthetic
+TESTF0148,TEST19,rest,,Between-network,,,,Cingulo-opercular,Ventral attention,,ns,-0.013,true,synthetic
+TESTF0149,TEST19,rest,,Between-network,,,,Ventral attention,Default mode,,ns,0.009,true,synthetic
+TESTF0150,TEST19,rest,,Within-network,,,,Frontoparietal,Frontoparietal,,ns,-0.007,true,synthetic
+TESTF0151,TEST20,rest,,Between-network,,,,Cingulo-opercular,Salience,,positive,0.38,false,synthetic
+TESTF0152,TEST20,rest,,Between-network,,,,Cingulo-opercular,Frontoparietal,,positive,0.386,true,synthetic
+TESTF0153,TEST20,rest,,Between-network,,,,Subcortical / reward,Default mode,,ns,0.023,true,synthetic
+TESTF0154,TEST20,rest,,Between-network,,,,Visual,Cingulo-opercular,,negative,-0.399,false,synthetic
+TESTF0155,TEST20,rest,,Within-network,,,,Cingulo-opercular,Cingulo-opercular,,ns,-0.027,true,synthetic
+TESTF0156,TEST21,task,Social feedback,Activation,accumbens,,,,,,positive,0.198,true,synthetic
+TESTF0157,TEST21,task,Social feedback,Activation,medial orbitofrontal,,,,,,ns,-0.024,false,synthetic
+TESTF0158,TEST21,task,Social feedback,Activation,superior frontal,,,,,,ns,0.023,false,synthetic
+TESTF0159,TEST21,task,Social feedback,Activation,supramarginal,,,,,,positive,0.269,true,synthetic
+TESTF0160,TEST21,task,Social feedback,Activation,amygdala,,,,,,positive,0.217,true,synthetic
+TESTF0161,TEST21,rest,,Between-network,,,,Cingulo-opercular,Subcortical / reward,,positive,0.425,false,synthetic
+TESTF0162,TEST21,rest,,Between-network,,,,Sensorimotor,Subcortical / reward,,ns,0.024,true,synthetic
+TESTF0163,TEST21,rest,,Between-network,,,,Salience,Cingulo-opercular,,ns,0.014,true,synthetic
+TESTF0164,TEST21,rest,,Between-network,,,,Frontoparietal,Dorsal attention,,positive,0.187,true,synthetic
+TESTF0165,TEST21,rest,,Within-network,,,,Sensorimotor,Sensorimotor,,positive,0.401,true,synthetic
+TESTF0166,TEST22,task,"Social media ""like"" paradigm",Activation,accumbens,,,,,,positive,0.347,true,synthetic
+TESTF0167,TEST22,task,"Social media ""like"" paradigm",Activation,medial orbitofrontal,,,,,,ns,-0.022,true,synthetic
+TESTF0168,TEST22,task,"Social media ""like"" paradigm",Activation,superior frontal,,,,,,negative,-0.343,true,synthetic
+TESTF0169,TEST22,task,"Social media ""like"" paradigm",Activation,lateral occipital,,,,,,ns,-0.001,true,synthetic
+TESTF0170,TEST22,task,"Social media ""like"" paradigm",Activation,precuneus,,,,,,negative,-0.365,true,synthetic
+TESTF0171,TEST23,task,"Social media ""like"" paradigm",Activation,accumbens,,,,,,negative,-0.299,true,synthetic
+TESTF0172,TEST23,task,"Social media ""like"" paradigm",Activation,medial orbitofrontal,,,,,,ns,0.014,true,synthetic
+TESTF0173,TEST23,task,"Social media ""like"" paradigm",Activation,superior frontal,,,,,,ns,0.019,true,synthetic
+TESTF0174,TEST23,task,"Social media ""like"" paradigm",Activation,lateral occipital,,,,,,negative,-0.174,true,synthetic
+TESTF0175,TEST23,task,"Social media ""like"" paradigm",Activation,precuneus,,,,,,ns,-0.004,true,synthetic
+TESTF0176,TEST24,rest,,Between-network,,,,Frontoparietal,Cingulo-opercular,,ns,-0.006,true,synthetic
+TESTF0177,TEST24,rest,,Between-network,,,,Salience,Frontoparietal,,positive,0.206,false,synthetic
+TESTF0178,TEST24,rest,,Between-network,,,,Frontoparietal,Dorsal attention,,ns,0.012,true,synthetic
+TESTF0179,TEST24,rest,,Between-network,,,,Dorsal attention,Sensorimotor,,positive,0.191,true,synthetic
+TESTF0180,TEST24,rest,,Between-network,,,,Sensorimotor,Frontoparietal,,ns,0.028,false,synthetic
+TESTF0181,TEST24,rest,,Within-network,,,,Ventral attention,Ventral attention,,ns,0.003,true,synthetic
+TESTF0182,TEST24,rest,,Seed-based,,amygdala,Cingulo-opercular,,,,ns,-0.023,true,synthetic
+TESTF0183,TEST24,rest,,Seed-based,,amygdala,Ventral attention,,,,positive,0.387,true,synthetic
+TESTF0184,TEST25,task,"Social media ""like"" paradigm",Activation,accumbens,,,,,,ns,0.022,false,synthetic
+TESTF0185,TEST25,task,"Social media ""like"" paradigm",Activation,medial orbitofrontal,,,,,,ns,-0.012,true,synthetic
+TESTF0186,TEST25,task,"Social media ""like"" paradigm",Activation,superior frontal,,,,,,ns,-0.016,false,synthetic
+TESTF0187,TEST25,task,"Social media ""like"" paradigm",Activation,lateral occipital,,,,,,ns,-0.013,true,synthetic
+TESTF0188,TEST25,task,"Social media ""like"" paradigm",Activation,precuneus,,,,,,positive,0.437,true,synthetic

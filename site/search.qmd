@@ -1,0 +1,62 @@
+---
+title: "Search & screening"
+subtitle: "What the map includes, how studies are found, and how many records were screened. Searches are re-run every two weeks."
+---
+
+## In short
+
+The map covers **English-language papers and preprints** that relate **social media use, engagement with AI, smartphone use, general screen time / TV, short video or cyberbullying** to **task or resting-state fMRI** in people **aged 0–30**. Studies are found through PubMed and OpenAlex, screened on title and abstract and then on full text, and every include/exclude decision is made by the review lead. Video games, internet gaming disorder and internet addiction are not included.
+
+## Inclusion criteria
+
+| Criterion | Included | Not included |
+|---|---|---|
+| **Population** | Children, adolescents and young adults aged 0–30. Samples extending past 30 are included if the mean age is 30 or under, or results for 30-and-under are reported separately. Every paper is flagged for whether it includes participants under 18 and whether it is a youth sample (mean age < 18). | Adult samples (mean age over 30) without separate results for younger participants |
+| **Exposure** | Social media; engagement with AI (chatbots, AI agents, believed-AI interaction partners); smartphone use; general screen time and TV; short video; cyberbullying. Measured in daily life (questionnaires, device logging, data donation), presented in the scanner (e.g. "like" paradigms), or manipulated before scanning (acute exposure, restriction). | Video games and internet gaming disorder; internet addiction; AI used only as an analysis method; screens used only to present stimuli |
+| **Imaging** | Task fMRI and resting-state fMRI (BOLD). Multimodal papers contribute their fMRI results only. | Structural MRI, DTI, EEG, fNIRS, MEG, ASL perfusion |
+| **Analysis** | An association between the exposure and an fMRI measure (activation, connectivity, network topology, predictive model), including non-significant results, or the fMRI measure as a moderator of an exposure–outcome link | Papers that report the exposure and the fMRI data without relating them; AI studies without a comparison condition |
+| **Design** | Cross-sectional, longitudinal, experimental, case-control (clinical groups such as problematic smartphone use vs controls) | Case reports, reviews (their reference lists are checked instead) |
+| **Publication** | Peer-reviewed articles and preprints (flagged, updated when published); English | Conference abstracts without a full paper; other languages |
+
+Overlapping samples across papers are expected (several papers from one cohort). They are kept, linked by a shared cohort name, and the site can count *independent cohorts* instead of papers so the same participants are not counted twice.
+
+## How studies are found
+
+Three groups of search terms are combined: **exposure AND fMRI AND population**. There is no date limit. The same search runs every two weeks, and new records go to screening.
+
+- **PubMed** through its API, using title/abstract words plus MeSH terms, limited to English.
+- **OpenAlex** through its API, searching titles and abstracts, limited to English. OpenAlex also covers preprint servers (bioRxiv, PsyArXiv, medRxiv) and journals not indexed in PubMed.
+- Records found in both sources are merged (by DOI, PubMed ID and title).
+
+The fMRI terms are deliberately broad ("functional connectivity" also finds EEG and fNIRS papers); these are removed at screening.
+
+## Screening
+
+1. **Title and abstract.** Claude proposes include / exclude with a one-line reason; the review lead decides every record. For records found only by the AI search terms, an agreed rule was applied: studies of people engaging with AI are kept, studies that use AI only to analyse data are excluded.
+2. **Scope decisions.** Video games / internet gaming disorder (192 papers) and internet addiction (28 papers) passed title/abstract screening but are not included, so the map can focus on social media, AI, smartphones, short video and screen time (final decision, December 2026).
+3. **Full text.** Each remaining paper is read in full before extraction; papers that turn out not to meet the criteria (e.g. fNIRS instead of fMRI) are excluded with a reason.
+
+```{ojs}
+//| echo: false
+prisma = FileAttachment("data/prisma.csv").csv()
+LABEL = ({records_identified_pubmed: "Records found in PubMed", records_identified_openalex: "Records found in OpenAlex", records_after_dedup: "Unique records after de-duplication",
+  records_screened: "Titles / abstracts screened", records_excluded_title_abstract: "Excluded on title / abstract", records_set_aside: "Set aside (scope narrowed)",
+  full_texts_sought: "Full texts in current scope", full_texts_not_retrieved: "Full text not available", full_texts_assessed: "Full texts assessed",
+  full_texts_excluded: "Excluded at full text", papers_included: "Papers included"})
+Inputs.table(prisma.map(r => ({stage: LABEL[r.stage] || r.stage, n: r.n === "" ? null : +r.n, note: r.note})), {layout: "auto", header: {stage: "Stage", n: "Records", note: "Note"}, format: {n: n => n == null ? "…" : n.toLocaleString("en-US")}})
+```
+
+## Registered reports
+
+Registered reports and preregistered studies that meet the criteria but have no results yet are not counted in the map. They are listed here and moved into the results once their findings are published.
+
+```{ojs}
+//| echo: false
+registered = FileAttachment("data/registered_reports.csv").csv()
+registered.length === 0 ? html`<p><i>None at the moment.</i></p>` :
+Inputs.table(registered.map(r => ({study: `${r.authors.split(";")[0]} (${r.year}). ${r.title}`, doi: r.doi, status: r.status})),
+  {layout: "auto", header: {study: "Study", doi: "DOI", status: "Status"},
+   format: {doi: d => d ? html`<a href="https://doi.org/${d}" target="_blank">${d}</a>` : ""}})
+```
+
+{{< include ../search/queries.md >}}

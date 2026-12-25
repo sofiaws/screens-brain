@@ -1,0 +1,46 @@
+{
+ "papers": {
+  "paper_id": "R1861",
+  "authors": "Horowitz-Kraus T, Kenett YN, Link-Sourani D, Ashqar E, Farah R",
+  "year": 2026,
+  "title": "Lower engagement of cognitive control in children on ChatGPT",
+  "doi": "10.1093/cercor/bhag167",
+  "preprint": "false",
+  "sample_id": "R1861-CHILD",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "AI conversation",
+  "media_domains": "AI / chatbots",
+  "exposure_construct": "AI / chatbot use",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "",
+  "platforms": "ChatGPT",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Head motion",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Methods",
+  "extractor_notes": "NO ELIGIBLE FINDINGS: children (6-7 y, n = 15) and adults (mean 38 y, n = 16) all held a 5-min spoken co-creative dialogue with ChatGPT in the scanner; there is no non-AI control condition (stated by the authors) and no measure of AI use, so no exposure-brain association is tested. Reported effects are children vs adults (adults: stronger within-FP, salience, DAN and many between-network couplings; FP-salience and FP-DAN survive FDR) and creativity moderation. Adult group outside the 0-30 age scope. Flag for Sofia: exclude, or code the age contrast under a separate 'AI paradigm descriptives' category. Manuscript contains unfilled placeholders ('[insert actual channel(s)...]'). New vocab: task_domain 'AI conversation'."
+ },
+ "samples": [
+  {
+   "sample_id": "R1861-CHILD",
+   "cohort": "Technion ChatGPT fMRI study (Horowitz-Kraus)",
+   "wave": "",
+   "country": "Israel",
+   "n": 15,
+   "age_min": 6,
+   "age_max": 7,
+   "age_mean": 6.44,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "11 boys. Adult comparison group (n = 16, mean 38.1 y) not entered as a sample (outside age scope)."
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {},
+ "findings": []
+}

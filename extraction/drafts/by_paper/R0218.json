@@ -1,0 +1,442 @@
+{
+ "papers": {
+  "paper_id": "R0218",
+  "authors": "Horowitz-Kraus T, DiFrancesco M, Greenwood P, Scott E, Vannest J, Hutton J, Dudley J, Altaye M, Farah R",
+  "year": 2021,
+  "title": "Longer Screen Vs. Reading Time is Related to Greater Functional Connections Between the Salience Network and Executive Functions Regions in Children with Reading Difficulties Vs. Typical Readers",
+  "doi": "10.1007/s10578-020-01053-x",
+  "preprint": "false",
+  "sample_id": "R0218-RD; R0218-TR",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "General screen time",
+  "exposure_construct": "Total screen time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Parent report",
+  "instrument_id": "",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "Reading difficulties",
+  "mental_health_measures": "",
+  "source_location": "Methods",
+  "extractor_notes": "Exposure = ratio of weekly screen hours (TV, computer, smart devices incl. games and homework) to paper reading hours (parent report). Salience-network ICA component as seed, seed-to-voxel with the ratio as covariate, in each group and between groups (FWE). Whole-cohort association T(57) = 3.48, FWE p < .05. New vocab: clinical_condition 'Reading difficulties', exposure 'screen/reading ratio'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0218-RD",
+   "cohort": "Cincinnati reading difficulties study",
+   "wave": "",
+   "country": "USA",
+   "n": 29,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 9.77,
+   "clinical_condition": "Reading difficulties",
+   "clinical_criteria": "Standard score <= -1 on at least two reading tests",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: Cincinnati Children's reading difficulties fMRI study (Horowitz-Kraus, 2017-2019). Age SD from Table 1.",
+   "age_sd": "1.357"
+  },
+  {
+   "sample_id": "R0218-TR",
+   "cohort": "Cincinnati reading difficulties study",
+   "wave": "",
+   "country": "USA",
+   "n": 28,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 10.0,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: Cincinnati Children's reading difficulties fMRI study (Horowitz-Kraus, 2017-2019). Age SD from Table 1.",
+   "age_sd": "1.336"
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Seed-based",
+  "seed": "Salience network (ICA component)",
+  "association_type": "Direct",
+  "exposure_label": "Higher screen-to-reading time ratio",
+  "corrected": "TRUE",
+  "correction_method": "FWE"
+ },
+ "findings": [
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "superior frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 18120",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right frontal pole (BA 8); MNI -6,50,40; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "posterior cingulate",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 614",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Cingulate gyrus, posterior division (BA 24); MNI 2,-18,40; tool distance 1.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "superior frontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 318",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right SFG (BA 6); MNI 16,18,58; tool distance 1.7 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "fusiform",
+   "hemisphere": "",
+   "direction": "positive",
+   "effect_reported": "cluster k = 237",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left MTG / fusiform (BA 19); MNI -30,-56,14; tool distance None mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used. No grey matter within 6 mm; mapped from the paper label."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "cerebellum",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 221",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right cerebellum; MNI 36,-52,-38; tool distance 1.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "postcentral",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 220",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left postcentral (BA 2); MNI -54,-26,50; tool distance 2.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "superior frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 141",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left SFG (BA 6); MNI -6,22,62; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "lingual",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 131",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left precuneus (BA 19); MNI -12,-54,2; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "inferior parietal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 1642",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right lateral occipital / angular (BA 39); MNI 36,-60,36; tool distance 4.2 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "thalamus",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 560",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right putamen; MNI 22,-14,6; tool distance 1.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "pallidum",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 465",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left thalamus; MNI -18,-10,-2; tool distance 2.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "rostral middle frontal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 370",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right MFG (BA 46); MNI 56,32,28; tool distance 5.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "middle temporal",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 248",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left MTG (BA 37); MNI -52,-46,-6; tool distance 4.2 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "cuneus",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 216",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left occipital pole (BA 18); MNI -2,-96,10; tool distance 1.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (children with reading difficulties)",
+   "target": "pars triangularis",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 194",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left frontal pole (BA 46); MNI -52,40,12; tool distance 5.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "insula",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 28698",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right and left frontal pole (BA 13); MNI 34,12,-14; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "isthmus cingulate",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 594",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right and left precuneus (BA 30); MNI -8,-56,8; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "superior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 390",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left postcentral (BA 5); MNI -28,-46,68; tool distance 1.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "superior temporal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 356",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right planum temporale / Heschl's (BA 22); MNI 48,-14,-4; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "fusiform",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 296",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left occipital fusiform (BA 19); MNI -50,-68,-14; tool distance 5.2 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "lateral occipital",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_reported": "cluster k = 117",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left occipital pole (BA 18); MNI -14,-100,4; tool distance 1.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "cerebellum",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_reported": "cluster k = 274",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right cerebellum; MNI 46,-62,-46; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "supramarginal",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 1874",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left MTG (BA 40); MNI -44,-32,28; tool distance 2.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "inferior parietal",
+   "hemisphere": "",
+   "direction": "negative",
+   "effect_reported": "cluster k = 1631",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right thalamus and angular gyrus (BA 22); MNI 36,-50,12; tool distance None mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used. No grey matter within 6 mm; mapped from the paper label."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "cerebellum",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 927",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right cerebellum; MNI -2,-78,-26; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "pars triangularis",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 738",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left IFG (BA 46); MNI -52,40,2; tool distance 2.4 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "inferior parietal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 544",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right parietal / precuneus (BA 39); MNI 38,-70,34; tool distance 2.2 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "supramarginal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 488",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left thalamus; MNI 30,-30,42; tool distance 4.1 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "precuneus",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 476",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right parietal / precuneus (BA 7); MNI 10,-62,52; tool distance 1.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "Brain-Stem",
+   "hemisphere": "",
+   "direction": "negative",
+   "effect_reported": "cluster k = 465",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Brain stem; MNI 6,-36,-44; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "caudal middle frontal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 304",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right MFG (BA 6); MNI 30,8,48; tool distance 2.2 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "temporal pole",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 180",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left temporal pole; MNI -30,10,-48; tool distance 4.6 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "superior temporal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 172",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right temporal pole (BA 38); MNI 46,26,-30; tool distance 4.5 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "postcentral",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 168",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left precentral (BA 6); MNI -62,-6,38; tool distance 3.7 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "Brain-Stem",
+   "hemisphere": "",
+   "direction": "negative",
+   "effect_reported": "cluster k = 162",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Brain stem; MNI -10,-34,-38; tool distance 1.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "entorhinal",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 162",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right temporal pole / parahippocampal (BA 38); MNI 18,4,-36; tool distance 2.8 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "pars opercularis",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 160",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right IFG (BA 46); MNI 48,18,22; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "cerebellum",
+   "hemisphere": "left",
+   "direction": "negative",
+   "effect_reported": "cluster k = 150",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Left cerebellum; MNI -8,-68,-10; tool distance 1.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio (typical readers)",
+   "target": "cerebellum",
+   "hemisphere": "right",
+   "direction": "negative",
+   "effect_reported": "cluster k = 142",
+   "source_location": "Results, Neuroimaging; Table 3",
+   "extractor_notes": "Paper label: Right cerebellum; MNI 14,-54,-16; tool distance 0.0 mm. Note: several paper labels disagree with the coordinate hemisphere (e.g. 'right frontal pole' at x = -6) - tool label used."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio x group (typical readers > reading difficulties)",
+   "target": "pericalcarine",
+   "hemisphere": "left",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (typical readers vs reading difficulties)",
+   "direction": "positive",
+   "source_location": "Table 3; Figure 2",
+   "extractor_notes": "Left occipital pole / cuneus BA 18: positive ratio-connectivity association stronger in typical readers. MNI -8,-82,14 (tool: pericalcarine, 0.0 mm)."
+  },
+  {
+   "exposure_variable": "Screen / reading time ratio x group (reading difficulties > typical readers)",
+   "target": "superior frontal",
+   "hemisphere": "right",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (reading difficulties vs typical readers)",
+   "direction": "positive",
+   "source_location": "Table 3; Figure 2",
+   "extractor_notes": "Right SFG BA 6: positive association stronger in children with reading difficulties."
+  }
+ ]
+}

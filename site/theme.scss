@@ -1,0 +1,31 @@
+/*-- scss:defaults --*/
+// Type follows prototype/screen-brain-atlas.html; palette: forest/sage green site accent (Sofia 2026-10-26)
+$body-bg: #ffffff;
+$body-color: #17211b;
+$primary: #2f5d46;
+$secondary: #5b675f;
+$link-color: #2f5d46;
+$border-color: #d5ddd4;
+$navbar-bg: #ffffff;
+$navbar-fg: #17211b;
+$navbar-hl: #2f5d46;
+$footer-bg: #ffffff;
+
+$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-weight: 600;
+$border-radius: 10px;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --sbr-bg: #ffffff; --sbr-surface: #ffffff; --sbr-sunk: #e8ede6; --sbr-ink: #17211b; --sbr-muted: #5b675f; --sbr-line: #d5ddd4;
+  --sbr-accent: #2f5d46; --sbr-accent-soft: #e3eee6; --sbr-accent-ink: #ffffff; --sbr-sidebar: rgba(100, 108, 116, 0.07);
+  --sbr-sage: #e8f0e5; --sbr-sage-line: #cfdeca; --sbr-emph: #1f4a33;
+  /* findings: terracotta orange = higher, slate blue = lower, dusty plum = mixed, sage grey = no association (Sofia 2026-10-26) */
+  --sbr-pos: #bf6a36; --sbr-neg: #457392; --sbr-null: #b5bbb2; --sbr-mixed: #7f6189;
+  --sbr-warn-bg: #fff3dc; --sbr-warn-ink: #6f4600; --sbr-ok: #2f8a5f;
+  --sbr-brain: #e4e8e3; --sbr-brain-wall: #c8cfc7;
+}

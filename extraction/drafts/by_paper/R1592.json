@@ -1,0 +1,125 @@
+{
+  "papers": {
+    "paper_id": "R1592",
+    "authors": "Huckins JF, daSilva AW, Wang R, Wang W, Hedlund EL, Murphy EI, Lopez RB, Rogers C, Holtzheimer PE, Kelley WM, Heatherton TF, Wagner DD, Haxby JV, Campbell AT",
+    "year": 2019,
+    "title": "Fusing Mobile Phone Sensing and Brain Imaging to Assess Depression in College Students",
+    "doi": "10.3389/fnins.2019.00248",
+    "preprint": "false",
+    "sample_id": "R1592-C1; R1592-C2",
+    "design": "Cross-sectional",
+    "fmri_types": "Rest",
+    "task_domains": "",
+    "media_domains": "Smartphone",
+    "exposure_construct": "Total screen time",
+    "exposure_measure_type": "Passive sensing",
+    "exposure_measure": "Device logging",
+    "instrument_id": "STUDENTLIFE",
+    "platforms": "Smartphone (iOS / Android)",
+    "study_type": "Real-world use",
+    "analysis_approach": "ROI",
+    "covariates": "",
+    "moderators": "",
+    "mental_health_measures": "Depressive symptoms",
+    "source_location": "Materials and Methods",
+    "extractor_notes": "Dartmouth first-year students (two cohorts); StudentLife app logged phone unlock duration (screen time proxy) over the first term. Subgenual cingulate seed-to-voxel RSFC correlated with unlock duration (exploratory whole brain in Cohort 1; replication masked in Cohort 2). Depression (PHQ) and circadian-similarity analyses not coded. Same Dartmouth StudentLife setting as R0261 and R1766 - possible overlap."
+  },
+  "samples": [
+    {
+      "sample_id": "R1592-C1",
+      "cohort": "Dartmouth StudentLife cohort 1",
+      "wave": "",
+      "country": "USA",
+      "n": 77,
+      "age_min": 18,
+      "age_max": 28,
+      "age_mean": 19.59,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods, Participants; Table 1",
+      "extractor_notes": "Full cohort name: Dartmouth StudentLife-brain cohort 1 (first-year students). Unlock-duration analysis N (Table 1). Age (mean 19.59, SD 1.69, range 18-28) reported for the whole cohort of 151 (Methods, Participants); corrected 2026-12-25 (earlier draft said ages not reported).",
+      "age_sd": 1.69
+    },
+    {
+      "sample_id": "R1592-C2",
+      "cohort": "Dartmouth StudentLife cohort 2",
+      "wave": "",
+      "country": "USA",
+      "n": 89,
+      "age_min": 18,
+      "age_max": 22,
+      "age_mean": 18.25,
+      "clinical_condition": "None (community sample)",
+      "clinical_criteria": "",
+      "source_location": "Methods, Participants; Table 1",
+      "extractor_notes": "Full cohort name: Dartmouth StudentLife-brain cohort 2 (first-year students). Sampling of unlock status 1 min every 10 min. Age (mean 18.25, SD 0.63, range 18-22) reported for the whole cohort of 106 (Methods, Participants); corrected 2026-12-25.",
+      "age_sd": 0.63
+    }
+  ],
+  "measures": [
+    {
+      "instrument_id": "STUDENTLIFE",
+      "name": "StudentLife smartphone sensing app (Dartmouth)",
+      "measure_type": "Passive sensing",
+      "measure": "Device logging",
+      "constructs": "Total screen time",
+      "respondent": "Young adult",
+      "format": "Logs lock/unlock status, GPS, accelerometer, microphone; unlock duration = screen time proxy",
+      "time_frame": "One academic term",
+      "platforms": "Smartphone",
+      "source_location": "R1592 StudentLife",
+      "extractor_notes": ""
+    }
+  ],
+  "finding_defaults": {
+    "fmri_context": "rest",
+    "analysis_level": "Seed-based",
+    "seed": "rostral anterior cingulate",
+    "association_type": "Direct",
+    "exposure_label": "More smartphone screen time (logged unlock duration)",
+    "corrected": "TRUE",
+    "correction_method": "AFNI 3dClustSim ACF"
+  },
+  "findings": [
+    {
+      "target": "caudate",
+      "hemisphere": "left",
+      "exposure_variable": "Mean smartphone unlock duration (passive sensing, Cohort 1)",
+      "direction": "positive",
+      "effect_r": 0.444,
+      "effect_reported": "peak T = 4.29",
+      "source_location": "Results, Passive sensing features; Table 2; Figure 2; Suppl. Figure S2",
+      "extractor_notes": "Target: Caudate (subpeak of a vmPFC cluster, k = 584), MNI -15,21,-9. Seed: subgenual cingulate 4-mm sphere (0,25,-10). AFNI ACF volume-corrected. Peak statistic; df = N-2."
+    },
+    {
+      "target": "accumbens",
+      "hemisphere": "right",
+      "exposure_variable": "Mean smartphone unlock duration (passive sensing, Cohort 1)",
+      "direction": "positive",
+      "effect_r": 0.387,
+      "effect_reported": "peak T = 3.64",
+      "source_location": "Results, Passive sensing features; Table 2; Figure 2; Suppl. Figure S2",
+      "extractor_notes": "Target: Caudate (subpeak), MNI 12,21,-9. Seed: subgenual cingulate 4-mm sphere (0,25,-10). AFNI ACF volume-corrected. Peak statistic; df = N-2. Tool label: accumbens (1.4 mm); paper: caudate."
+    },
+    {
+      "target": "medial orbitofrontal",
+      "hemisphere": "right",
+      "exposure_variable": "Mean smartphone unlock duration (passive sensing, Cohort 1)",
+      "direction": "positive",
+      "effect_r": 0.36,
+      "effect_reported": "peak T = 3.34",
+      "source_location": "Results, Passive sensing features; Table 2; Figure 2; Suppl. Figure S2",
+      "extractor_notes": "Target: Anterior sgCC (subpeak), MNI 6,33,-12. Seed: subgenual cingulate 4-mm sphere (0,25,-10). AFNI ACF volume-corrected. Peak statistic; df = N-2."
+    },
+    {
+      "target": "medial orbitofrontal",
+      "hemisphere": "left",
+      "exposure_variable": "Mean smartphone unlock duration (passive sensing, Cohort 2)",
+      "direction": "positive",
+      "effect_r": 0.301,
+      "effect_reported": "peak T = 2.94",
+      "source_location": "Results, Passive sensing features; Table 2; Figure 2; Suppl. Figure S2",
+      "extractor_notes": "Target: Medial OFC (replication within the Cohort 1 mask, k = 42), MNI -6,51,-18. Seed: subgenual cingulate 4-mm sphere (0,25,-10). AFNI ACF volume-corrected. Peak statistic; df = N-2."
+    }
+  ]
+}

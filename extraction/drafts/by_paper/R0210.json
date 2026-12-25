@@ -1,0 +1,424 @@
+{
+ "papers": {
+  "paper_id": "R0210",
+  "authors": "Nasser NS, Sharifat H, Rashid AA, Hamid SA, Rahim EA, Loh JL, Ching SM, Hoo FK, Ismail SIF, Tyagi R, Mohammad M, Suppiah S",
+  "year": 2020,
+  "title": "Cue-Reactivity Among Young Adults With Problematic Instagram Use in Response to Instagram-Themed Risky Behavior Cues: A Pilot fMRI Study",
+  "doi": "10.3389/fpsyg.2020.556060",
+  "preprint": "false",
+  "sample_id": "R0210-PIGU; R0210-HC",
+  "design": "Case-control",
+  "fmri_types": "Task",
+  "task_domains": "Cue reactivity",
+  "media_domains": "Social media",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "IGAT-mod; SAS-M",
+  "platforms": "Instagram",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
+  "source_location": "Materials and methods",
+  "extractor_notes": "Problematic Instagram users (PIGU) vs controls viewing Instagram-styled cues (risky selfies with many likes, own pleasant photos, neutral grayscale) and pressing Like / Pass. Whole-brain group differences reported only as region lists (coordinates in supplement) - coded per named region; visual cortex shows both higher and lower activation. Very small sample (15 vs 15). Groups differ on depression, anxiety, stress (DASS) and impulsivity; no covariates. New vocab: task_domain 'Cue reactivity'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0210-PIGU",
+   "cohort": "Malaysia Instagram cue study",
+   "wave": "",
+   "country": "Malaysia",
+   "n": 15,
+   "age_min": 21,
+   "age_max": 24,
+   "age_mean": 22.2,
+   "clinical_condition": "Problematic social media use",
+   "clinical_criteria": "IGAT >= 37 + SAS-M >= 98 + modified diagnostic criteria",
+   "source_location": "Results; Table 1",
+   "extractor_notes": "Full cohort name: Universiti Putra Malaysia Instagram cue-reactivity study (Nasser). 10 male. Undergraduates.",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R0210-HC",
+   "cohort": "Malaysia Instagram cue study",
+   "wave": "",
+   "country": "Malaysia",
+   "n": 15,
+   "age_min": 20,
+   "age_max": 23,
+   "age_mean": 21.67,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Table 1",
+   "extractor_notes": "Full cohort name: Universiti Putra Malaysia Instagram cue-reactivity study (Nasser). 8 female.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "IGAT-mod",
+   "name": "Modified Instagram Addiction Test (from short Internet Addiction Test)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Young adult",
+   "format": "12 items, 1-5; 'online' replaced with 'Instagram'; cut-off >= 37",
+   "time_frame": "",
+   "platforms": "Instagram",
+   "source_location": "R0210 Behavioral Test Questionnaires",
+   "extractor_notes": ""
+  },
+  {
+   "instrument_id": "SAS-M",
+   "name": "Smartphone Addiction Scale - Malay version",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Young adult",
+   "format": "33 items, 6-point Likert; cut-off >= 98",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0210 Behavioral Test Questionnaires",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Cue reactivity",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Problematic Instagram use (n = 15) vs controls (n = 15)",
+  "exposure_label": "Problematic Instagram use vs controls",
+  "corrected": "TRUE",
+  "correction_method": "cluster FWE p < .05"
+ },
+ "findings": [
+  {
+   "region": "lateral occipital",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: superior / left middle / left inferior occipital gyrus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "fusiform",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: right fusiform. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lingual",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: right lingual. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left IFG / inferior opercular frontal gyrus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left MFG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "precentral",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left precentral. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "postcentral",
+   "hemisphere": "",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: postcentral gyrus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: right superior parietal lobule. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left inferior parietal lobule. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pericalcarine",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: calcarine cortex. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "cuneus",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: bilateral cuneus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lingual",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left lingual. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "fusiform",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: left fusiform. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence (risky selfie, many likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results, Task-based fMRI; Figure 2; Suppl. Tables 7-8",
+   "extractor_notes": "Paper label: right inferior / middle occipital gyrus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "left",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: left IFG / inferior opercular frontal gyrus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pars triangularis",
+   "hemisphere": "right",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: right IFG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "left",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: left MFG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "left",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: left precuneus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "posterior cingulate",
+   "hemisphere": "",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: cingulate cortex. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "inferior temporal",
+   "hemisphere": "right",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: right ITG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "left",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: SOG / left MOG / left IOG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "right",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: right superior parietal lobule. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pericalcarine",
+   "hemisphere": "bilateral",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: calcarine cortex. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "cuneus",
+   "hemisphere": "right",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: right cuneus. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "right",
+   "task_contrast": "positive-valence (own photos) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results; Figure 1; Suppl. Tables 5-6",
+   "extractor_notes": "Paper label: right MOG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "other: occipital and frontal lobes",
+   "hemisphere": "",
+   "task_contrast": "neutral (grayscale objects, few likes) Instagram cues (block), group comparison",
+   "direction": "positive",
+   "source_location": "Results; Suppl. Tables 3-4",
+   "extractor_notes": "Paper label: predominantly occipital and frontal lobes. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "pericalcarine",
+   "hemisphere": "bilateral",
+   "task_contrast": "neutral (grayscale objects, few likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results; Suppl. Tables 3-4",
+   "extractor_notes": "Paper label: calcarine cortex. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "right",
+   "task_contrast": "neutral (grayscale objects, few likes) Instagram cues (block), group comparison",
+   "direction": "negative",
+   "source_location": "Results; Suppl. Tables 3-4",
+   "extractor_notes": "Paper label: right MOG. Whole-brain flexible factorial, cluster FWE p < .05; coordinates only in supplement."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "group x cue condition interaction",
+   "direction": "ns",
+   "source_location": "Results; Table 3",
+   "extractor_notes": "No significant group x condition interaction at pFWE < .05."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "left",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U, uncorrected p = 0.033",
+   "p_value": 0.033,
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Tables 4-5",
+   "extractor_notes": "Paper ROI: left precuneus (AAL), peak -12 -58 50. Significant only before correction; other ROIs (amygdala, ACC, OFC, dlPFC, mPFC) n.s. after correction."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U, uncorrected p = 0.037",
+   "p_value": 0.037,
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Tables 4-5",
+   "extractor_notes": "Paper ROI: right precuneus (AAL), peak 16 -64 48. Significant only before correction; other ROIs (amygdala, ACC, OFC, dlPFC, mPFC) n.s. after correction."
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U n.s. after Bonferroni",
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Table 5",
+   "extractor_notes": "Paper ROI: amygdala (AAL). Table 4 (voxelwise p < .001 uncorrected) reports larger responses in left dlPFC and left mPFC in PIGU; PSC test n.s."
+  },
+  {
+   "region": "caudal anterior cingulate",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U n.s. after Bonferroni",
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Table 5",
+   "extractor_notes": "Paper ROI: ACC (AAL). Table 4 (voxelwise p < .001 uncorrected) reports larger responses in left dlPFC and left mPFC in PIGU; PSC test n.s."
+  },
+  {
+   "region": "lateral orbitofrontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U n.s. after Bonferroni",
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Table 5",
+   "extractor_notes": "Paper ROI: OFC (AAL). Table 4 (voxelwise p < .001 uncorrected) reports larger responses in left dlPFC and left mPFC in PIGU; PSC test n.s."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U n.s. after Bonferroni",
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Table 5",
+   "extractor_notes": "Paper ROI: dlPFC (AAL). Table 4 (voxelwise p < .001 uncorrected) reports larger responses in left dlPFC and left mPFC in PIGU; PSC test n.s."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "negative-valence cues, mean % signal change in AAL ROI",
+   "direction": "ns",
+   "effect_reported": "Mann-Whitney U n.s. after Bonferroni",
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni (p < .004)",
+   "source_location": "Results; Table 5",
+   "extractor_notes": "Paper ROI: mPFC (AAL). Table 4 (voxelwise p < .001 uncorrected) reports larger responses in left dlPFC and left mPFC in PIGU; PSC test n.s."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "right",
+   "task_contrast": "negative-valence cues, % signal change",
+   "exposure_variable": "Modified Instagram Addiction Test (IGAT) score, within PIGU group",
+   "exposure_label": "More problematic Instagram use (IGAT score)",
+   "direction": "negative",
+   "effect_r": -0.777,
+   "effect_reported": "Spearman rho = -.777, p < .004",
+   "p_value": 0.004,
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni",
+   "source_location": "Results; Suppl. Tables 9-10",
+   "extractor_notes": "Paper ROI: right mPFC (AAL). Within the PIGU group (n = 15); n.s. in controls."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+---
+title: "Measures"
+subtitle: "Library of the instruments used to measure social media use, AI use and screen time in the included studies: questionnaires, passive sensing, and fMRI tasks / experimental paradigms."
+---
+
+```{ojs}
+//| echo: false
+import {esc} from "./js/atlas.js"
+measures = FileAttachment("data/measures.csv").csv()
+papers = FileAttachment("data/papers.csv").csv()
+SECTIONS = [
+  {type: "Questionnaire", title: "Questionnaires", blurb: "Self-, parent- or momentary reports of how much or how people use screens, social media or AI."},
+  {type: "Passive sensing", title: "Passive sensing", blurb: "Use recorded by the device itself (screen-time logs, tracking apps) or donated by participants (platform data downloads)."},
+  {type: "Experimental", title: "fMRI tasks and experimental paradigms", blurb: "Social media, AI or screen exposure presented in the scanner (e.g. simulated Instagram feeds with likes) or manipulated before scanning."}
+]
+viewof q = Inputs.text({placeholder: "Search instruments (name, construct, platform…)", width: 360})
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!measures.length) return html`<div class="sbr-empty">Instruments are added as papers are coded.</div>`;
+  const usedIn = id => papers.filter(p => p.instrument_id.split(";").map(x => x.trim()).includes(id));
+  const cite = p => `${esc(p.authors.split(",")[0])}${p.authors.includes(",") ? " et al." : ""} (${p.year})`;
+  const match = m => !q || Object.values(m).join(" ").toLowerCase().includes(q.toLowerCase());
+  const known = new Set(SECTIONS.map(s => s.type));
+  const secs = [...SECTIONS, {type: null, title: "Other", blurb: ""}].map(s => ({...s, list: measures.filter(m => (s.type ? m.measure_type === s.type : !known.has(m.measure_type)) && match(m))})).filter(s => s.list.length);
+  if (!secs.length) return html`<div class="sbr-empty">No instrument matches “${esc(q)}”.</div>`;
+  return html`<nav class="sbr-secnav">${secs.map(s => `<a href="#m-${esc(s.title.replace(/\W+/g, "-"))}">${esc(s.title)} <span class="sbr-muted">${s.list.length}</span></a>`).join("")}</nav>
+  ${secs.map(s => `<section class="sbr-msec" id="m-${esc(s.title.replace(/\W+/g, "-"))}"><h2>${esc(s.title)} <span class="sbr-muted sbr-small">${s.list.length} instrument${s.list.length === 1 ? "" : "s"}</span></h2>
+    ${s.blurb ? `<p class="sbr-muted">${esc(s.blurb)}</p>` : ""}<div class="sbr-grid">${s.list.map(m => {
+      const ps = usedIn(m.instrument_id);
+      return `<div class="sbr-rcard"><div class="sbr-rcard-head"><h3>${esc(m.name)}</h3><span class="sbr-access">${esc(m.measure)}</span></div>
+        <dl><dt>Constructs</dt><dd>${esc(m.constructs.split(";").join(", "))}</dd><dt>Respondent</dt><dd>${esc(m.respondent)}</dd>
+        <dt>Format</dt><dd>${esc(m.format)}</dd><dt>Time frame</dt><dd>${esc(m.time_frame)}</dd>
+        ${m.platforms ? `<dt>Platforms</dt><dd>${esc(m.platforms.split(";").join(", "))}</dd>` : ""}<dt>Used in</dt><dd>${ps.length ? ps.map(cite).join("; ") : "—"}</dd></dl></div>`;
+    }).join("")}</div></section>`).join("")}`;
+}
+```

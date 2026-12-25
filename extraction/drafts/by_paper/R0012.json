@@ -1,0 +1,117 @@
+{
+ "papers": {
+  "paper_id": "R0012",
+  "authors": "Jack DB, Trekels J, Capella J, Maza MT, Lindquist KA, Prinstein MJ, Telzer EH",
+  "year": 2026,
+  "title": "Neural and psychological predictors of digital status-seeking in adolescence",
+  "doi": "10.1111/jora.70240",
+  "preprint": "false",
+  "sample_id": "R0012-TELZER-NC-W2",
+  "design": "Longitudinal",
+  "fmri_types": "Task",
+  "task_domains": "Peer popularity (Classmates task)",
+  "media_domains": "Social media",
+  "exposure_construct": "Digital status-seeking",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "R0012-DSS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "ROI",
+  "covariates": "Sex; Peer popularity",
+  "moderators": "Need for approval",
+  "mental_health_measures": "",
+  "source_location": "Method (Participants, Measures, Classmates fMRI task, fMRI ROIs, Data analysis plan)",
+  "extractor_notes": "fMRI at wave 2 (age ~13) predicts self-reported digital status-seeking on social media 2 years later (wave 4). Brain measure = VS / amygdala response to least vs most popular classmates. Main effects n.s.; effects significant only at high need for approval (NFA) - coded as conditional rows. New vocab: exposure_construct 'Digital status-seeking', covariate 'Peer popularity', moderator 'Need for approval'. SAME COHORT as R0144, R0165, R0116 (Telzer NC middle-school study)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0012-TELZER-NC-W2",
+   "cohort": "North Carolina middle-school cohort",
+   "wave": "Wave 2 (fMRI) and wave 4 (social media survey)",
+   "country": "USA",
+   "n": 95,
+   "age_min": 12,
+   "age_max": 14,
+   "age_mean": 13.04,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Method, Participants",
+   "extractor_notes": "Full cohort name: Telzer lab North Carolina middle-school fMRI cohort. 50.5% female. Ages at fMRI (wave 2); wave 4 ages 14-16 (M = 15.20). Abstract gives M = 13.40; Method text gives 13.04 (used).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R0012-DSS",
+   "name": "Digital status-seeking subscale (adapted from Whiting & Williams 2013)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Digital status-seeking",
+   "respondent": "Child/adolescent",
+   "format": "5 items, 7-point scale (never - always): how often social media is used to get new followers, become trending, get likes etc.",
+   "time_frame": "In general",
+   "platforms": "",
+   "source_location": "R0012 Method, Measures (Digital status-seeking)",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Peer popularity (Classmates task)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "task_contrast": "least popular > most popular classmates",
+  "exposure_label": "More digital status-seeking on social media",
+  "corrected": "FALSE",
+  "correction_method": "none",
+  "hemisphere": "bilateral"
+ },
+ "findings": [
+  {
+   "region": "accumbens",
+   "exposure_variable": "Digital status-seeking (wave 4), bivariate",
+   "direction": "ns",
+   "effect_r": -0.03,
+   "effect_reported": "r = -.03, 95% CI [-.23, .18]",
+   "source_location": "Table 1",
+   "extractor_notes": "Paper ROI: ventral striatum (Harvard-Oxford). Brain at wave 2 predicts exposure at wave 4."
+  },
+  {
+   "region": "amygdala",
+   "exposure_variable": "Digital status-seeking (wave 4), bivariate",
+   "direction": "ns",
+   "effect_r": 0.01,
+   "effect_reported": "r = .01, 95% CI [-.19, .21]",
+   "source_location": "Table 1",
+   "extractor_notes": "Harvard-Oxford ROI. Brain at wave 2 predicts exposure at wave 4."
+  },
+  {
+   "region": "accumbens",
+   "exposure_variable": "Digital status-seeking (wave 4), at high avoidance need for approval (+1 SD)",
+   "direction": "positive",
+   "effect_reported": "simple slope b = 0.74, p = .05; interaction VS x avoidance NFA b = 0.57, t = 2.11",
+   "p_value": 0.05,
+   "source_location": "Table 2; Results, Ventral striatum; Figure 1",
+   "extractor_notes": "Paper ROI: ventral striatum. Adjusted for sex and own popularity. Slopes at mean (b = 0.20, p = .41) and low NFA (b = -0.33, p = .32) n.s.; VS x approach NFA n.s."
+  },
+  {
+   "region": "amygdala",
+   "exposure_variable": "Digital status-seeking (wave 4), at high approach need for approval (+1 SD)",
+   "direction": "positive",
+   "effect_reported": "simple slope b = 0.60, p = .02; interaction b = 0.39, t = 2.23",
+   "p_value": 0.02,
+   "source_location": "Table 3; Results, Amygdala - Approach; Figure 2",
+   "extractor_notes": "Adjusted for sex and own popularity. Slopes at mean (b = 0.22, p = .27) and low NFA n.s."
+  },
+  {
+   "region": "amygdala",
+   "exposure_variable": "Digital status-seeking (wave 4), at high avoidance need for approval (+1 SD)",
+   "direction": "positive",
+   "effect_reported": "simple slope b = 0.66, p = .05; interaction b = 0.46, t = 2.17",
+   "p_value": 0.05,
+   "source_location": "Table 3; Results, Amygdala - Avoidance; Figure 3",
+   "extractor_notes": "Adjusted for sex and own popularity. Slopes at mean and low NFA n.s."
+  }
+ ]
+}

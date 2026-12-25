@@ -1,0 +1,338 @@
+{
+ "papers": {
+  "paper_id": "R0453",
+  "authors": "Davey CG, Allen NB, Harrison BJ, Dwyer DB, Yücel M",
+  "year": 2010,
+  "title": "Being liked activates primary reward and midline self-related brain regions",
+  "doi": "10.1002/hbm.20895",
+  "preprint": "false",
+  "sample_id": "R0453-MELB",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Social feedback",
+  "media_domains": "Social media",
+  "exposure_construct": "Social feedback (likes)",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "R0453-LIKED",
+  "platforms": "",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Methods",
+  "extractor_notes": "'Being liked' paradigm: participants believed peers had rated their photo and saw faces of those who 'liked' them (green background) vs control faces with no response. Framed by the authors in terms of social networking sites but not a social media interface. Whole-brain p < .001 uncorrected, k >= 8. Opposite- vs same-gender likers (right caudal OFC, anterior insula) not coded (not a media feature)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0453-MELB",
+   "cohort": "Melbourne 'being liked' study",
+   "wave": "",
+   "country": "Australia",
+   "n": 19,
+   "age_min": 15,
+   "age_max": 24,
+   "age_mean": 19,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: Melbourne 'being liked' fMRI study (Davey). 12 female; no mental illness (SCID).",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R0453-LIKED",
+   "name": "Being-liked face paradigm (Davey et al. 2010)",
+   "measure_type": "Experimental",
+   "measure": "In-scanner paradigm",
+   "constructs": "Social feedback (likes)",
+   "respondent": "Child/adolescent",
+   "format": "Faces of peers who purportedly liked the participant's photo vs faces with no response; passive viewing",
+   "time_frame": "In scanner",
+   "platforms": "",
+   "source_location": "R0453 Experimental Design",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Social feedback",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Positive feedback (liked) vs control feedback faces, within subjects",
+  "exposure_label": "Being liked vs no feedback",
+  "task_contrast": "positive-feedback > control-feedback faces",
+  "corrected": "FALSE",
+  "correction_method": "p < .001 uncorrected, k >= 8"
+ },
+ "findings": [
+  {
+   "region": "medial orbitofrontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 4.6, k = 519",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Ventromedial prefrontal (BA 10/32); MNI 0,60,-4; tool label medial orbitofrontal (4.2 mm). Peak statistic."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 4.4, k = 173",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Ventromedial prefrontal (BA 10); MNI -4,68,10; tool label superior frontal (1.7 mm). Peak statistic."
+  },
+  {
+   "region": "rostral anterior cingulate",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.78,
+   "effect_reported": "peak Z = 3.4, k = 12",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Pregenual anterior cingulate (BA 24); MNI 8,36,4; tool label rostral anterior cingulate (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "posterior cingulate",
+   "hemisphere": "bilateral",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 5.2, k = 238",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Mid cingulate (BA 23); MNI 2,-10,22; tool label no grey matter within 6 mm (None mm). Peak statistic."
+  },
+  {
+   "region": "posterior cingulate",
+   "hemisphere": "bilateral",
+   "direction": "positive",
+   "effect_r": 0.803,
+   "effect_reported": "peak Z = 3.5, k = 34",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Dorsal posterior cingulate (BA 23); MNI 0,-32,28; tool label corpuscallosum (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "isthmus cingulate",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.757,
+   "effect_reported": "peak Z = 3.3, k = 11",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Retrosplenial posterior cingulate (BA 26/29); MNI -6,-46,14; tool label isthmus cingulate (2.0 mm). Peak statistic."
+  },
+  {
+   "region": "cuneus",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.895,
+   "effect_reported": "peak Z = 3.9, k = 60",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Precuneus / ventral posterior cingulate (BA 31); MNI 2,-66,20; tool label cuneus (2.4 mm). Peak statistic."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.872,
+   "effect_reported": "peak Z = 3.8, k = 92",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L superior frontal (BA 8); MNI -24,42,40; tool label rostral middle frontal (3.2 mm). Peak statistic."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.757,
+   "effect_reported": "peak Z = 3.3, k = 15",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L superior frontal (BA 8); MNI -24,28,48; tool label superior frontal (2.4 mm). Peak statistic."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.78,
+   "effect_reported": "peak Z = 3.4, k = 14",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L superior frontal (BA 9); MNI -22,44,26; tool label rostral middle frontal (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "middle temporal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.895,
+   "effect_reported": "peak Z = 3.9, k = 11",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L inferior temporal (BA 21); MNI -62,-10,-22; tool label middle temporal (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.803,
+   "effect_reported": "peak Z = 3.5, k = 11",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L lateral parietal (BA 39); MNI -42,-60,44; tool label inferior parietal (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "fusiform",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 4.6, k = 235",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L fusiform (BA 18/19); MNI -22,-78,-20; tool label cerebellum (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 5.6, k = 348",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L occipital (BA 17); MNI -18,-100,0; tool label lateral occipital (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.803,
+   "effect_reported": "peak Z = 3.5, k = 12",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R superior frontal (BA 9); MNI 22,60,26; tool label rostral middle frontal (1.4 mm). Peak statistic."
+  },
+  {
+   "region": "insula",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.964,
+   "effect_reported": "peak Z = 4.2, k = 157",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R anterior insula / operculum (BA 13); MNI 38,14,-18; tool label insula (2.8 mm). Peak statistic."
+  },
+  {
+   "region": "middle temporal",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.872,
+   "effect_reported": "peak Z = 3.8, k = 46",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R inferior temporal (BA 20/21); MNI 64,-12,-24; tool label middle temporal (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "pericalcarine",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": "",
+   "effect_reported": "peak Z = 5.0, k = 602",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R occipital / fusiform (BA 17-19); MNI 16,-96,-2; tool label pericalcarine (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "accumbens",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.78,
+   "effect_reported": "peak Z = 3.4, k = 8",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R NAcc; MNI 4,6,-4; tool label accumbens (2.0 mm). Peak statistic."
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "left",
+   "direction": "positive",
+   "effect_r": 0.872,
+   "effect_reported": "peak Z = 3.8, k = 25",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: L amygdala; MNI -24,-10,-24; tool label hippocampus (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.757,
+   "effect_reported": "peak Z = 3.3, k = 13",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: R amygdala; MNI 30,-8,-22; tool label hippocampus (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "ventral diencephalon",
+   "hemisphere": "",
+   "direction": "positive",
+   "effect_r": 0.757,
+   "effect_reported": "peak Z = 3.3, k = 4",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Ventral tegmental area; MNI 0,-20,-18; tool label Brain-Stem (1.0 mm). Peak statistic."
+  },
+  {
+   "region": "cerebellum",
+   "hemisphere": "right",
+   "direction": "positive",
+   "effect_r": 0.78,
+   "effect_reported": "peak Z = 3.4, k = 10",
+   "source_location": "Table I; Figure 3",
+   "extractor_notes": "Paper label: Cerebellum; MNI 26,-48,-24; tool label cerebellum (0.0 mm). Peak statistic."
+  },
+  {
+   "region": "whole-brain (no other clusters)",
+   "direction": "ns",
+   "task_contrast": "control-feedback > positive-feedback faces",
+   "source_location": "Results, Imaging",
+   "extractor_notes": "No activations for the reverse contrast."
+  },
+  {
+   "region": "medial orbitofrontal",
+   "hemisphere": "bilateral",
+   "exposure_variable": "Liked by people the participant rated highly vs lowly",
+   "exposure_label": "Being liked by highly vs lowly regarded peers",
+   "task_contrast": "high-rated > low-rated positive-feedback faces",
+   "direction": "positive",
+   "effect_r": 0.459,
+   "effect_reported": "t(18) = 2.19",
+   "p_value": 0.04,
+   "source_location": "Results, ROI analysis; Figure 5",
+   "extractor_notes": "Functional ROI (vmPFC) from all faces > baseline; uncorrected."
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "left",
+   "exposure_variable": "Liked by people the participant rated highly vs lowly",
+   "exposure_label": "Being liked by highly vs lowly regarded peers",
+   "task_contrast": "high-rated > low-rated positive-feedback faces",
+   "direction": "positive",
+   "effect_r": 0.494,
+   "effect_reported": "t(18) = 2.41",
+   "p_value": 0.03,
+   "source_location": "Results, ROI analysis; Figure 5",
+   "extractor_notes": "Functional ROI (left amygdala) from all faces > baseline; uncorrected."
+  },
+  {
+   "region": "posterior cingulate",
+   "hemisphere": "bilateral",
+   "exposure_variable": "Liked by people the participant rated highly vs lowly",
+   "exposure_label": "Being liked by highly vs lowly regarded peers",
+   "task_contrast": "high-rated > low-rated positive-feedback faces",
+   "direction": "ns",
+   "effect_r": "",
+   "effect_reported": "n.s.",
+   "p_value": "",
+   "source_location": "Results, ROI analysis; Figure 5",
+   "extractor_notes": "Functional ROI (PCC) from all faces > baseline; uncorrected."
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "right",
+   "exposure_variable": "Liked by people the participant rated highly vs lowly",
+   "exposure_label": "Being liked by highly vs lowly regarded peers",
+   "task_contrast": "high-rated > low-rated positive-feedback faces",
+   "direction": "ns",
+   "effect_r": "",
+   "effect_reported": "n.s.",
+   "p_value": "",
+   "source_location": "Results, ROI analysis; Figure 5",
+   "extractor_notes": "Functional ROI (right amygdala) from all faces > baseline; uncorrected."
+  }
+ ]
+}

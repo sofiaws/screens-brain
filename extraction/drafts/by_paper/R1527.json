@@ -1,0 +1,231 @@
+{
+ "papers": {
+  "paper_id": "R1527",
+  "authors": "Áfra E, Janszky J, Perlaki G, Orsi G, Nagy SA, Arató Á, Szente A, Alhour HAM, Kis-Jakab G, Darnai G",
+  "year": 2024,
+  "title": "Altered functional brain networks in problematic smartphone and social media use: resting-state fMRI study",
+  "doi": "10.1007/s11682-023-00825-y",
+  "preprint": "false",
+  "sample_id": "R1527-HU",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Social media; Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "BSMAS; SABAS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Prior mental health",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms; Anxiety symptoms",
+  "source_location": "Methods",
+  "extractor_notes": "Resting state, group ICA (25 components, 19 kept) with dual regression for within-network FC and FSLNets for between-network FC. BDI and trait anxiety as covariates; 9 participants with moderate/severe depression excluded. New vocab: network 'Language'."
+ },
+ "samples": [
+  {
+   "sample_id": "R1527-HU",
+   "cohort": "Hungarian young adults",
+   "wave": "",
+   "country": "Hungary",
+   "n": 59,
+   "age_min": 18,
+   "age_max": 30,
+   "age_mean": 24.69,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: Hungarian young adult resting-state sample (Áfra et al.). 29 male; right-handed; mean age is for the 72 recruited.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "BSMAS",
+   "name": "Bergen Social Media Addiction Scale",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Young adult",
+   "format": "6 items (salience, tolerance, mood modification, withdrawal, conflict, relapse), 5-point scale",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R1527 Questionnaires",
+   "extractor_notes": ""
+  },
+  {
+   "instrument_id": "SABAS",
+   "name": "Smartphone Application-Based Addiction Scale",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Young adult",
+   "format": "6 items, 6-point Likert",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R1527 Questionnaires",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Within-network",
+  "association_type": "Direct",
+  "metric": "Within-component FC (dual regression)",
+  "corrected": "TRUE",
+  "correction_method": "TFCE, FWE p < .05 (5000 permutations)"
+ },
+ "findings": [
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.022",
+   "p_value": 0.022,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 2 lateral visual network; clusters with reduced within-component FC: right lateral occipital cortex (k = 33). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Frontoparietal",
+   "network_b": "Frontoparietal",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.002",
+   "p_value": 0.002,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 7 executive control network; clusters with reduced within-component FC: left MFG / SFG / precentral (k = 462, MNI -26 4 60), right SFG, right insula / frontal operculum, right frontal orbital cortex (2 clusters). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Language",
+   "network_b": "Language",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.027",
+   "p_value": 0.027,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 11 language network; clusters with reduced within-component FC: anterior cingulate / right paracingulate (k = 28). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Sensorimotor",
+   "network_b": "Sensorimotor",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.028",
+   "p_value": 0.028,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 13 sensorimotor network; clusters with reduced within-component FC: posterior cingulate cortex (k = 21, MNI -20 -38 28). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Language",
+   "network_b": "Language",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.017",
+   "p_value": 0.017,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 11 language network; clusters with reduced within-component FC: left precentral / postcentral (MNI -24 -28 62). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "SABAS controlling for BSMAS (joint model)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Frontoparietal",
+   "network_b": "Frontoparietal",
+   "direction": "negative",
+   "effect_reported": "TFCE FWE min p = 0.013",
+   "p_value": 0.013,
+   "source_location": "Results; Table 2; Figure 3",
+   "extractor_notes": "IC 9 left frontoparietal network; clusters with reduced within-component FC: lingual gyrus / posterior cingulate (k = 30, MNI 8 -42 0). Dual regression, voxelwise, BDI and trait anxiety as covariates."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Default mode",
+   "network_b": "Default mode",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "network_a": "Auditory",
+   "network_b": "Auditory",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Default mode",
+   "network_b": "Default mode",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Auditory",
+   "network_b": "Auditory",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Sensorimotor",
+   "network_b": "Sensorimotor",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "network_a": "Frontoparietal",
+   "network_b": "Frontoparietal",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant within-network association for these components (abstract mentions the auditory network, but Table 2 lists none)."
+  },
+  {
+   "exposure_variable": "Bergen Social Media Addiction Scale (BSMAS)",
+   "exposure_label": "More problematic social media use",
+   "analysis_level": "Between-network",
+   "metric": "All 19 x 19 component pairs (FSLNets partial correlation)",
+   "is_summary": "TRUE",
+   "direction": "ns",
+   "source_location": "Results, Between-network connectivity",
+   "extractor_notes": "No significant between-network association (randomise, FWE)."
+  },
+  {
+   "exposure_variable": "Smartphone Application-Based Addiction Scale (SABAS)",
+   "exposure_label": "More problematic smartphone use",
+   "analysis_level": "Between-network",
+   "metric": "All 19 x 19 component pairs (FSLNets partial correlation)",
+   "is_summary": "TRUE",
+   "direction": "ns",
+   "source_location": "Results, Between-network connectivity",
+   "extractor_notes": "No significant between-network association (randomise, FWE)."
+  }
+ ]
+}

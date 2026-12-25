@@ -1,0 +1,91 @@
+---
+title: "Datasets"
+page-layout: full
+subtitle: "Cohorts and samples with fMRI and social media, AI or screen-use data in people aged 0–30: what they measured, how to access them, and which included papers use them."
+---
+
+```{ojs}
+//| echo: false
+import {esc, fmtN, filterPanel} from "./js/atlas.js"
+datasets = FileAttachment("data/datasets.csv").csv()
+papers = FileAttachment("data/papers.csv").csv()
+samples = FileAttachment("data/samples.csv").csv()
+ACCESS = ({open: "Open download", application: "Application required", contact: "Contact the study authors"})
+```
+
+```{ojs}
+//| echo: false
+rows = {
+  // curated datasets (datasets.csv) plus every other cohort in the included papers, as one list with the same fields
+  const split = s => (s || "").split(";").map(x => x.trim()).filter(Boolean);
+  const uniq = xs => [...new Set(xs.filter(Boolean))];
+  const cohortOf = new Map(samples.map(s => [s.sample_id, s.cohort]));
+  const m = new Map();
+  for (const s of samples) {
+    if (!m.has(s.cohort)) m.set(s.cohort, {samples: [], papers: new Map()});
+    m.get(s.cohort).samples.push(s);
+  }
+  for (const p of papers) for (const id of split(p.sample_id)) { const c = m.get(cohortOf.get(id)); if (c) c.papers.set(p.paper_id, p); }
+  const assess = t => /^experimental/i.test(t) ? "Experimental / in-scanner" : /^passive/i.test(t) ? "Passive sensing" : /^questionnaire/i.test(t) ? "Questionnaire" : "Other";
+  const curated = datasets.map(d => {
+    const c = m.get(d.cohort);
+    return {name: d.name, cohort: d.cohort, access: d.access_type, n: +d.n || 0, countries: split(d.country.replace(/,/g, ";")), sampleType: d.sample_type, longitudinal: d.longitudinal || "No",
+      assessment: uniq(split(d.assessment).map(assess)), papers: c ? [...c.papers.values()].sort((a, b) => a.year - b.year) : [],
+      fields: [["Sample", d.sample], ["Ages / waves", d.ages_waves], ["Media measures", d.social_media_measures], ["fMRI", d.fmri], ["How to access", d.how_to_access]]};
+  });
+  const done = new Set(datasets.map(d => d.cohort));
+  const derived = [...m].filter(([c]) => !done.has(c)).map(([cohort, c]) => {
+    const ps = [...c.papers.values()].sort((a, b) => a.year - b.year), ss = c.samples, num = v => v === "" ? NaN : +v;
+    const lo = Math.min(...ss.map(s => num(s.age_min)).filter(x => !isNaN(x))), hi = Math.max(...ss.map(s => num(s.age_max)).filter(x => !isNaN(x)));
+    const clinical = uniq(ss.flatMap(s => split(s.clinical_condition)).filter(x => !/^none/i.test(x)));
+    const waves = uniq(ss.map(s => s.wave));
+    return {name: cohort, cohort, access: "contact", n: Math.max(...ss.map(s => +s.n || 0)), countries: uniq(ss.map(s => s.country)), sampleType: clinical.length ? "Clinical sample" : "Community sample",
+      longitudinal: ps.some(p => p.design === "Longitudinal") ? "Yes" : "No", assessment: uniq(ps.map(p => assess(p.exposure_measure_type))), papers: ps,
+      fields: [["Sample", `Largest N = ${fmtN(Math.max(...ss.map(s => +s.n || 0)))}${clinical.length ? `; includes ${clinical.join(", ")}` : ""}`],
+        ["Ages / waves", `${isFinite(lo) ? `${lo}–${hi} years` : uniq(ss.filter(s => s.age_mean !== "").map(s => `mean age ${s.age_mean}${s.age_sd ? ` (SD ${s.age_sd})` : ""}`)).join("; ") || "Ages not reported"}${waves.length ? `; ${waves.join("; ")}` : ""}`],
+        ["Media measures", uniq(ps.map(p => `${p.exposure_construct} (${p.exposure_measure.toLowerCase()})`)).join("; ")],
+        ["fMRI", uniq(ps.flatMap(p => split(p.fmri_types).map(t => t === "Task" ? `Task: ${split(p.task_domains).join(", ")}` : "Resting state"))).join("; ")],
+        ["How to access", "Contact the study authors"]]};
+  });
+  // largest first (whole-cohort size for the curated entries, largest analysed sample otherwise)
+  return [...curated, ...derived].sort((a, b) => b.n - a.n);
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+opts = k => [...new Set(rows.flatMap(r => [].concat(r[k])))].sort()
+```
+
+::: {.sbr-res-layout}
+
+```{ojs}
+//| echo: false
+viewof F = filterPanel([
+  {key: "country", label: "Country", options: opts("countries")},
+  {key: "sample", label: "Sample", options: opts("sampleType")},
+  {key: "long", label: "Design", options: ["Longitudinal", "Single time point"]},
+  {key: "assess", label: "Media assessment", options: opts("assessment")},
+  {key: "access", label: "Access", options: [...new Set(rows.map(r => ACCESS[r.access] || r.access))]}
+], {placeholder: "Search datasets"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const cite = p => `${esc(p.authors.split(",")[0])}${p.authors.includes(",") ? " et al." : ""} (${p.year})${p.doi ? ` <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}`;
+  const list = rows.filter(r => r.countries.some(c => F.country.includes(c)) && F.sample.includes(r.sampleType) && F.long.includes(r.longitudinal === "Yes" ? "Longitudinal" : "Single time point") &&
+    r.assessment.some(a => F.assess.includes(a)) && F.access.includes(ACCESS[r.access] || r.access) && (!F.q || JSON.stringify([r.name, r.fields]).toLowerCase().includes(F.q.toLowerCase())));
+  if (!list.length) return html`<div class="sbr-empty">No dataset matches these filters.</div>`;
+  return html`<p class="sbr-muted">${list.length} of ${rows.length} datasets, largest first</p>
+    <div class="sbr-tagkey">Tags: <span class="sbr-tag t-n">Sample size</span><span class="sbr-tag t-cohort">Country</span><span class="sbr-tag t-design">Community / population sample</span><span class="sbr-tag t-clin">Clinical sample</span><span class="sbr-tag t-fmri">Design</span><span class="sbr-tag t-meas">Media assessment</span></div><div class="sbr-grid">${list.map(r => `<div class="sbr-rcard">
+    <div class="sbr-rcard-head"><h3>${esc(r.name)}</h3><span class="sbr-access ${esc(r.access)}">${esc(ACCESS[r.access] || r.access)}</span></div>
+    <div class="sbr-tags"><span class="sbr-tag t-n">N ≈ ${fmtN(r.n)}</span><span class="sbr-tag t-cohort">${esc(r.countries.join(", "))}</span><span class="sbr-tag ${/clinical/i.test(r.sampleType) ? "t-clin" : "t-design"}">${esc(r.sampleType)}</span>
+      <span class="sbr-tag t-fmri">${r.longitudinal === "Yes" ? "Longitudinal" : "Single time point"}</span>${r.assessment.map(a => `<span class="sbr-tag t-meas">${esc(a)}</span>`).join("")}</div>
+    <dl>${r.fields.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+      <dt>Included papers</dt><dd>${r.papers.length ? `${r.papers.length}: ${r.papers.map(cite).join("; ")}` : '<span class="sbr-unused">Not yet used in an included paper</span>'}</dd></dl></div>`).join("")}</div>`;
+}
+```
+
+:::

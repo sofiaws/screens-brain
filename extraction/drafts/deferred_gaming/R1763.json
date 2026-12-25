@@ -1,0 +1,169 @@
+{
+ "papers": {
+  "paper_id": "R1763",
+  "authors": "Hummer TA, Kronenberger WG, Wang Y, Mathews VP",
+  "year": 2017,
+  "title": "Decreased prefrontal activity during a cognitive inhibition task following violent video game play: A multi-week randomized trial",
+  "doi": "",
+  "preprint": "false",
+  "sample_id": "R1763-INDIANA",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "Inhibitory control (Go/No-Go)",
+  "media_domains": "Video games",
+  "exposure_construct": "Gaming time",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "Assigned exposure (randomised)",
+  "instrument_id": "",
+  "platforms": "Call of Duty 4 (PC)",
+  "study_type": "Acute exposure experiment",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Method (Participants; Procedure; Data Analysis; fMRI Analysis)",
+  "extractor_notes": "Randomised to control (no games), 1 week violent game (VG1), 2 weeks (VG2), or 1 week game + 1 week Cogmed (T); ~1-1.5 h/day at home, logged. Scans at baseline, +1 week, +2 weeks. Contrast correct No-go > correct Go. Talairach coordinates (converted for atlas labels). Exposure contrast is violent game play vs NO game play (cannot separate violence from gaming per se). New vocab: exposure_measure 'Assigned exposure (randomised)' (Experimental group); DOI missing in screening sheet - add."
+ },
+ "samples": [
+  {
+   "sample_id": "R1763-INDIANA",
+   "cohort": "R1763-INDIANA",
+   "wave": "",
+   "country": "USA",
+   "n": 49,
+   "age_min": 18,
+   "age_max": 29,
+   "age_mean": "",
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Method, Participants; Results (exclusions)",
+   "extractor_notes": "73 men randomised, 24 excluded (incomplete scans, insufficient play, motion), 49 analysed. Low prior gaming (<=5 h/week, <=2 h violent). Mean age in Table 1 (not extracted). Indiana University (authors' affiliation; verify)."
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Inhibitory control (Go/No-Go)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "task_contrast": "correct No-go > correct Go"
+ },
+ "findings": [
+  {
+   "region": "cerebellum",
+   "hemisphere": "R",
+   "exposure_variable": "1 week violent game play vs control (change from baseline)",
+   "direction": "negative",
+   "effect_reported": "peak t = 4.77, 182 voxels (Control > VG)",
+   "corrected": "TRUE",
+   "correction_method": "Monte Carlo cluster correction p<.05 (voxel p<.01, k>=162)",
+   "source_location": "Table 3; Results, One Week of Game Play; Figure 4",
+   "extractor_notes": "Talairach (25, -65, -38). Inhibition-related activity increased in controls and decreased in the game group."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "bilateral",
+   "exposure_variable": "1 week violent game play vs control (change from baseline)",
+   "direction": "negative",
+   "effect_r": -0.286,
+   "effect_reported": "group x session F(1,47) = 4.195, p = .046",
+   "p_value": 0.046,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI",
+   "source_location": "Results, One Week of Game Play; Figure 3",
+   "extractor_notes": "Bilateral inferior prefrontal ROIs (10-mm spheres at Talairach (34,22,0) and (-30,14,0) from Swick 2011 meta-analysis). DK label approximate (inferior frontal gyrus / anterior insula border). r signed negative (game group decrease relative to controls)."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "R",
+   "exposure_variable": "1 week violent game play vs control (change from baseline)",
+   "direction": "ns",
+   "effect_reported": "F(1,47) = 4.026, p = .051, d = 0.64",
+   "p_value": 0.051,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI, post hoc",
+   "source_location": "Results, One Week of Game Play",
+   "extractor_notes": "Trend in the same direction (decrease)."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "L",
+   "exposure_variable": "1 week violent game play vs control (change from baseline)",
+   "direction": "ns",
+   "effect_reported": "F(1,47) = 3.395, p = .072, d = 0.54",
+   "p_value": 0.072,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI, post hoc",
+   "source_location": "Results, One Week of Game Play",
+   "extractor_notes": "Trend in the same direction (decrease)."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "exposure_variable": "Group x time, all four groups (3 scans)",
+   "direction": "ns",
+   "corrected": "TRUE",
+   "correction_method": "Monte Carlo cluster correction p<.05",
+   "source_location": "Results, Two Weeks of Game Play",
+   "extractor_notes": "Omnibus 3 x 4 ANOVA: no significant interaction."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "L",
+   "exposure_variable": "2 weeks violent game play (VG2) vs control (change from baseline)",
+   "direction": "negative",
+   "effect_reported": "peak t = 3.13, 194 voxels (Control > VG2)",
+   "corrected": "TRUE",
+   "correction_method": "Monte Carlo cluster correction p<.05 (focused C vs VG2 analysis)",
+   "source_location": "Table 3; Results, Two Weeks of Game Play",
+   "extractor_notes": "Talairach (-43, 41, 22), BA 10/46; atlas label at 4.6 mm."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "R",
+   "exposure_variable": "2 weeks violent game play (VG2) vs control (change from baseline)",
+   "direction": "negative",
+   "effect_reported": "peak t = 4.51, 177 voxels (Control > VG2)",
+   "corrected": "TRUE",
+   "correction_method": "Monte Carlo cluster correction p<.05 (focused C vs VG2 analysis)",
+   "source_location": "Table 3; Results, Two Weeks of Game Play",
+   "extractor_notes": "Talairach (27, 41, 36), BA 9."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "bilateral",
+   "exposure_variable": "Group x session across all groups (3 scans)",
+   "direction": "negative",
+   "effect_reported": "F(6,90) = 2.23, p = .047",
+   "p_value": 0.047,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI",
+   "source_location": "Results, Two Weeks of Game Play; Figure 4",
+   "extractor_notes": "Driven by decrease in VG2. Direction coded for the VG2 contrast."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "R",
+   "exposure_variable": "2 weeks violent game play (VG2) vs control, change from scan 1",
+   "direction": "negative",
+   "effect_reported": "t = 2.55, p = .02, d = 1.0",
+   "p_value": 0.02,
+   "effect_r": -0.447,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI, post hoc",
+   "source_location": "Results, Two Weeks of Game Play",
+   "extractor_notes": "r from Cohen's d (0.447). r signed negative (game group decrease relative to controls)."
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "L",
+   "exposure_variable": "2 weeks violent game play (VG2) vs control, change from scan 1",
+   "direction": "ns",
+   "effect_reported": "t = 1.04, p = .31, d = 0.42",
+   "p_value": 0.31,
+   "corrected": "FALSE",
+   "correction_method": "a priori ROI, post hoc",
+   "source_location": "Results, Two Weeks of Game Play",
+   "extractor_notes": ""
+  }
+ ]
+}

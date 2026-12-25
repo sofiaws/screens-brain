@@ -1,0 +1,385 @@
+{
+ "papers": {
+  "paper_id": "R0165",
+  "authors": "Maza MT, Fox KA, Kwon SJ, Flannery JE, Lindquist KA, Prinstein MJ, Telzer EH",
+  "year": 2023,
+  "title": "Association of Habitual Checking Behaviors on Social Media With Longitudinal Functional Brain Development",
+  "doi": "10.1001/jamapediatrics.2022.4924",
+  "preprint": "false",
+  "sample_id": "R0165-TELZER-NC",
+  "design": "Longitudinal",
+  "fmri_types": "Task",
+  "task_domains": "Social reward (SID)",
+  "media_domains": "Social media",
+  "exposure_construct": "Checking behaviour",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "R0165-CHECK",
+  "platforms": "Facebook; Instagram; Snapchat",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "Age",
+  "mental_health_measures": "",
+  "source_location": "Methods (Participants; Self-reported Social Media Use; Social Incentive Delay Task; Longitudinal Whole-Brain Analyses)",
+  "extractor_notes": "Exposure measured at wave 1 only; fMRI at 3 annual waves (ages ~12-15). No group-level covariates reported in main text (6 motion parameters at first level). 'Age' coded as moderator because the test is age x checking. Task domain 'Social reward (SID)' is new vocabulary (Social Incentive Delay). Same school-based cohort as R0144 (Maza 2024) and likely R0141, R0012. Table coordinates are inconsistent with several labels (e.g. 'DLPFC' 42,-42,28 falls >6 mm from grey matter / parietal; 'globus pallidus' 34,2,66 is outside subcortex); article has a published correction (JAMA Pediatr 2023;177(4):440) not checked. Region coded from the paper's anatomical label, not the coordinate."
+ },
+ "samples": [
+  {
+   "sample_id": "R0165-TELZER-NC",
+   "cohort": "North Carolina middle-school cohort",
+   "wave": "Waves 1-3",
+   "country": "USA",
+   "n": 169,
+   "age_min": 11.93,
+   "age_max": 16.3,
+   "age_mean": 12.89,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Abstract Results; Results para 1",
+   "extractor_notes": "Full cohort name: Telzer lab North Carolina middle-school fMRI cohort. Recruited 178 from a school study of 873; 169 analysed (136/131/124 at waves 1-3). Age range 11.93-14.52 at entry; up to 16.3 at wave 3. Mean age at baseline. 53.8% female.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R0165-CHECK",
+   "name": "Social media checking frequency items (Facebook, Instagram, Snapchat)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Checking behaviour",
+   "respondent": "Child/adolescent",
+   "format": "3 items (one per platform), 'how many times per day', 8 categories (<1 to >20/day) recoded to times/day and summed (0-54)",
+   "time_frame": "Typical day",
+   "platforms": "Facebook; Instagram; Snapchat",
+   "source_location": "Methods, Self-reported Social Media Use",
+   "extractor_notes": "Study-specific items."
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Social reward (SID)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "task_contrast": "social anticipation (reward and punishment) > neutral anticipation",
+  "corrected": "TRUE",
+  "correction_method": "cluster-level FWE p<.05 (3dClustSim, voxel p<.001, k>=80)"
+ },
+ "findings": [
+  {
+   "region": "insula",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 46.1 (labelled 't' in Table), cluster 2038 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Posterior insula (34, 6, -4). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "L",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 46.1 (labelled 't' in Table), cluster 2038 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Left amygdala (-26, -2, -12). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "accumbens",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 46.1 (labelled 't' in Table), cluster 2038 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Ventral striatum (-24, 14, -4). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "lateral orbitofrontal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 38.3 (labelled 't' in Table), cluster 1027 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Orbitofrontal cortex (-20, -8, -18). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "R",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 38.3 (labelled 't' in Table), cluster 1027 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Right amygdala (22, 4, -18). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "cerebellum",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 30.3 (labelled 't' in Table), cluster 736 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Cerebellum (0, 80, -32). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "thalamus",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 35.3 (labelled 't' in Table), cluster 640 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Thalamus (12, 26, 0). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "pars opercularis",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 31.8 (labelled 't' in Table), cluster 606 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Frontal operculum (-56, -14, -8). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "insula",
+   "hemisphere": "R",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 31.8 (labelled 't' in Table), cluster 606 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Anterior insula (36, 22, -4). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "caudal anterior cingulate",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 41.4 (labelled 't' in Table), cluster 534 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Middle cingulate cortex (-18, 38, 38). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "L",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "positive",
+   "effect_reported": "3dLMEr cluster statistic 44.1 (labelled 't' in Table), cluster 501 voxels",
+   "source_location": "Table; Results para 2; Figures 1-4, Results para 4",
+   "extractor_notes": "Paper label: Dorsolateral prefrontal cortex (42, -42, 28). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction from post hoc growth models of the extracted cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "pallidum",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 27.1 (labelled 't' in Table), cluster 456 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Globus pallidus (34, 2, 66). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "inferior temporal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 45.9 (labelled 't' in Table), cluster 374 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Inferior temporal gyrus (-58, 38, -22). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "postcentral",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 31.1 (labelled 't' in Table), cluster 369 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Postcentral gyrus (54, 16, 28). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "hippocampus",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 26 (labelled 't' in Table), cluster 235 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Hippocampus (-32, 8, -32). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "postcentral",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 26.5 (labelled 't' in Table), cluster 179 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Somatosensory area (-60, 8, 38). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "superior temporal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 26.3 (labelled 't' in Table), cluster 177 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Superior temporal gyrus (60, 32, 12). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "supramarginal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 25.3 (labelled 't' in Table), cluster 153 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Supramarginal gyrus (44, 36, 28). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "cerebellum",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 26.8 (labelled 't' in Table), cluster 143 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Cerebellar vermis (-4, 50, -6). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 19.1 (labelled 't' in Table), cluster 116 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Intraparietal sulcus (-22, 88, 16). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 20.7 (labelled 't' in Table), cluster 114 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Supplementary motor area (-8, -4, 44). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 27.5 (labelled 't' in Table), cluster 106 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Inferior parietal lobule (-52, 42, 56). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "cuneus",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 23.4 (labelled 't' in Table), cluster 102 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Cuneus (12, 86, 34). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "supramarginal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 23.9 (labelled 't' in Table), cluster 102 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Anterior inferior parietal lobule (-50, 34, 38). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "",
+   "exposure_variable": "Social media checking score (0-54/day) x age (longitudinal slope)",
+   "direction": "unclear",
+   "effect_reported": "3dLMEr cluster statistic 20.5 (labelled 't' in Table), cluster 91 voxels",
+   "source_location": "Table; Results para 2",
+   "extractor_notes": "Paper label: Intraparietal sulcus (-38, 58, 50). Age x checking interaction; positive = higher checking -> increasing activation across ages 12-15. Direction not reported for this cluster.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "L",
+   "exposure_variable": "Habitual (>15 checks/day, n=56) vs nonhabitual (0, n=79) checking: activation at age 12 (intercept)",
+   "direction": "negative",
+   "effect_reported": "β = -0.22, 95% CI -0.33 to -0.11",
+   "corrected": "FALSE",
+   "correction_method": "post hoc on clusters from corrected whole-brain test",
+   "source_location": "Results para 4; Figure 1B; Abstract",
+   "extractor_notes": "Paper label: Left amygdala / posterior insula / ventral striatum cluster. Post hoc conditional growth model on extracted cluster estimates; regions selected because significant in the interaction (circular selection).",
+   "exposure_label": "Habitual vs non-habitual social media checking (at age 12)"
+  },
+  {
+   "region": "amygdala",
+   "hemisphere": "R",
+   "exposure_variable": "Habitual (>15 checks/day, n=56) vs nonhabitual (0, n=79) checking: activation at age 12 (intercept)",
+   "direction": "negative",
+   "effect_reported": "β = -0.19, 95% CI -0.30 to -0.08",
+   "corrected": "FALSE",
+   "correction_method": "post hoc on clusters from corrected whole-brain test",
+   "source_location": "Results para 4; Figure 2B; Abstract",
+   "extractor_notes": "Paper label: Right amygdala. Post hoc conditional growth model on extracted cluster estimates; regions selected because significant in the interaction (circular selection).",
+   "exposure_label": "Habitual vs non-habitual social media checking (at age 12)"
+  },
+  {
+   "region": "insula",
+   "hemisphere": "R",
+   "exposure_variable": "Habitual (>15 checks/day, n=56) vs nonhabitual (0, n=79) checking: activation at age 12 (intercept)",
+   "direction": "negative",
+   "effect_reported": "β = -0.23, 95% CI -0.37 to -0.09",
+   "corrected": "FALSE",
+   "correction_method": "post hoc on clusters from corrected whole-brain test",
+   "source_location": "Results para 4; Figure 3B; Abstract",
+   "extractor_notes": "Paper label: Right anterior insula. Post hoc conditional growth model on extracted cluster estimates; regions selected because significant in the interaction (circular selection).",
+   "exposure_label": "Habitual vs non-habitual social media checking (at age 12)"
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "L",
+   "exposure_variable": "Habitual (>15 checks/day, n=56) vs nonhabitual (0, n=79) checking: activation at age 12 (intercept)",
+   "direction": "negative",
+   "effect_reported": "β = -0.29, 95% CI -0.44 to -0.14",
+   "corrected": "FALSE",
+   "correction_method": "post hoc on clusters from corrected whole-brain test",
+   "source_location": "Results para 4; Figure 4B; Abstract",
+   "extractor_notes": "Paper label: Left DLPFC. Post hoc conditional growth model on extracted cluster estimates; regions selected because significant in the interaction (circular selection).",
+   "exposure_label": "Habitual vs non-habitual social media checking (at age 12)"
+  },
+  {
+   "region": "whole-brain",
+   "exposure_variable": "Age x condition (reward vs punishment) x checking",
+   "direction": "ns",
+   "source_location": "Results para 2",
+   "extractor_notes": "3-way interaction not significant; reward and punishment anticipation collapsed.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  },
+  {
+   "region": "whole-brain",
+   "exposure_variable": "Age x checking during receipt of social feedback",
+   "direction": "unclear",
+   "task_contrast": "social feedback receipt",
+   "source_location": "Results para 2; eTable (Supplement, not available)",
+   "extractor_notes": "'Significant 2-way interactions ... in similar brain regions when receiving social feedback' - details only in supplement eTable; needs supplement to code per region.",
+   "exposure_label": "More social media checking (change from age 12 to 15)"
+  }
+ ]
+}

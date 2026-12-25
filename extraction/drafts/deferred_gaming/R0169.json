@@ -1,0 +1,248 @@
+{
+ "papers": {
+  "paper_id": "R0169",
+  "authors": "Chaarani B, Ortigara J, Yuan D, Loso H, Potter A, Garavan HP",
+  "year": 2022,
+  "title": "Association of Video Gaming With Cognitive Performance Among Children",
+  "doi": "10.1001/jamanetworkopen.2022.35721",
+  "preprint": "false",
+  "sample_id": "R0169-ABCD-Y0",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Inhibitory control (SST); Working memory (n-back)",
+  "media_domains": "Video games",
+  "exposure_construct": "Gaming time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "ABCD-YSTS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Age; Sex; Site / scanner; Race / ethnicity; IQ; Puberty; SES",
+  "moderators": "Sex",
+  "mental_health_measures": "Internalizing; Externalizing; ADHD symptoms",
+  "source_location": "Methods (Screen Time Survey; Statistical Analysis; Structural Equation Modeling)",
+  "extractor_notes": "Extreme-group design: video gamers >=21 h/week vs non-gamers 0 h/week (not a continuous association). Vertex-wise cortical analysis only (no subcortex). Sibling status handled with exchangeability blocks. SEM: gaming -> BOLD direct effect stayed significant with video watching and CBCL problem scores as covariates (not coded as separate findings). 'Sex' coded as moderator: patterns 'similar' in boys and girls analysed separately (no formal test). New vocabulary: exposure_construct 'Gaming time'; covariates 'Race / ethnicity', 'IQ'. Text version read is the corrected article (mentions additional analyses in 2023)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0169-ABCD-Y0",
+   "cohort": "ABCD",
+   "wave": "Baseline",
+   "country": "USA",
+   "n": 2217,
+   "age_min": 9,
+   "age_max": 10,
+   "age_mean": 9.91,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Abstract; Results, Demographic Characteristics; Table 1",
+   "extractor_notes": "N per task: SST 1807 (1128 non-gamers, 679 gamers); n-back 2078 (1278 non-gamers, 800 gamers). 63.1% female overall (gamers mostly male). ABCD 2.0.1 release."
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "ABCD-YSTS",
+   "name": "ABCD Youth Screen Time Survey",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Gaming time; Total screen time; Social media time",
+   "respondent": "Child/adolescent",
+   "format": "Time per typical weekday and weekend day for 6 activities (TV/movies, videos, video games, texting, social networking, video chat): none, <30 min, 30 min, 1, 2, 3, 4+ h",
+   "time_frame": "Typical weekday and weekend day",
+   "platforms": "",
+   "source_location": "R0169 Methods, Screen Time Survey",
+   "extractor_notes": "Weekly gaming = weekday h x 5 + weekend h x 2."
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Video gamers (>=21 h/week) vs non-gamers (0 h/week)",
+  "corrected": "TRUE",
+  "correction_method": "vertex-wise permutation (PALM), FDR p<.05; n-back clusters also Bonferroni FWE p<.05"
+ },
+ "findings": [
+  {
+   "task_domain": "Inhibitory control (SST)",
+   "task_contrast": "correct stop > correct go",
+   "region": "precuneus",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 126 vertices, peak vertex 8",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: precuneus."
+  },
+  {
+   "task_domain": "Inhibitory control (SST)",
+   "task_contrast": "correct stop > correct go",
+   "region": "precuneus",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 134 vertices, peak vertex 30",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: precuneus."
+  },
+  {
+   "task_domain": "Inhibitory control (SST)",
+   "task_contrast": "incorrect stop > correct go",
+   "region": "whole-cortex (no clusters)",
+   "hemisphere": "",
+   "direction": "ns",
+   "effect_reported": "",
+   "source_location": "Results, Vertexwise Task fMRI Analyses",
+   "extractor_notes": ""
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "posterior cingulate",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 48 vertices, peak vertex 90",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: posterior cingulate gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "posterior cingulate",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 64 vertices, peak vertex 114",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: posterior cingulate gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "precuneus",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 145 vertices, peak vertex 21",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: precuneus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "precuneus",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 124 vertices, peak vertex 6",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: precuneus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "inferior parietal",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 98 vertices, peak vertex 2304",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: inferior parietal gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "inferior parietal",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 73 vertices, peak vertex 2284",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: inferior parietal gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "rostral middle frontal",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 81 vertices, peak vertex 1173",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: middle frontal gyrus. DK has rostral and caudal middle frontal; coded rostral (DLPFC) - check Figure 3."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "rostral middle frontal",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 67 vertices, peak vertex 1125",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: middle frontal gyrus. DK has rostral and caudal middle frontal; coded rostral (DLPFC) - check Figure 3."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "superior frontal",
+   "hemisphere": "L",
+   "direction": "positive",
+   "effect_reported": "cluster 168 vertices, peak vertex 6563",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: superior frontal gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "superior frontal",
+   "hemisphere": "R",
+   "direction": "positive",
+   "effect_reported": "cluster 182 vertices, peak vertex 6488",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: superior frontal gyrus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "lateral occipital",
+   "hemisphere": "L",
+   "direction": "negative",
+   "effect_reported": "cluster 102 vertices, peak vertex 9669",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: lateral occipital."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "lateral occipital",
+   "hemisphere": "R",
+   "direction": "negative",
+   "effect_reported": "cluster 119 vertices, peak vertex 9357",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: lateral occipital."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "pericalcarine",
+   "hemisphere": "L",
+   "direction": "negative",
+   "effect_reported": "cluster 56 vertices, peak vertex 7982",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: calcarine sulcus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "2-back > fixation",
+   "region": "pericalcarine",
+   "hemisphere": "R",
+   "direction": "negative",
+   "effect_reported": "cluster 68 vertices, peak vertex 6992",
+   "source_location": "Table 3; Results, Vertexwise Task fMRI Analyses; Figure 3",
+   "extractor_notes": "Paper label: calcarine sulcus."
+  },
+  {
+   "task_domain": "Working memory (n-back)",
+   "task_contrast": "0-back > fixation",
+   "region": "whole-cortex (no clusters)",
+   "hemisphere": "",
+   "direction": "ns",
+   "effect_reported": "",
+   "source_location": "Results, Vertexwise Task fMRI Analyses",
+   "extractor_notes": ""
+  }
+ ]
+}

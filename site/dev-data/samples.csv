@@ -1,0 +1,25 @@
+sample_id,cohort,wave,country,n,age_min,age_max,age_mean,clinical_condition,clinical_criteria
+TEST-A-W0,Test cohort A,Wave 0,USA,9000,9,10,9.5,None (community sample),
+TEST-A-W1,Test cohort A,Wave 1,USA,7500,11,12,11.5,None (community sample),
+TEST-B-W0,Test cohort B,Wave 0,Netherlands,2500,10,14,12.0,None (community sample),
+TEST-B-W1,Test cohort B,Wave 1,Netherlands,1000,12,16,14.0,None (community sample),
+TEST-L00,TEST-L00,,USA,214,14,16,15.0,Problematic smartphone use,synthetic
+TEST-L01,TEST-L01,,Netherlands,213,7,10,8.5,None (community sample),synthetic
+TEST-L02,TEST-L02,,USA,176,5,11,8.0,None (community sample),synthetic
+TEST-L03,TEST-L03,,USA,48,10,12,11.0,Internet gaming disorder,synthetic
+TEST-L04,TEST-L04,,Switzerland,31,7,13,10.0,None (community sample),synthetic
+TEST-L05,TEST-L05,,Australia,191,12,15,13.5,None (community sample),synthetic
+TEST-L06,TEST-L06,,South Korea,81,15,21,18.0,Depression,synthetic
+TEST-L07,TEST-L07,,Spain,26,13,17,15.0,None (community sample),synthetic
+TEST-L08,TEST-L08,,China,96,6,11,8.5,None (community sample),synthetic
+TEST-L09,TEST-L09,,Spain,111,6,9,7.5,Internet gaming disorder,synthetic
+TEST-L10,TEST-L10,,USA,116,5,10,7.5,None (community sample),synthetic
+TEST-L11,TEST-L11,,China,36,9,15,12.0,None (community sample),synthetic
+TEST-L12,TEST-L12,,USA,121,24,30,27.0,Internet gaming disorder,synthetic
+TEST-L13,TEST-L13,,Spain,117,21,27,24.0,None (community sample),synthetic
+TEST-L14,TEST-L14,,USA,194,20,22,21.0,None (community sample),synthetic
+TEST-L15,TEST-L15,,USA,84,20,24,22.0,Internet gaming disorder,synthetic
+TEST-L16,TEST-L16,,South Korea,187,23,27,25.0,None (community sample),synthetic
+TEST-L17,TEST-L17,,China,115,22,25,23.5,None (community sample),synthetic
+TEST-L18,TEST-L18,,Australia,199,20,24,22.0,Internet gaming disorder,synthetic
+TEST-L19,TEST-L19,,Australia,87,19,25,22.0,None (community sample),synthetic

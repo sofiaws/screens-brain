@@ -1,0 +1,146 @@
+{
+ "papers": {
+  "paper_id": "R1749",
+  "authors": "Nadine D. Wolf, Mike Michael Schmitgen, Gudrun M. Henemann, Sophie H. Haage, Julian Koenig, Robert Christian Wolf",
+  "year": 2026,
+  "title": "Linking resting-state neural activity to real-world smartphone use behavior: insights from fMRI and ecological momentary assessment",
+  "doi": "10.1016/j.chbr.2026.101244",
+  "preprint": "false",
+  "sample_id": "R1749-HD",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Total screen time",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Ecological momentary assessment",
+  "instrument_id": "SPAI-I; R1749-EMA",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms; Depressive symptoms",
+  "source_location": "Methods 2.1-2.3",
+  "extractor_notes": "Heidelberg restriction project, baseline (T1) rest scan only; group ICA component loadings correlated with EMA smartphone use (minutes, urge) and SPAI-I. Receptor-map analyses not coded. Same cohort as R0046 / R1767 (restriction study) - overlapping participants. New vocab: exposure_measure 'Ecological momentary assessment'."
+ },
+ "samples": [
+  {
+   "sample_id": "R1749-HD",
+   "cohort": "Heidelberg restriction study",
+   "wave": "",
+   "country": "Germany",
+   "n": 24,
+   "age_min": 18,
+   "age_max": 29,
+   "age_mean": 23.25,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods 2.1; Table 1",
+   "extractor_notes": "Full cohort name: Heidelberg smartphone restriction study (Haage / Schmitgen). 14 female; ICA estimated in an extended sample of 47 from the same cohort.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R1749-EMA",
+   "name": "Hourly EMA of smartphone use minutes and urge (movisensXS)",
+   "measure_type": "Questionnaire",
+   "measure": "Ecological momentary assessment",
+   "constructs": "Total screen time",
+   "respondent": "Young adult",
+   "format": "~13 prompts/day for up to 3 days: minutes of use in the last hour, urge to use (0-100), type of use",
+   "time_frame": "Up to 3 days",
+   "platforms": "",
+   "source_location": "R1749 2.2.2",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Within-network",
+  "metric": "ICA component loading",
+  "association_type": "Direct",
+  "corrected": "TRUE",
+  "correction_method": "FDR"
+ },
+ "findings": [
+  {
+   "network_a": "Dorsal attention",
+   "network_b": "Dorsal attention",
+   "exposure_variable": "Mean urge to use the smartphone (EMA, ~hourly prompts)",
+   "exposure_label": "Stronger urge to use the smartphone",
+   "direction": "positive",
+   "effect_r": 0.54,
+   "effect_reported": "Spearman rho = 0.54, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: visuospatial network component 2 (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Frontoparietal",
+   "network_b": "Frontoparietal",
+   "exposure_variable": "Smartphone use minutes during nighttime (EMA)",
+   "exposure_label": "More night-time smartphone use",
+   "direction": "positive",
+   "effect_r": 0.57,
+   "effect_reported": "Spearman rho = 0.57, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: left executive control network component 2 (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "exposure_variable": "SPAI-I total score",
+   "exposure_label": "More problematic smartphone use (SPAI-I)",
+   "direction": "negative",
+   "effect_r": -0.64,
+   "effect_reported": "Spearman rho = -0.64, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: higher visual network component (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "exposure_variable": "SPAI-I time spent",
+   "exposure_label": "More time spent on the smartphone (SPAI-I)",
+   "direction": "negative",
+   "effect_r": -0.62,
+   "effect_reported": "Spearman rho = -0.62, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: higher visual network component (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "exposure_variable": "SPAI-I daily life interference",
+   "exposure_label": "More problematic smartphone use (SPAI-I)",
+   "direction": "negative",
+   "effect_r": -0.56,
+   "effect_reported": "Spearman rho = -0.56, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: higher visual network component (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "exposure_variable": "SPAI-I sleep interference",
+   "exposure_label": "More problematic smartphone use (SPAI-I)",
+   "direction": "negative",
+   "effect_r": -0.73,
+   "effect_reported": "Spearman rho = -0.73, FDR p < .05",
+   "source_location": "Results 3.2.2; Figure 3; Suppl. Figure S2",
+   "extractor_notes": "ICA component: higher visual network component (GIFT, 44 components, 18 of interest); loading parameter. No covariates in main analysis (age, sex, FD checked separately)."
+  },
+  {
+   "network_a": "Default mode",
+   "network_b": "Default mode",
+   "metric": "Loading of the other ICA components (DMN, salience, basal ganglia, sensorimotor, language ...)",
+   "is_summary": "TRUE",
+   "exposure_variable": "EMA smartphone use / urge; SPAI-I",
+   "exposure_label": "Smartphone use measures",
+   "direction": "ns",
+   "source_location": "Results 3.2.2",
+   "extractor_notes": "Remaining 15 components n.s. after FDR (visuospatial component 1 and language component p < .05 uncorrected with EMA)."
+  }
+ ]
+}

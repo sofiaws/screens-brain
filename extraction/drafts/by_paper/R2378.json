@@ -1,0 +1,122 @@
+{
+ "papers": {
+  "authors": "Hu Y, Wei Z, Xu L, Becker B, Kou J",
+  "year": 2026,
+  "title": "Social Anxiety Modulates Default Mode Network Dysfunction and Working Memory Impairment During Social Media-Like Cue Distraction",
+  "doi": "10.1155/da/1506367",
+  "preprint": "false",
+  "platforms": "WeChat",
+  "covariates": "Head motion",
+  "moderators": "",
+  "mental_health_measures": "Anxiety symptoms; Depressive symptoms",
+  "instrument_id": "R2378-WECHAT-DISTRACT",
+  "paper_id": "R2378",
+  "sample_id": "R2378-SICNU",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "Working memory (n-back)",
+  "media_domains": "Social media",
+  "exposure_construct": "Social media cue distraction",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "study_type": "Acute exposure experiment",
+  "analysis_approach": "Whole-brain",
+  "source_location": "Methods 2.1-2.4; Table 1",
+  "extractor_notes": "Between-subject experiment: participants randomly assigned to social-media-like (WeChat message) distraction (SD, n = 32), non-social distraction (NSD, n = 30) or no distraction (BL, n = 32) during verbal and social 2-back. Group sizes are for the 94 with behavioural data; 90 in the fMRI analyses. The moderation analysis (social anxiety moderates the PCC activation - accuracy link within the SD group) does not test the exposure and is NOT coded. WeChat daily use time and dependence were measured but only as group-matching variables. Sex-covariate models in the supplement (not seen)."
+ },
+ "samples": [
+  {
+   "sample_id": "R2378-SICNU",
+   "cohort": "Chengdu social media distraction study",
+   "wave": "",
+   "country": "China",
+   "n": 90,
+   "age_min": 18,
+   "age_max": 24,
+   "age_mean": 19.88,
+   "age_sd": 1.67,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants; Table 1",
+   "extractor_notes": "Full cohort name: Sichuan Normal University social-media-like cue distraction fMRI study (Hu, Kou). 94 recruited (41 male); 4 excluded for head motion; age statistics are for the 94."
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "R2378-WECHAT-DISTRACT",
+   "name": "Social-media-like (WeChat message) distraction during 2-back",
+   "measure_type": "Experimental",
+   "measure": "In-scanner paradigm",
+   "constructs": "Social media cue distraction",
+   "respondent": "Young adult",
+   "format": "WeChat-style message cues shown as distractors during verbal and face 2-back blocks; compared with non-social distractors and no distraction (between subjects)",
+   "time_frame": "During scanning",
+   "platforms": "WeChat",
+   "source_location": "R2378 Methods 2.2",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Working memory (n-back)",
+  "association_type": "Direct",
+  "exposure_label": "Social media distraction vs no or non-social distraction"
+ },
+ "findings": [
+  {
+   "analysis_level": "Activation",
+   "region": "posterior cingulate",
+   "hemisphere": "right",
+   "task_contrast": "2-back (verbal and social), main effect of distraction condition",
+   "exposure_variable": "Social-media-like distraction (SD) vs non-social distraction (NSD) and no distraction (BL)",
+   "direction": "negative",
+   "effect_reported": "F(2,87) = 13.34, pFDR peak = 0.042, k = 24; post hoc SD < NSD and SD < BL, ps Bonferroni < 0.001",
+   "p_value": 0.042,
+   "corrected": "TRUE",
+   "correction_method": "voxel p < .001, cluster FDR p < .05",
+   "source_location": "Results 3.3.1; Figure 3B",
+   "extractor_notes": "Paper label: right posterior cingulate gyrus extending to right precuneus (AAL3); peak MNI (12, -40, 30), which lies 3 mm from isthmus cingulate in the Desikan-Killiany atlas."
+  },
+  {
+   "analysis_level": "Activation",
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "distraction condition x stimulus type (verbal vs social) interaction",
+   "exposure_variable": "Social-media-like distraction x stimulus type",
+   "direction": "ns",
+   "corrected": "TRUE",
+   "correction_method": "voxel p < .001, cluster FDR p < .05",
+   "source_location": "Results 3.3.1",
+   "extractor_notes": "No significant condition x stimulus type interaction."
+  },
+  {
+   "analysis_level": "Between-network",
+   "network_a": "Default mode",
+   "network_b": "Dorsal attention",
+   "metric": "ICA functional network connectivity (posterior DMN - DAN)",
+   "exposure_variable": "Social-media-like distraction (SD) vs non-social distraction (NSD)",
+   "exposure_label": "Social media distraction vs non-social distraction",
+   "direction": "positive",
+   "effect_reported": "F(2,87) = 3.278, p = 0.043, partial eta2 = 0.072; SD > NSD p Bonferroni = 0.041, d = 0.569",
+   "p_value": 0.043,
+   "corrected": "FALSE",
+   "correction_method": "single a priori connection; post hoc Bonferroni",
+   "source_location": "Results 3.3.2; Figure 3C",
+   "extractor_notes": "Only the pDMN-DAN pair was tested. SD vs BL (p = 0.278) and NSD vs BL n.s."
+  },
+  {
+   "analysis_level": "Within-network",
+   "network_a": "Visual",
+   "network_b": "Visual",
+   "metric": "ICA component task beta weight (high visual network, IC7)",
+   "exposure_variable": "Social-media-like distraction (SD) vs no distraction (BL)",
+   "exposure_label": "Social media distraction vs no distraction",
+   "direction": "ns",
+   "effect_reported": "F(2,87) = 3.344, p = 0.040 uncorrected; Bonferroni-corrected p = 0.160",
+   "p_value": 0.16,
+   "corrected": "TRUE",
+   "correction_method": "Bonferroni over 4 components",
+   "source_location": "Results 3.3.2",
+   "extractor_notes": "SD > BL before correction (d = 0.589); did not survive correction for the 4 components tested, coded n.s. The other 3 components (visual IC4, DAN IC3, pDMN IC17) showed no condition effect (not coded separately)."
+  }
+ ]
+}

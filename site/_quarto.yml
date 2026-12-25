@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: python3 -I scripts/prepare_data.py
+  resources:
+    - data/*.csv
+    - assets/*.json
+
+website:
+  title: "Screens & the Developing Brain"
+  description: "A living evidence map of fMRI studies linking social media use and screen time to brain function in children and adolescents."
+  page-navigation: false
+  navbar:
+    left:
+      - text: "Explore"
+        href: index.qmd
+      - text: "Resources"
+        menu:
+          - text: "Datasets"
+            href: datasets.qmd
+          - text: "Measures"
+            href: measures.qmd
+      - text: "This review"
+        menu:
+          - text: "Data & methods"
+            href: methods.qmd
+          - text: "Search & screening"
+            href: search.qmd
+  page-footer:
+    left: "Screens & the Developing Brain · living evidence map · University of Zurich"
+    right: "Data release {{< var release >}}"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme.scss, theme-dark.scss]
+    css: styles.css
+    toc: false
+    respect-user-color-scheme: true
+
+execute:
+  echo: false

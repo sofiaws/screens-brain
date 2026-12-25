@@ -1,0 +1,224 @@
+{
+ "papers": {
+  "paper_id": "R0112",
+  "authors": "Lee S, Cheong Y, Ro J, Bae J, Jung M",
+  "year": 2024,
+  "title": "Alterations in functional connectivity in the salience network shared by depressive symptoms and smartphone overuse",
+  "doi": "10.1038/s41598-024-79951-6",
+  "preprint": "false",
+  "sample_id": "R0112-KBRI",
+  "design": "Cross-sectional",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "S-scale; SO-scale; SM-scale",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Age; Sex; Handedness; Number of siblings",
+  "moderators": "",
+  "mental_health_measures": "Depressive symptoms; Smartphone / social media addiction symptoms",
+  "source_location": "Methods",
+  "extractor_notes": "Korean children (10-12 y). Seed-to-voxel FC from 7 CONN salience-network seeds regressed on three smartphone-overuse scales (separate models), voxel p < .001, cluster FDR. Depressive-symptom maps and mediation not coded as exposure findings. New vocab: covariate 'Number of siblings'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0112-KBRI",
+   "cohort": "Korea child smartphone overuse sample",
+   "wave": "",
+   "country": "South Korea",
+   "n": 69,
+   "age_min": 10,
+   "age_max": 12,
+   "age_mean": 10.8,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: Korea Brain Research Institute child smartphone overuse rs-fMRI sample (Lee, Jung). 39 boys.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "S-scale",
+   "name": "Korean Smartphone Addiction Scale (S-scale)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "15 items, 4-point",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0112 Methods",
+   "extractor_notes": ""
+  },
+  {
+   "instrument_id": "SO-scale",
+   "name": "Smartphone Overdependence Scale (Korea)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "10 items, 4-point (self-control failure, salience, consequences)",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0112 Methods",
+   "extractor_notes": ""
+  },
+  {
+   "instrument_id": "SM-scale",
+   "name": "Smart Media Addictive Tendency Scale (Korea)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "15 items, 4-point",
+   "time_frame": "",
+   "platforms": "",
+   "source_location": "R0112 Methods",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Seed-based",
+  "association_type": "Direct",
+  "exposure_label": "More problematic smartphone use",
+  "corrected": "TRUE",
+  "correction_method": "voxel p < .001, cluster p-FDR < .05"
+ },
+ "findings": [
+  {
+   "seed": "caudal anterior cingulate",
+   "target": "postcentral",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 162, p-FDR = 0.018",
+   "p_value": 0.018,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: ACC (0,22,35) (CONN salience network). Target paper label: R PostCG; peak MNI (52, -18, 60); tool distance 1.0 mm."
+  },
+  {
+   "seed": "insula",
+   "target": "lateral occipital",
+   "hemisphere": "left",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 215, p-FDR = 0.002",
+   "p_value": 0.002,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: right anterior insula (47,14,0) (CONN salience network). Target paper label: L inferior LOC, R LG; peak MNI (-46, -68, 4); tool distance 4.1 mm."
+  },
+  {
+   "seed": "insula",
+   "target": "postcentral",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 192, p-FDR = 0.002",
+   "p_value": 0.002,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: right anterior insula (47,14,0) (CONN salience network). Target paper label: R PostCG; peak MNI (52, -18, 54); tool distance 1.0 mm."
+  },
+  {
+   "seed": "insula",
+   "target": "lingual",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 188, p-FDR = 0.002",
+   "p_value": 0.002,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: right anterior insula (47,14,0) (CONN salience network). Target paper label: R LG; peak MNI (14, -46, -2); tool distance 0.0 mm."
+  },
+  {
+   "seed": "insula",
+   "target": "cuneus",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 112, p-FDR = 0.021",
+   "p_value": 0.021,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: right anterior insula (47,14,0) (CONN salience network). Target paper label: R CUN; peak MNI (2, -84, 24); tool distance 3.2 mm."
+  },
+  {
+   "seed": "rostral middle frontal",
+   "target": "postcentral",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Addiction Scale (S-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 156, p-FDR = 0.014",
+   "p_value": 0.014,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: left rostral PFC (-32,45,27) (CONN salience network). Target paper label: R PostCG; peak MNI (40, -34, 64); tool distance 0.0 mm."
+  },
+  {
+   "seed": "caudal anterior cingulate",
+   "target": "inferior parietal",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Overdependence Scale (SO-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 377, p-FDR = 0.0005",
+   "p_value": 0.0005,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: ACC (0,22,35) (CONN salience network). Target paper label: R AG; peak MNI (46, -52, 20); tool distance 1.0 mm."
+  },
+  {
+   "seed": "insula",
+   "target": "inferior parietal",
+   "hemisphere": "right",
+   "exposure_variable": "Smartphone Overdependence Scale (SO-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 134, p-FDR = 0.038",
+   "p_value": 0.038,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: right anterior insula (47,14,0) (CONN salience network). Target paper label: R AG; peak MNI (46, -50, 18); tool distance 0.0 mm."
+  },
+  {
+   "seed": "caudal anterior cingulate",
+   "target": "cuneus",
+   "hemisphere": "right",
+   "exposure_variable": "Smart Media Addictive Tendency Scale (SM-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 327, p-FDR = 0.0005",
+   "p_value": 0.0005,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: ACC (0,22,35) (CONN salience network). Target paper label: R CUN, inferior LOC, superior LOC; peak MNI (8, -74, 30); tool distance 1.0 mm."
+  },
+  {
+   "seed": "caudal anterior cingulate",
+   "target": "lateral occipital",
+   "hemisphere": "right",
+   "exposure_variable": "Smart Media Addictive Tendency Scale (SM-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 119, p-FDR = 0.031",
+   "p_value": 0.031,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: ACC (0,22,35) (CONN salience network). Target paper label: R inferior LOC; peak MNI (36, -74, 10); tool distance 1.4 mm."
+  },
+  {
+   "seed": "supramarginal",
+   "target": "putamen",
+   "hemisphere": "left",
+   "exposure_variable": "Smart Media Addictive Tendency Scale (SM-scale)",
+   "direction": "positive",
+   "effect_reported": "cluster k = 204, p-FDR = 0.005",
+   "p_value": 0.005,
+   "source_location": "Results; Table 3; Figure 1",
+   "extractor_notes": "Seed: left SMG (-60,-39,31) (CONN salience network). Target paper label: L putamen; peak MNI (-28, -18, 14); tool distance 4.7 mm."
+  },
+  {
+   "seed": "Salience network (7 CONN seeds)",
+   "target": "whole-brain (no other clusters)",
+   "exposure_variable": "S-, SO- and SM-scale",
+   "direction": "ns",
+   "source_location": "Table 3",
+   "extractor_notes": "No negative associations reported; other seed-target pairs n.s."
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "papers": {
+  "paper_id": "R0402",
+  "authors": "Ding WN, Sun JH, Sun YW, Zhou Y, Li L, Xu JR, Du YS",
+  "year": 2013,
+  "title": "Altered default network resting-state functional connectivity in adolescents with Internet gaming addiction",
+  "doi": "10.1371/journal.pone.0059902",
+  "preprint": "false",
+  "sample_id": "R0402-SHANGHAI-IGA; R0402-SHANGHAI-HC",
+  "design": "Case-control",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Video games; Internet (general)",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "YDQ; CIAS",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "Depressive symptoms; Anxiety symptoms",
+  "source_location": "Materials and Methods (Subjects; Inclusion and exclusion criteria); Results",
+  "extractor_notes": "Seed-based rest FC from PCC (DMN). Group comparison (two-sample t, AlphaSim p<.05, k>=54) plus correlations with CIAS, BIS-11 and hours online within IGA. No covariates reported. SAS/SDS (anxiety/depression) compared between groups only (n.s.), not related to fMRI - coded under mental_health_measures because they were measured; reconsider. Same group (Du YS / Xu JR, Shanghai Mental Health Center / Ren Ji Hospital) as R0382 and R0373: possible sample overlap (flag)."
+ },
+ "samples": [
+  {
+   "sample_id": "R0402-SHANGHAI-IGA",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 17,
+   "age_min": 14,
+   "age_max": 17,
+   "age_mean": 16.94,
+   "clinical_condition": "Internet gaming disorder",
+   "clinical_criteria": "Modified Young Diagnostic Questionnaire (Beard criteria); all with internet gaming addiction; MINI-KID to exclude other disorders",
+   "source_location": "Materials and Methods, Subjects; Table 1",
+   "extractor_notes": "13 M / 4 F. Reported mean 16.94 ± 2.73 is inconsistent with the stated 14-17 range (flag). Treatment-naive. Recruited from Shanghai Mental Health Center child psychiatry."
+  },
+  {
+   "sample_id": "R0402-SHANGHAI-HC",
+   "cohort": "Shanghai IGA cohort (Du / Xu)",
+   "wave": "",
+   "country": "China",
+   "n": 24,
+   "age_min": 14,
+   "age_max": 17,
+   "age_mean": 15.87,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "Healthy controls, no personal/family psychiatric history",
+   "source_location": "Table 1",
+   "extractor_notes": "16 M / 8 F."
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "YDQ",
+   "name": "Young Diagnostic Questionnaire for Internet Addiction (modified, Beard criteria)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "8 yes/no items adapted from DSM-IV pathological gambling; >=5 'yes' = addiction (Beard: first 5 + >=1 of last 3)",
+   "time_frame": "Not stated",
+   "platforms": "",
+   "source_location": "R0402 Methods",
+   "extractor_notes": "Used for group assignment."
+  },
+  {
+   "instrument_id": "CIAS",
+   "name": "Chen Internet Addiction Scale",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Problematic use",
+   "respondent": "Child/adolescent",
+   "format": "26 items, 4-point scale (format not described in this paper)",
+   "time_frame": "Not stated",
+   "platforms": "",
+   "source_location": "R0402 Table 1",
+   "extractor_notes": "Format from general knowledge of the scale - verify."
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Seed-based",
+  "seed": "posterior cingulate",
+  "association_type": "Direct",
+  "corrected": "TRUE",
+  "correction_method": "AlphaSim p<.05 (extent 54 voxels)"
+ },
+ "findings": [
+  {
+   "target": "cerebellum",
+   "region": "cerebellum",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "positive",
+   "effect_r": 0.491,
+   "effect_reported": "peak T = 3.52, 89 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Left cerebellum posterior lobe, peak MNI (-12, -78, -39) (minus signs restored from PDF text). Atlas label at 0 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "cerebellum",
+   "region": "cerebellum",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "positive",
+   "effect_r": 0.542,
+   "effect_reported": "peak T = 4.03, 55 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Right cerebellum posterior lobe, peak MNI (24, -75, -36) (minus signs restored from PDF text). Atlas label at 0 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "middle temporal",
+   "region": "middle temporal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "positive",
+   "effect_r": 0.439,
+   "effect_reported": "peak T = 3.05, 71 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Left middle temporal gyrus, peak MNI (-54, -54, 0) (minus signs restored from PDF text). Atlas label at 2.2 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "middle temporal",
+   "region": "middle temporal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "positive",
+   "effect_r": 0.491,
+   "effect_reported": "peak T = 3.52, 111 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Right middle temporal gyrus, peak MNI (51, -60, 9) (minus signs restored from PDF text). Atlas label at 2.0 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "inferior temporal",
+   "region": "inferior temporal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "negative",
+   "effect_r": -0.463,
+   "effect_reported": "peak T = -3.26, 54 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Right inferior temporal gyrus, peak MNI (45, -45, -15) (minus signs restored from PDF text). Atlas label at 1.0 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "supramarginal",
+   "region": "supramarginal",
+   "hemisphere": "R",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "negative",
+   "effect_r": -0.546,
+   "effect_reported": "peak T = -4.07, 324 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Right inferior parietal lobule, peak MNI (57, -27, 51) (minus signs restored from PDF text). Atlas label at 2.2 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "supramarginal",
+   "region": "supramarginal",
+   "hemisphere": "L",
+   "exposure_variable": "Internet gaming addiction (n=17) vs controls (n=24)",
+   "direction": "negative",
+   "effect_r": -0.503,
+   "effect_reported": "peak T = -3.63, 135 voxels",
+   "source_location": "Table 2; Results, Between-group analysis; Figure 1",
+   "extractor_notes": "Paper label: Left inferior parietal lobule, peak MNI (-36, -39, 36) (minus signs restored from PDF text). Atlas label at 3.6 mm. r from peak t with df=39 (peak statistic)."
+  },
+  {
+   "target": "cerebellum",
+   "region": "cerebellum",
+   "hemisphere": "R",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "negative",
+   "effect_reported": "98 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Right cerebellum anterior lobe, peak MNI (27, -51, -33) (minus signs restored). Atlas label at 2.2 mm."
+  },
+  {
+   "target": "lingual",
+   "region": "lingual",
+   "hemisphere": "R",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "positive",
+   "effect_reported": "99 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Right lingual gyrus, peak MNI (9, -93, -30) (minus signs restored). Atlas label at 3.6 mm; atlas puts the peak in cerebellum, paper says lingual gyrus - kept paper label."
+  },
+  {
+   "target": "precuneus",
+   "region": "precuneus",
+   "hemisphere": "R",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "positive",
+   "effect_reported": "219 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Right precuneus/posterior cingulate, peak MNI (30, -57, 12) (minus signs restored). Atlas label at 5.4 mm."
+  },
+  {
+   "target": "thalamus",
+   "region": "thalamus",
+   "hemisphere": "R",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "positive",
+   "effect_reported": "95 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Right thalamus/caudate/nucleus accumbens, peak MNI (9, 0, 0) (minus signs restored). Atlas label at 1.0 mm; cluster also spans caudate and nucleus accumbens."
+  },
+  {
+   "target": "superior frontal",
+   "region": "superior frontal",
+   "hemisphere": "R",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "positive",
+   "effect_reported": "80 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Right supplementary motor area, peak MNI (3, 21, 57) (minus signs restored). Atlas label at 2.0 mm."
+  },
+  {
+   "target": "superior parietal",
+   "region": "superior parietal",
+   "hemisphere": "L",
+   "exposure_variable": "Chen Internet Addiction Scale (CIAS) severity, within IGA group (n=17)",
+   "direction": "negative",
+   "effect_reported": "95 voxels (no statistic reported)",
+   "source_location": "Table 3; Results, Correlation; Figure 2",
+   "extractor_notes": "Paper label: Left superior parietal lobule, peak MNI (-30, -54, 63) (minus signs restored). Atlas label at 1.0 mm."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "target": "whole-brain",
+   "exposure_variable": "Hours of internet use per week, within IGA group",
+   "direction": "ns",
+   "source_location": "Results, Correlation",
+   "extractor_notes": "No significant correlation with PCC connectivity. Direct exposure measure (time online) - null."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "target": "whole-brain",
+   "exposure_variable": "Barratt Impulsiveness Scale (BIS-11), within IGA group",
+   "direction": "ns",
+   "source_location": "Results, Correlation",
+   "extractor_notes": "No significant correlation with PCC connectivity. BIS-11 is not a screen-exposure variable; kept because it is reported alongside."
+  }
+ ]
+}

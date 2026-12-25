@@ -1,0 +1,219 @@
+{
+ "papers": {
+  "paper_id": "R0441",
+  "authors": "Strenziok M, Krueger F, Deshpande G, Lenroot RK, van der Meer E, Grafman J",
+  "year": 2011,
+  "title": "Fronto-parietal regulation of media violence exposure in adolescents: a multi-method study",
+  "doi": "10.1093/scan/nsq079",
+  "preprint": "false",
+  "sample_id": "R0441-NINDS",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "Violent media viewing",
+  "media_domains": "TV / video",
+  "exposure_construct": "Exposure to violent content",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "",
+  "platforms": "",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "",
+  "mental_health_measures": "",
+  "source_location": "Materials and Methods",
+  "extractor_notes": "Male adolescents repeatedly viewed normed video clips (from TV / movies) with low, mild or moderate aggression; event-related fMRI with skin conductance. Whole-brain ANOVA (FDR) and Granger causality mapping. Measures of real-world violent media exposure (incl. video games) related only to skin conductance. New vocab: task_domain 'Violent media viewing', exposure_construct 'Exposure to violent content'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0441-NINDS",
+   "cohort": "NINDS media violence study",
+   "wave": "",
+   "country": "USA",
+   "n": 22,
+   "age_min": 14,
+   "age_max": 17,
+   "age_mean": 15.9,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and Methods, Participants",
+   "extractor_notes": "Full cohort name: NINDS media violence fMRI study (Strenziok, Grafman). All male; right-handed.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Violent media viewing",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "task_contrast": "video clips by aggression level x repetition",
+  "corrected": "TRUE",
+  "correction_method": "FDR q < .05"
+ },
+ "findings": [
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "pars orbitalis",
+   "hemisphere": "left",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: lateral OFC BA 47. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "pars triangularis",
+   "hemisphere": "right",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: lateral OFC BA 45. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "caudal middle frontal",
+   "hemisphere": "left",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: inferior frontal gyrus BA 9. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "rostral anterior cingulate",
+   "hemisphere": "bilateral",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: rostral ACC BA 32. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "posterior cingulate",
+   "hemisphere": "right",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: PCC BA 23. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: middle temporal gyrus BA 39. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "middle temporal",
+   "hemisphere": "right",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: middle temporal gyrus BA 37. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "lateral occipital",
+   "hemisphere": "bilateral",
+   "direction": "unclear",
+   "effect_reported": "main effect of aggression, F(2,42) >= 5.80, q(FDR) < .05",
+   "source_location": "Results; Supplementary Figure S2, Table S1A",
+   "extractor_notes": "Paper label: middle occipital gyri BA 19. Direction of the aggression effect not described in the text (supplementary table)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "lateral orbitofrontal",
+   "hemisphere": "left",
+   "metric": "Adaptation across repeated viewing (T1 to T3)",
+   "direction": "negative",
+   "effect_r": -0.811,
+   "effect_reported": "Aggression x Time F(4,84) = 5.16 (FDR); linear trend of adaptation over aggression levels F(1,21) = 40.38, p < .001",
+   "source_location": "Results; Figure 2; Supplementary Table S1C, Figure S5",
+   "extractor_notes": "Paper label: lateral OFC BA 10. Responses declined with repeated viewing more for more aggressive videos (desensitisation; negative adaptation for moderate aggression in lOFC and right IPL)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "precuneus",
+   "hemisphere": "right",
+   "metric": "Adaptation across repeated viewing (T1 to T3)",
+   "direction": "negative",
+   "effect_r": -0.796,
+   "effect_reported": "Aggression x Time F(4,84) = 5.16 (FDR); linear trend of adaptation over aggression levels F(1,21) = 36.22, p < .001",
+   "source_location": "Results; Figure 2; Supplementary Table S1C, Figure S5",
+   "extractor_notes": "Paper label: precuneus BA 31. Responses declined with repeated viewing more for more aggressive videos (desensitisation; negative adaptation for moderate aggression in lOFC and right IPL)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "metric": "Adaptation across repeated viewing (T1 to T3)",
+   "direction": "negative",
+   "effect_r": -0.706,
+   "effect_reported": "Aggression x Time F(4,84) = 5.16 (FDR); linear trend of adaptation over aggression levels F(1,21) = 20.92, p < .001",
+   "source_location": "Results; Figure 2; Supplementary Table S1C, Figure S5",
+   "extractor_notes": "Paper label: IPL BA 39. Responses declined with repeated viewing more for more aggressive videos (desensitisation; negative adaptation for moderate aggression in lOFC and right IPL)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "region": "superior parietal",
+   "hemisphere": "right",
+   "metric": "Adaptation across repeated viewing (T1 to T3)",
+   "direction": "negative",
+   "effect_r": -0.731,
+   "effect_reported": "Aggression x Time F(4,84) = 5.16 (FDR); linear trend of adaptation over aggression levels F(1,21) = 24.15, p < .001",
+   "source_location": "Results; Figure 2; Supplementary Table S1C, Figure S5",
+   "extractor_notes": "Paper label: IPL BA 7. Responses declined with repeated viewing more for more aggressive videos (desensitisation; negative adaptation for moderate aggression in lOFC and right IPL)."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "analysis_level": "Seed-based",
+   "seed": "inferior parietal",
+   "target": "lateral orbitofrontal",
+   "hemisphere": "right",
+   "metric": "Granger causality input to lOFC across repeated viewing",
+   "direction": "negative",
+   "effect_reported": "input-output ratio of lOFC: Aggression x Time surrogate test p < .009; decrease over time for moderate (p < .001) but not low aggression (p = .062)",
+   "source_location": "Results, Multivariate GCM; Figure 3",
+   "extractor_notes": "Effective connectivity (Granger causality mapping) from parietal regions into left lOFC decreased over repeated viewing of the most aggressive videos."
+  },
+  {
+   "exposure_variable": "Aggression level of video clips (low, mild, moderate; within subjects)",
+   "exposure_label": "More violent (aggressive) video content",
+   "analysis_level": "Seed-based",
+   "seed": "inferior parietal",
+   "target": "lateral orbitofrontal",
+   "hemisphere": "left",
+   "metric": "Granger causality input to lOFC across repeated viewing",
+   "direction": "negative",
+   "effect_reported": "input-output ratio of lOFC: Aggression x Time surrogate test p < .009; decrease over time for moderate (p < .001) but not low aggression (p = .062)",
+   "source_location": "Results, Multivariate GCM; Figure 3",
+   "extractor_notes": "Effective connectivity (Granger causality mapping) from parietal regions into left lOFC decreased over repeated viewing of the most aggressive videos."
+  },
+  {
+   "exposure_variable": "Self-reported exposure to violent media (TV/movies, games, websites ...)",
+   "exposure_label": "More real-world violent media exposure",
+   "region": "other: lOFC, precuneus, IPL adaptation",
+   "direction": "unclear",
+   "effect_reported": "planned correlations with brain adaptation not reported",
+   "source_location": "Methods; Results, Correlations",
+   "extractor_notes": "Real-world violent media exposure correlated with skin conductance adaptation (r = -.47) but brain correlations are not reported."
+  }
+ ]
+}

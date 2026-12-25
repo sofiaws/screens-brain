@@ -1,0 +1,20 @@
+# Full texts are not for publication
+pdfs/files/
+# Quarto build output and generated copies
+site/_site/
+site/.quarto/
+site/data/
+site/_variables.yml
+.DS_Store
+extraction/tools/atlas/
+# Copyrighted or private material, kept out of the public GitHub repo (2026-12-25)
+pdfs/supplements/
+pdfs/inbox/
+search/raw/
+screening/*.csv
+screening/*.xlsx
+extraction/review/*.xlsx
+.claude/
+__pycache__/
+extraction/tools/gh/
+.Rhistory

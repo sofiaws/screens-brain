@@ -1,0 +1,175 @@
+{
+ "papers": {
+  "paper_id": "R1486",
+  "authors": "Wang J, Liu C, Li X, Gao Y, Jin W, Wang P, Chen X, Wang Q",
+  "year": 2025,
+  "title": "Neural and computational mechanisms of loss aversion in smartphone addiction",
+  "doi": "10.1093/cercor/bhaf150",
+  "preprint": "false",
+  "sample_id": "R1486-TJNU",
+  "design": "Cross-sectional",
+  "fmri_types": "Task",
+  "task_domains": "Loss aversion (mixed gambles)",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Problematic use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "SAS-SV",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "Whole-brain",
+  "covariates": "Age; Sex; SES; Head motion",
+  "moderators": "",
+  "mental_health_measures": "Smartphone / social media addiction symptoms",
+  "source_location": "Materials and methods",
+  "extractor_notes": "Tianjin Normal University students; mixed-gamble loss-aversion task, parametric gain / loss magnitude maps regressed on smartphone addiction symptoms; IS-RSA. Mediation via drift rate / loss aversion not coded. Same lab as R0025 (Tianjin Normal University) - possible overlap. New vocab: task_domain 'Loss aversion (mixed gambles)'."
+ },
+ "samples": [
+  {
+   "sample_id": "R1486-TJNU",
+   "cohort": "Tianjin smartphone addiction sample",
+   "wave": "",
+   "country": "China",
+   "n": 36,
+   "age_min": 18,
+   "age_max": 25,
+   "age_mean": 20.65,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Materials and methods, Participants",
+   "extractor_notes": "Full cohort name: Tianjin Normal University smartphone addiction fMRI sample (Wang et al. 2025). 20 male.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Loss aversion (mixed gambles)",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Smartphone Addiction Scale - Short Version (SAS-SV)",
+  "exposure_label": "More problematic smartphone use",
+  "corrected": "TRUE",
+  "correction_method": "Z > 3.1, cluster p < .05 (GRF)"
+ },
+ "findings": [
+  {
+   "region": "lateral occipital",
+   "hemisphere": "right",
+   "task_contrast": "parametric gain magnitude",
+   "direction": "positive",
+   "effect_r": 0.58,
+   "effect_reported": "peak Z = 4.03, k = 219; extracted-cluster r = 0.58",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Paper label: occipital pole; MNI 26,-90,20. Whole-brain FLAME1 regression on SAS (Z > 3.1, cluster p < .05; covariates FD, parental education, age, sex). Cluster r is circular (selected). Figure 2 caption says 'positively correlated' for MFG / precuneus, contradicting the text - text followed."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "right",
+   "task_contrast": "parametric gain magnitude",
+   "direction": "negative",
+   "effect_r": -0.621,
+   "effect_reported": "peak Z = 4.2, k = 203; extracted-cluster r = -0.621",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Paper label: precuneus; MNI 4,-66,48. Whole-brain FLAME1 regression on SAS (Z > 3.1, cluster p < .05; covariates FD, parental education, age, sex). Cluster r is circular (selected). Figure 2 caption says 'positively correlated' for MFG / precuneus, contradicting the text - text followed."
+  },
+  {
+   "region": "caudal middle frontal",
+   "hemisphere": "right",
+   "task_contrast": "parametric gain magnitude",
+   "direction": "negative",
+   "effect_r": -0.661,
+   "effect_reported": "peak Z = 3.94, k = 81; extracted-cluster r = -0.661",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Paper label: middle frontal gyrus; MNI 36,18,52. Whole-brain FLAME1 regression on SAS (Z > 3.1, cluster p < .05; covariates FD, parental education, age, sex). Cluster r is circular (selected). Figure 2 caption says 'positively correlated' for MFG / precuneus, contradicting the text - text followed."
+  },
+  {
+   "region": "inferior parietal",
+   "hemisphere": "left",
+   "task_contrast": "parametric loss magnitude",
+   "direction": "negative",
+   "effect_r": -0.712,
+   "effect_reported": "peak Z = 4.44, k = 157; extracted-cluster r = -0.712",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Paper label: angular gyrus; MNI -52,-60,20. Whole-brain FLAME1 regression on SAS (Z > 3.1, cluster p < .05; covariates FD, parental education, age, sex). Cluster r is circular (selected). Figure 2 caption says 'positively correlated' for MFG / precuneus, contradicting the text - text followed."
+  },
+  {
+   "region": "superior temporal",
+   "hemisphere": "left",
+   "task_contrast": "parametric loss magnitude",
+   "direction": "negative",
+   "effect_r": -0.645,
+   "effect_reported": "peak Z = 4.27, k = 141; extracted-cluster r = -0.645",
+   "source_location": "Results; Figure 2",
+   "extractor_notes": "Paper label: superior temporal gyrus; MNI -48,-2,-18. Whole-brain FLAME1 regression on SAS (Z > 3.1, cluster p < .05; covariates FD, parental education, age, sex). Cluster r is circular (selected). Figure 2 caption says 'positively correlated' for MFG / precuneus, contradicting the text - text followed."
+  },
+  {
+   "region": "posterior cingulate",
+   "hemisphere": "",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.182, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: PCC. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "right",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.156, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: right precuneus. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "postcentral",
+   "hemisphere": "",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.206, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: postcentral gyrus. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "supramarginal",
+   "hemisphere": "right",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.256, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: right SMG. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.156, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: SPL. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "lateral occipital",
+   "hemisphere": "",
+   "task_contrast": "gain-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "unclear",
+   "effect_reported": "Spearman r = 0.211, Bonferroni-corrected (200 parcels)",
+   "source_location": "Results; Figure 3A",
+   "extractor_notes": "Parcel: LOC. IS-RSA: more similar SAS, more similar patterns - not a higher/lower effect."
+  },
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "loss-magnitude activation pattern",
+   "metric": "Inter-subject representational similarity (IS-RSA)",
+   "direction": "ns",
+   "source_location": "Results",
+   "extractor_notes": "No significant IS-RSA parcels for loss-related patterns alone."
+  }
+ ]
+}

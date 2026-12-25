@@ -1,0 +1,195 @@
+{
+ "papers": {
+  "paper_id": "R2216",
+  "authors": "Thierry Chaminade, D. Da Fonséca, Delphine B. Rosset, Ewald Lutscher, Gordon Cheng, Christine Deruelle",
+  "year": 2012,
+  "title": "FMRI study of young adults with autism interacting with a humanoid robot",
+  "doi": "10.1109/roman.2012.6343782",
+  "preprint": "false",
+  "sample_id": "R2216-TD; R2216-ASD",
+  "design": "Experimental",
+  "fmri_types": "Task",
+  "task_domains": "AI / virtual agent interaction",
+  "media_domains": "AI / chatbots",
+  "exposure_construct": "AI / chatbot use",
+  "exposure_measure_type": "Experimental",
+  "exposure_measure": "In-scanner paradigm",
+  "instrument_id": "",
+  "platforms": "Humanoid robot with AI algorithm (Bioloid)",
+  "study_type": "In-scanner paradigm",
+  "analysis_approach": "Whole-brain",
+  "covariates": "",
+  "moderators": "Autism diagnosis",
+  "mental_health_measures": "",
+  "source_location": "Methods",
+  "extractor_notes": "Rock-paper-scissors against a human (intentional agent), a humanoid robot described as running an AI algorithm, or a random number generator; believed live, actually prerecorded. Conference paper (IEEE). Uncorrected threshold (p < .001, > 250 mm3); regions only described in text. Active agents vs random generator (main effect) not coded (not AI-specific). Autistic > control group differences not coded (clinical contrast)."
+ },
+ "samples": [
+  {
+   "sample_id": "R2216-TD",
+   "cohort": "Marseille robot interaction study",
+   "wave": "",
+   "country": "France",
+   "n": 18,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 21.5,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods A",
+   "extractor_notes": "Full cohort name: Marseille human vs humanoid robot fMRI study (Chaminade). All male; SD 4.9. Age SD from Methods A. Participants.",
+   "age_sd": "4.9"
+  },
+  {
+   "sample_id": "R2216-ASD",
+   "cohort": "Marseille robot interaction study",
+   "wave": "",
+   "country": "France",
+   "n": 10,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 21.0,
+   "clinical_condition": "Autism",
+   "clinical_criteria": "Diagnosed high-functioning autism",
+   "source_location": "Methods A, D",
+   "extractor_notes": "Full cohort name: Marseille human vs humanoid robot fMRI study (Chaminade). 12 recruited, 10 in the fMRI analysis; SD 2.7. Age SD from Methods A. Participants.",
+   "age_sd": "2.7"
+  }
+ ],
+ "measures": [],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "AI / virtual agent interaction",
+  "analysis_level": "Activation",
+  "association_type": "Direct",
+  "exposure_variable": "Playing against a humanoid robot with AI vs a human opponent (within subjects)",
+  "exposure_label": "Interacting with an AI robot vs a human",
+  "corrected": "FALSE",
+  "correction_method": "p < .001 uncorrected, extent > 250 mm3"
+ },
+ "findings": [
+  {
+   "region": "whole-brain (no clusters)",
+   "task_contrast": "robot (AI) > human opponent",
+   "direction": "ns",
+   "source_location": "Results B2",
+   "extractor_notes": "No differences for Robot - Human."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: medial prefrontal cortex; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "precuneus",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: precuneus; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "thalamus",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: thalamus; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "caudate",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: caudate nucleus; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "rostral middle frontal",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: dorsolateral prefrontal cortex; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "pars triangularis",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: inferior frontal gyrus; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "supramarginal",
+   "hemisphere": "bilateral",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: posterior temporal cortex incl. TPJ; regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "superior parietal",
+   "hemisphere": "left",
+   "task_contrast": "human > robot opponent (coded as robot vs human)",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B2; Figure 2 (bottom)",
+   "extractor_notes": "Paper label: posterior parietal cortex (mainly left); regions described in text only (no coordinate table). Pooled across controls and autistic participants."
+  },
+  {
+   "region": "bankssts",
+   "hemisphere": "bilateral",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (controls vs autism)",
+   "task_contrast": "(human - robot) in controls minus (human - robot) in autism",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B4; Figure 3",
+   "extractor_notes": "Paper label: posterior superior temporal sulcus. Regions more active for the human than the robot opponent in controls but not in autistic participants (coded negative: lower with the AI robot, in controls)."
+  },
+  {
+   "region": "middle temporal",
+   "hemisphere": "right",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (controls vs autism)",
+   "task_contrast": "(human - robot) in controls minus (human - robot) in autism",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B4; Figure 3",
+   "extractor_notes": "Paper label: additional right posterior temporal clusters. Regions more active for the human than the robot opponent in controls but not in autistic participants (coded negative: lower with the AI robot, in controls)."
+  },
+  {
+   "region": "superior frontal",
+   "hemisphere": "left",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (controls vs autism)",
+   "task_contrast": "(human - robot) in controls minus (human - robot) in autism",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B4; Figure 3",
+   "extractor_notes": "Paper label: left superior frontal cortex. Regions more active for the human than the robot opponent in controls but not in autistic participants (coded negative: lower with the AI robot, in controls)."
+  },
+  {
+   "region": "ventral diencephalon",
+   "hemisphere": "bilateral",
+   "association_type": "Moderation",
+   "moderated_outcome": "Group difference (controls vs autism)",
+   "task_contrast": "(human - robot) in controls minus (human - robot) in autism",
+   "direction": "negative",
+   "effect_reported": "p < .001 uncorrected, > 250 mm3",
+   "source_location": "Results B4; Figure 3",
+   "extractor_notes": "Paper label: hypothalamus. Regions more active for the human than the robot opponent in controls but not in autistic participants (coded negative: lower with the AI robot, in controls)."
+  }
+ ]
+}

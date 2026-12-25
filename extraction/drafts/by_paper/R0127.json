@@ -1,0 +1,140 @@
+{
+ "papers": {
+  "paper_id": "R0127",
+  "authors": "McNeilly EA, Teresi GI, Coury S, Bajwa Z, Kahn LE, Crowley R, Allen NB, Ho TC",
+  "year": 2024,
+  "title": "Neural correlates of depression-related smartphone language use in adolescents",
+  "doi": "10.1038/s44277-024-00009-6",
+  "preprint": "false",
+  "sample_id": "R0127-MDD; R0127-CTL",
+  "design": "Longitudinal",
+  "fmri_types": "Rest",
+  "task_domains": "",
+  "media_domains": "Smartphone",
+  "exposure_construct": "Smartphone language content",
+  "exposure_measure_type": "Passive sensing",
+  "exposure_measure": "Device logging",
+  "instrument_id": "EARS",
+  "platforms": "All smartphone apps (keyboard logging)",
+  "study_type": "Real-world use",
+  "analysis_approach": "Atlas-wide",
+  "covariates": "Prior mental health",
+  "moderators": "Prior mental health",
+  "mental_health_measures": "Depressive symptoms",
+  "source_location": "Methods",
+  "extractor_notes": "Preregistered. Adolescents with and without depression; rs-fMRI at baseline, later passive keylogging (EARS app, all apps) analysed with LIWC. Exposure = what adolescents type (linguistic features), not amount of use; daily word count was not related to brain measures. Depression moderation / mediation results not coded as exposure findings. New vocab: exposure_construct 'Smartphone language content'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0127-MDD",
+   "cohort": "Stanford EARS study",
+   "wave": "",
+   "country": "USA",
+   "n": 26,
+   "age_min": 14,
+   "age_max": 18,
+   "age_mean": 16.25,
+   "clinical_condition": "Depression",
+   "clinical_criteria": "MDD, dysthymia or depressive disorder NOS (K-SADS-PL, CDRS-R)",
+   "source_location": "Methods; Table 1",
+   "extractor_notes": "Full cohort name: Stanford / UCSF adolescent depression longitudinal study (Ho lab) EARS substudy. 65% female; 46% on psychotropic medication.",
+   "age_sd": ""
+  },
+  {
+   "sample_id": "R0127-CTL",
+   "cohort": "Stanford EARS study",
+   "wave": "",
+   "country": "USA",
+   "n": 14,
+   "age_min": 14,
+   "age_max": 18,
+   "age_mean": 16.02,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods; Table 1",
+   "extractor_notes": "Full cohort name: Stanford / UCSF adolescent depression longitudinal study (Ho lab) EARS substudy.",
+   "age_sd": ""
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "EARS",
+   "name": "Effortless Assessment Research System (passive smartphone keylogger)",
+   "measure_type": "Passive sensing",
+   "measure": "Device logging",
+   "constructs": "Smartphone language content",
+   "respondent": "Child/adolescent",
+   "format": "Keyboard input across all apps, analysed with LIWC 2015 (daily proportions)",
+   "time_frame": "Weeks to months",
+   "platforms": "All apps",
+   "source_location": "R0127 Data collection",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "rest",
+  "analysis_level": "Within-network",
+  "association_type": "Direct",
+  "metric": "Network coherence (ICA dual regression)",
+  "corrected": "FALSE",
+  "correction_method": "see notes"
+ },
+ "findings": [
+  {
+   "network_a": "Default mode",
+   "network_b": "Default mode",
+   "exposure_variable": "First-person pronoun use (daily proportion, keylogger)",
+   "exposure_label": "More first-person pronouns in smartphone typing",
+   "direction": "positive",
+   "effect_reported": "standardised beta = 0.12, p = 0.038, FDR p = 0.152",
+   "p_value": 0.038,
+   "source_location": "Results, Aim 2; Table 3",
+   "extractor_notes": "Multilevel model of daily linguistic proportions on network coherence (ICA dual regression), controlling depression. FDR-adjusted p n.s."
+  },
+  {
+   "network_a": "Frontoparietal",
+   "network_b": "Frontoparietal",
+   "exposure_variable": "First-person pronoun use",
+   "exposure_label": "More first-person pronouns in smartphone typing",
+   "direction": "positive",
+   "effect_reported": "standardised beta = 0.19, p = 0.019",
+   "p_value": 0.019,
+   "source_location": "Results, Aim 2; Table 3",
+   "extractor_notes": "Left CEN (mapped to frontoparietal). Multilevel model of daily linguistic proportions on network coherence (ICA dual regression), controlling depression. Not part of the FDR family (CEN / SN models)."
+  },
+  {
+   "network_a": "Salience",
+   "network_b": "Salience",
+   "exposure_variable": "Negative emotion word use",
+   "exposure_label": "More negative emotion words in smartphone typing",
+   "direction": "positive",
+   "effect_reported": "standardised beta = 0.11, p = 0.032",
+   "p_value": 0.032,
+   "source_location": "Results, Aim 2; Table 3",
+   "extractor_notes": "Multilevel model of daily linguistic proportions on network coherence (ICA dual regression), controlling depression. Not part of the FDR family (CEN / SN models)."
+  },
+  {
+   "network_a": "Default mode",
+   "network_b": "Default mode",
+   "exposure_variable": "Future-focus word use",
+   "exposure_label": "More future-focused words in smartphone typing",
+   "direction": "positive",
+   "effect_reported": "standardised beta = 0.11, p = 0.029, FDR p = 0.105",
+   "p_value": 0.029,
+   "source_location": "Results, Aim 2; Table 3",
+   "extractor_notes": "Multilevel model of daily linguistic proportions on network coherence (ICA dual regression), controlling depression. FDR-adjusted p n.s."
+  },
+  {
+   "analysis_level": "Between-network",
+   "network_a": "Default mode",
+   "network_b": "Salience",
+   "metric": "Between-network FC (DMN, SN, left / right CEN pairs)",
+   "is_summary": "TRUE",
+   "exposure_variable": "First-person pronouns, negative emotion and future-focus words",
+   "exposure_label": "Smartphone language features",
+   "direction": "ns",
+   "source_location": "Results, Aim 2; Supplement 2",
+   "extractor_notes": "No between-network associations with any of the three linguistic features."
+  }
+ ]
+}

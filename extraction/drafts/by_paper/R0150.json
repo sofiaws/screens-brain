@@ -1,0 +1,125 @@
+{
+ "papers": {
+  "paper_id": "R0150",
+  "authors": "Dziura SL, McNaughton KA, Giacobbe E, Yarger HA, Hickey AC, Shariq D, Redcay E",
+  "year": 2023,
+  "title": "Neural sensitivity to social reward predicts links between social behavior and loneliness in youth during the COVID-19 pandemic",
+  "doi": "10.1002/dev.22413",
+  "preprint": "false",
+  "sample_id": "R0150-NT; R0150-AUT",
+  "design": "Longitudinal",
+  "fmri_types": "Task",
+  "task_domains": "Social feedback",
+  "media_domains": "Social media; Internet (general)",
+  "exposure_construct": "Active vs passive use",
+  "exposure_measure_type": "Questionnaire",
+  "exposure_measure": "Self-report",
+  "instrument_id": "ASCC",
+  "platforms": "",
+  "study_type": "Real-world use",
+  "analysis_approach": "ROI",
+  "covariates": "Age; Sex; Autism diagnosis; Pre-pandemic social activity",
+  "moderators": "",
+  "mental_health_measures": "Loneliness",
+  "source_location": "Methods",
+  "extractor_notes": "Moderation-only design: prior fMRI (peer interactive chat task; social interactive reward = [Peer agree - away] - [Computer agree - away]) moderates links between social activity during COVID-19 stay-at-home orders and loneliness / social dissatisfaction (LSDC). Mean 2.8 years between fMRI and survey. In-person contact models (n.s.) not coded (not a screen exposure). New vocab: covariates 'Autism diagnosis', 'Pre-pandemic social activity'."
+ },
+ "samples": [
+  {
+   "sample_id": "R0150-NT",
+   "cohort": "Maryland peer chat studies",
+   "wave": "",
+   "country": "USA",
+   "n": 28,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 11.5,
+   "clinical_condition": "None (community sample)",
+   "clinical_criteria": "",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: University of Maryland peer-interaction chat fMRI studies (Redcay lab). Whole fMRI sample (n = 40) mean age at MRI 11.5 (SD 1.69); 14.3 at survey; survey ages 10-17. Group-specific ages not given. Age SD from Participants (whole fMRI sample, n = 40).",
+   "age_sd": "1.69"
+  },
+  {
+   "sample_id": "R0150-AUT",
+   "cohort": "Maryland peer chat studies",
+   "wave": "",
+   "country": "USA",
+   "n": 12,
+   "age_min": "",
+   "age_max": "",
+   "age_mean": 11.5,
+   "clinical_condition": "Autism",
+   "clinical_criteria": "Clinical diagnosis + ADOS-2 research criteria; IQ >= 80",
+   "source_location": "Methods, Participants",
+   "extractor_notes": "Full cohort name: University of Maryland peer-interaction chat fMRI studies (Redcay lab). Age SD from Participants (whole fMRI sample, n = 40).",
+   "age_sd": "1.69"
+  }
+ ],
+ "measures": [
+  {
+   "instrument_id": "ASCC",
+   "name": "Adolescent Social Connection and Coping during COVID-19 Questionnaire (Pfeifer et al. 2022)",
+   "measure_type": "Questionnaire",
+   "measure": "Self-report",
+   "constructs": "Active vs passive use",
+   "respondent": "Child/adolescent",
+   "format": "Frequency items 1 = never to 7 = almost constantly, past two weeks and typical pre-COVID period (e.g. passive scrolling without posting/liking; connecting with friends without seeing them in person)",
+   "time_frame": "Past 2 weeks",
+   "platforms": "",
+   "source_location": "R0150 COVID-19 Survey collection",
+   "extractor_notes": ""
+  }
+ ],
+ "finding_defaults": {
+  "fmri_context": "task",
+  "task_domain": "Social feedback",
+  "analysis_level": "Activation",
+  "association_type": "Moderation",
+  "moderated_outcome": "Loneliness and social dissatisfaction (LSDC)",
+  "task_contrast": "(peer agree - peer away) - (computer agree - computer away), reply period",
+  "hemisphere": "bilateral",
+  "corrected": "TRUE",
+  "correction_method": "Holm over 6 models"
+ },
+ "findings": [
+  {
+   "region": "amygdala",
+   "exposure_variable": "Passive social media use frequency (COVID-19 surveys, past 2 weeks)",
+   "exposure_label": "More passive social media use",
+   "direction": "positive",
+   "effect_reported": "interaction B = 1.15, Holm p < .05; simple slope at +1 SD amygdala B = 1.13, p = .02",
+   "p_value": 0.05,
+   "source_location": "Results; Figure 2F; Suppl. Table 6",
+   "extractor_notes": "More passive scrolling -> more loneliness / social dissatisfaction in youth with HIGH amygdala social reward sensitivity; opposite at low sensitivity (B = -1.2, p = .07)."
+  },
+  {
+   "region": "accumbens",
+   "exposure_variable": "Passive social media use frequency (COVID-19 surveys, past 2 weeks)",
+   "exposure_label": "More passive social media use",
+   "direction": "ns",
+   "effect_reported": "n.s.",
+   "source_location": "Results; Figure 2E; Suppl. Table 6",
+   "extractor_notes": "Paper ROI: ventral striatum (NAcc)."
+  },
+  {
+   "region": "accumbens",
+   "exposure_variable": "Virtual interactive connection with friends (online, not in person)",
+   "exposure_label": "More virtual (online) connection with friends",
+   "direction": "negative",
+   "effect_reported": "interaction B = -1.08, Holm p < .02; simple slope at -1 SD VS B = 1.32, p = .02; +1 SD B = -0.82, p = .09",
+   "p_value": 0.02,
+   "source_location": "Results; Figure 2A; Suppl. Table 6",
+   "extractor_notes": "Paper ROI: ventral striatum (NAcc). More virtual connection -> less loneliness at HIGH VS sensitivity, more at low sensitivity (coded negative)."
+  },
+  {
+   "region": "amygdala",
+   "exposure_variable": "Virtual interactive connection with friends (online, not in person)",
+   "exposure_label": "More virtual (online) connection with friends",
+   "direction": "ns",
+   "effect_reported": "n.s.",
+   "source_location": "Results; Figure 2B; Suppl. Table 6",
+   "extractor_notes": ""
+  }
+ ]
+}
